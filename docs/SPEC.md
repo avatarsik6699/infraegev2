@@ -9,8 +9,8 @@
 
 | Field | Value |
 |-------|-------|
-| Document Version | `v2.36` |
-| Date | `2026-10-25` |
+| Document Version | `v2.37` |
+| Date | `2026-10-29` |
 | Architect / Owner | `v.godlevskiy` |
 | Stack | See [docs/STACK.md](./STACK.md) |
 | Brand / public origin | «Кодумка», `https://kodumka.ru` (с Change 193; `infraege` — внутреннее кодовое имя) |
@@ -777,6 +777,25 @@ and receipts for the rest).
    2026-10-25, registration takes 1–30 days.
 6. **Hints and solutions for the 5,187 imported KEGE tasks in `/practice`**, in several iterations.
    The architect deferred it on 2026-10-25.
+7. **Growth: search, conversion and texts.** The architect approved the plan on 2026-10-29 and
+   deferred it behind a higher-priority task. Separate changes in this order:
+   - A. SEO audit of kodumka.ru (`seo-audit` skill) with demand research by task number
+     (Wordstat). Its queries feed the topic openings and meta descriptions. Two or three weeks
+     after the domain move, check how many KEGE bank pages Yandex Webmaster excludes as
+     low-value (relates to step 6).
+   - B. Site pages: conversion (`cro`) and copy (`copy-editing`) for the home page, `/pricing`,
+     the paywall block, catalogs and topic meta descriptions, within [DESIGN](../DESIGN.md).
+   - C. Pilot on one EGE topic: `humanizer` is the main tool, `copy-editing` only for readability
+     (long sentences, repetition, officialese), never for meaning, terms or precision. The
+     architect compares the result; the agreed rules become a style section of
+     [lesson-review](runbooks/lesson-review.md) before any wave.
+   - D and later. Waves under those rules, topic by topic with the architect's review and checks
+     once per change: EGE topics (4–5 per change, search entry points first), then Python by
+     module (8), then Excel by module (6).
+
+   Outside the text pass: bank task statements, code and its output, legal documents. Traffic
+   analysis (UTM tags, goals in `smotryashchiy`) is deferred until the architect is ready to read
+   it.
 
 Later product decisions may add manual completion, richer statistics, auto-renewal, live formats
 and parent reports; each needs its own decision.
