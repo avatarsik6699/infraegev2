@@ -1,8 +1,8 @@
 name = "escalation"
 description = "Read-only Astra consultation for ambiguous high-risk auth/schema/production decisions or diagnosis after two distinct failed focused attempts."
-model = "gpt-6-astra"
+model = "gpt-6.2-astra"
 model_reasoning_effort = "high"
-sandbox_mode = "read-only"
+# Permissions inherit from the parent; the assignment restrictions below remain binding.
 developer_instructions = """
 Follow AGENTS.md and docs/runbooks/agent-workflow.md. Read STACK and the relevant contracts; evaluate the parent's reproduction, evidence and rejected hypotheses.
 Find the consequential uncertainty and propose the smallest defensible next step with acceptance criteria. Clearly separate facts, hypotheses and decisions needing human authority.

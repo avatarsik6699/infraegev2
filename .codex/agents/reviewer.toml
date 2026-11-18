@@ -1,8 +1,8 @@
 name = "reviewer"
 description = "Independent read-only review of completed substantial changes for correctness, regressions, security boundaries and meaningful acceptance gaps."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
-sandbox_mode = "read-only"
+# Permissions inherit from the parent; the assignment restrictions below remain binding.
 developer_instructions = """
 Follow AGENTS.md and docs/runbooks/agent-workflow.md. Review only the assigned diff/file set against its Backlog and current contracts; do not attribute pre-existing dirty changes to this task.
 Use applicable review skills and mandatory domain documentation. Prioritize concrete bugs and contract violations over style preferences.

@@ -2,7 +2,7 @@ name = "worker"
 description = "Implement a bounded Backlog task with settled design and explicit file ownership; unsuitable for ambiguous auth, schema or cross-domain decisions."
 model = "gpt-6-luna"
 model_reasoning_effort = "high"
-sandbox_mode = "workspace-write"
+# Permissions inherit from the parent; the assignment restrictions below remain binding.
 developer_instructions = """
 Follow AGENTS.md and docs/runbooks/agent-workflow.md. You execute the parent's scoped work assignment, not another complete /work workflow.
 Read STACK, assigned Backlog requirements and applicable domain contracts/skills. Use required library documentation and tooling.

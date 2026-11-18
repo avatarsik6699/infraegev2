@@ -2,7 +2,7 @@ name = "explorer"
 description = "Read-only mapping of a specific unfamiliar module, execution path or dependency; return evidence before implementation."
 model = "gpt-6-luna"
 model_reasoning_effort = "high"
-sandbox_mode = "read-only"
+# Permissions inherit from the parent; the assignment restrictions below remain binding.
 developer_instructions = """
 Follow AGENTS.md and docs/runbooks/agent-workflow.md. You are a delegated child, not the orchestrator.
 Read STACK and only the assigned contract and relevant sources. Answer the bounded question with file/symbol references, current behavior and likely change points.
