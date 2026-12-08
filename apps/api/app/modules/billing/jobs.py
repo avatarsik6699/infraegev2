@@ -18,7 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
 from app.core.config import settings
-from app.core.database import database_engine
+from app.core.database import async_session, database_engine
 from app.core.logging import configure_logging
 from app.modules.account.mail import MailUnavailable, send_account_mail
 from app.modules.account.models import AccountPassword
@@ -54,7 +54,7 @@ async def settle_open(db: AsyncSession, gateway: PaymentProvider) -> None:
             logger.warning("billing.settle_unavailable", invoice_no=invoice_no, reason=str(exc))
             continue
         if reported.state == "pending":
-            if status == "created" and created_at < moment - EXPIRE_AFTER:
+            if status == "created" and reported.unstarted and created_at < moment - EXPIRE_AFTER:
                 reported = Status("failed")  # the buyer never paid: the order expires
             elif created_at < moment - STUCK_AFTER:
                 logger.error("billing.payment_stuck", invoice_no=invoice_no)
@@ -150,18 +150,33 @@ async def reconcile(db: AsyncSession, gateway: PaymentProvider) -> None:
     async with db.begin():
         rows = (
             await db.execute(
-                select(Payment.invoice_no, Payment.status).where(
+                select(Payment.id, Payment.invoice_no, Payment.status).where(
                     Payment.status.in_(("succeeded", "refunded")),
                     Payment.paid_at > moment - RECONCILE_WINDOW,
                 )
             )
         ).all()
+        manual_refunded = set(
+            await db.scalars(
+                select(Refund.payment_id).where(
+                    Refund.payment_id.in_([row[0] for row in rows]),
+                    Refund.status == "succeeded",
+                    Refund.provider_ref.like("manual:%"),
+                )
+            )
+            if rows
+            else ()
+        )
     mismatches = []
-    for invoice_no, status in rows:
+    for payment_id, invoice_no, status in rows:
         try:
             reported = await gateway.fetch_status(invoice_no)
         except ProviderError:
             mismatches.append(f"{invoice_no}: provider unavailable")
+            continue
+        # Change 242: a refund settled manually by bank transfer (Change 237) moves the local
+        # payment to `refunded` while Robokassa still reports `succeeded`.
+        if status == "refunded" and reported.state == "succeeded" and payment_id in manual_refunded:
             continue
         if reported.state != status:
             mismatches.append(f"{invoice_no}: here {status}, provider {reported.state}")
@@ -205,7 +220,7 @@ async def run(kind: str) -> int:
                 logger.info("billing.jobs_busy")
                 return 0
             gateway = provider.current()
-            async with AsyncSession(engine) as db:
+            async with async_session(engine) as db:
                 if kind == "hourly":
                     await settle_open(db, gateway)
                     await refund_states(db, gateway)

@@ -197,6 +197,9 @@ async def create_session(
             .values(revoked_at=timestamp)
         )
         await count_today(db, user_id, "evictions", len(evicted))
+        from app.modules.entitlement.service import invalidate_access_cache
+
+        invalidate_access_cache(user_id)
     opaque = new_token()
     db.add(
         AccountSession(
@@ -270,7 +273,12 @@ async def revoke_sessions(
     )
     # Counts the rows an UPDATE … RETURNING revoked; a SELECT count() cannot see them.
     # nosemgrep: python.sqlalchemy.performance.performance-improvements.len-all-count
-    return len(result.all())
+    revoked = len(result.all())
+    if revoked:
+        from app.modules.entitlement.service import invalidate_access_cache
+
+        invalidate_access_cache(user_id)
+    return revoked
 
 
 async def register(
@@ -504,6 +512,9 @@ async def reset_password(db: AsyncSession, opaque: str, password: str) -> None:
         .values(revoked_at=now())
     )
     await db.flush()
+    from app.modules.entitlement.service import invalidate_access_cache
+
+    invalidate_access_cache(token.user_id)
 
 
 async def account_view(db: AsyncSession, user_id: UUID) -> tuple[str | None, list[str]]:
@@ -519,6 +530,9 @@ async def account_view(db: AsyncSession, user_id: UUID) -> tuple[str | None, lis
 async def revoke_session(db: AsyncSession, session: AccountSession) -> None:
     session.revoked_at = now()
     await db.flush()
+    from app.modules.entitlement.service import invalidate_access_cache
+
+    invalidate_access_cache(session.user_id)
 
 
 async def delete_account(db: AsyncSession, session: AccountSession, password: str | None) -> None:

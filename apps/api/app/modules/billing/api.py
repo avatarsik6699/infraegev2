@@ -168,9 +168,10 @@ async def settle(db: AsyncSession, invoice_no: int, status: Status) -> None:
 
 async def process(db: AsyncSession, gateway: provider.PaymentProvider, note: Notification) -> None:
     """Record the event once, apply what the signed notification states, then ask the
-    provider for its own record to keep the operation key for refunds."""
+    provider for its own record to keep the operation key for refunds. Replays of an already
+    processed event short-circuit before calling the provider again."""
     async with db.begin():
-        await db.execute(
+        inserted = await db.scalar(
             insert(ProviderEvent)
             .values(
                 provider=gateway.name,
@@ -179,7 +180,17 @@ async def process(db: AsyncSession, gateway: provider.PaymentProvider, note: Not
                 status="received",
             )
             .on_conflict_do_nothing(index_elements=["provider", "event_key"])
+            .returning(ProviderEvent.id)
         )
+        if inserted is None:
+            existing_status = await db.scalar(
+                select(ProviderEvent.status).where(
+                    ProviderEvent.provider == gateway.name,
+                    ProviderEvent.event_key == note.event_key,
+                )
+            )
+            if existing_status == "processed":
+                return
         if note.payer_email:
             # Change 228: the buyer's receipt address becomes the payment's contact, unless the
             # account's own confirmed address is already there; an account deleted meanwhile

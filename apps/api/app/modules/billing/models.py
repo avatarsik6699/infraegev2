@@ -61,6 +61,11 @@ class Payment(Base):
             "created_at",
             postgresql_where="status IN ('created', 'pending')",
         ),
+        Index(
+            "ix_billing_payment_paid_at",
+            "paid_at",
+            postgresql_where="status IN ('succeeded', 'refunded')",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -128,6 +133,8 @@ class Refund(Base):
     __table_args__ = (
         CheckConstraint("status IN ('requested', 'pending', 'succeeded', 'failed')", name="status"),
         CheckConstraint("amount_kopecks > 0", name="amount"),
+        Index("ix_billing_refund_payment_id", "payment_id"),
+        Index("ix_billing_refund_status_completed", "status", "completed_at"),
     )
 
     id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)

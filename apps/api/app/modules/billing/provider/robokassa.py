@@ -200,15 +200,17 @@ class Robokassa:
             raise ProviderError(f"Robokassa status unavailable: {failure(exc)}") from exc
         result = find(root, "Result", "Code")
         if result == "3":  # the invoice is unknown: the buyer never reached the pay page
-            return Status("pending")
+            return Status("pending", unstarted=True)
         if result != "0":
             raise ProviderError(f"Robokassa status error {result}")
         code = find(root, "State", "Code")
+        code_int = int(code or 0)
         amount = find(root, "Info", "OutSum")
         return Status(
-            state=STATES.get(int(code or 0), "pending"),
+            state=STATES.get(code_int, "pending"),
             amount_kopecks=kopecks(amount) if amount else None,
             provider_ref=find(root, "Info", "OpKey"),
+            unstarted=code_int == 5,
         )
 
     async def refund(
@@ -247,6 +249,8 @@ class Robokassa:
                 body = response.json()
         except (httpx.HTTPError, ValueError) as exc:
             raise ProviderError(f"Robokassa refund unavailable: {failure(exc)}") from exc
+        if not isinstance(body, dict):
+            raise ProviderError("Robokassa refund returned unexpected JSON shape")
         if not body.get("success"):
             return RefundResult("failed", message=str(body.get("message"))[:200])
         return RefundResult("pending", provider_ref=body.get("requestId"))
@@ -259,6 +263,9 @@ class Robokassa:
                 body = response.json()
         except (httpx.HTTPError, ValueError) as exc:
             raise ProviderError(f"Robokassa refund state unavailable: {failure(exc)}") from exc
+        if not isinstance(body, dict):
+            raise ProviderError("Robokassa refund state returned unexpected JSON shape")
         label = body.get("label")
-        state = {"finished": "succeeded", "canceled": "failed"}.get(label, "pending")
-        return RefundResult(state, provider_ref=provider_ref, message=label)  # type: ignore[arg-type]
+        label_text = label if isinstance(label, str) else None
+        state = {"finished": "succeeded", "canceled": "failed"}.get(label_text or "", "pending")
+        return RefundResult(state, provider_ref=provider_ref, message=label_text)  # type: ignore[arg-type]

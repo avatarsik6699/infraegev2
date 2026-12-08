@@ -92,6 +92,7 @@ class FakeProvider:
             receipt_url=f"{settings.public_origin}/fake-receipt/{invoice_no}"
             if state == "succeeded"
             else None,
+            unstarted=state == "pending",
         )
 
     async def refund(

@@ -58,6 +58,9 @@ class Status:
     amount_kopecks: int | None = None
     provider_ref: str | None = None
     receipt_url: str | None = None
+    # True when the provider reports the invoice was never paid (e.g. Robokassa Code=3 or State=5),
+    # distinguishing abandoned orders from in-flight holds (State=20/50/80).
+    unstarted: bool = False
 
 
 @dataclass(frozen=True)

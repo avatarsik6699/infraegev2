@@ -599,3 +599,213 @@ def test_jobs_settle_missed_notifications_expire_orders_and_notify(
             await engine.dispose()
 
     asyncio.run(scenario())
+
+
+def test_change_242_billing_guards_and_asset_cache(paid_site, database, monkeypatch):  # noqa: F811
+    from app.core.database import async_session
+    from app.modules.account.models import AccountActivityDay
+    from app.modules.billing.provider.port import Status
+    from app.modules.entitlement import service as entitlement_service
+
+    monkeypatch.setattr(settings, "billing_enabled", True)
+    monkeypatch.setattr(settings, "paywall_enabled", True)
+    operator: list[tuple[str, str]] = []
+
+    async def operator_mail(recipient: str, subject: str, body: str) -> None:
+        operator.append((subject, body))
+
+    monkeypatch.setattr(settings, "billing_operator_email", "operator@example.com")
+    monkeypatch.setattr(notices, "send_account_mail", operator_mail)
+    entitlement_service.invalidate_access_cache()
+
+    with TestClient(create_app()) as client:
+        headers = member(client, paid_site, "hardening242@example.com")
+        order = checkout(client, headers, "month")
+        invoice_no, amount = invoice_of(order["redirect_url"])
+        pay(client, invoice_no, amount)
+
+        # 1. Replayed ProviderEvent short-circuits without calling gateway.fetch_status again.
+        fetch_calls = 0
+        original_fetch = FakeProvider.fetch_status
+
+        async def counting_fetch(self, inv: int):
+            nonlocal fetch_calls
+            fetch_calls += 1
+            return await original_fetch(self, inv)
+
+        monkeypatch.setattr(FakeProvider, "fetch_status", counting_fetch)
+        fields = FakeProvider().settle(invoice_no, amount, "succeeded")
+        resp = client.post(
+            "/api/billing/webhooks/fake",
+            content="&".join(f"{k}={v}" for k, v in fields.items()),
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+        )
+        assert resp.status_code == 200 and resp.text == f"OK{invoice_no}"
+        assert fetch_calls == 0
+        monkeypatch.setattr(FakeProvider, "fetch_status", original_fetch)
+
+        # 2. /api/access/asset caches decisions per token and invalidates on logout.
+        resolve_calls = 0
+        original_resolve = entitlement_service.resolve
+
+        async def counting_resolve(request):
+            nonlocal resolve_calls
+            resolve_calls += 1
+            return await original_resolve(request)
+
+        monkeypatch.setattr(entitlement_service, "resolve", counting_resolve)
+        assert client.get("/api/access/asset").status_code == 204
+        assert client.get("/api/access/asset").status_code == 204
+        assert client.get("/api/access/asset").status_code == 204
+        assert resolve_calls == 1
+        monkeypatch.setattr(entitlement_service, "resolve", original_resolve)
+
+        # Logout invalidates cached asset entitlement immediately.
+        assert client.post("/api/auth/logout", headers=headers).status_code == 204
+        assert client.get("/api/access/asset").status_code == 403
+
+        # Re-login and create a second order to test in-flight hold + partial/manual refunds.
+        relogin = client.post(
+            "/api/auth/login",
+            json={"email": "hardening242@example.com", "password": "correct horse battery"},
+            headers=ORIGIN,
+        )
+        assert relogin.status_code == 200
+        headers2 = {**ORIGIN, "X-CSRF-Token": relogin.json()["csrf_token"]}
+        hold_order = checkout(client, headers2, "month")
+        hold_invoice, _ = invoice_of(hold_order["redirect_url"])
+        manual_order = checkout(client, headers2, "month")
+        manual_invoice, manual_amount = invoice_of(manual_order["redirect_url"])
+        pay(client, manual_invoice, manual_amount)
+
+    async def db_checks():
+        engine = database_engine(database("app"), role="infraege_app")
+        try:
+            async with async_session(engine) as db:
+                # Buffered paid_chunks flushed on lifespan shutdown (3 hits above).
+                async with db.begin():
+                    days = (await db.scalars(select(AccountActivityDay))).all()
+                    assert sum(d.paid_chunks for d in days) >= 3
+
+                # 2b. Concurrent checkout with the same idempotency_key returns the same payment
+                # instead of bubbling IntegrityError into HTTP 503.
+                async with db.begin():
+                    owner_id = await db.scalar(
+                        select(Payment.user_id).where(Payment.invoice_no == invoice_no)
+                    )
+                    assert owner_id is not None
+
+                shared_key = f"race-key-{uuid4().hex}"
+
+                async def run_checkout() -> str:
+                    async with async_session(engine) as session, session.begin():
+                        row = await service.checkout(
+                            session,
+                            user_id=owner_id,
+                            email="hardening242@example.com",
+                            plan_id="month",
+                            offer_version=current_offer().version,
+                            idempotency_key=shared_key,
+                            return_path=None,
+                            provider="fake",
+                        )
+                        return str(row.id)
+
+                first_pid, second_pid = await asyncio.gather(run_checkout(), run_checkout())
+                assert first_pid == second_pid
+
+                # 3. Two partial refunds summing to 100% move payment.status to "refunded",
+                # and a third request returns None (remainder == 0).
+                async with db.begin():
+                    payment = await db.scalar(
+                        select(Payment).where(Payment.invoice_no == invoice_no)
+                    )
+                    assert payment is not None
+                    payment_id = payment.id
+                    r1 = await service.request_refund(db, payment, 20_000, "operator", key="p242:1")
+                    assert r1 is not None
+                    r1_id = r1.id
+                assert (
+                    await service.execute_refund(db, FakeProvider(), r1_id)
+                ).status == "succeeded"
+
+                # Guard against concurrent execute_refund: status becomes "pending" before
+                # gateway.refund runs, so a second overlapping call does not invoke gateway.refund.
+                async with db.begin():
+                    payment = await db.get(Payment, payment_id, populate_existing=True)
+                    assert payment is not None
+                    assert payment.status == "succeeded"
+                    # Oversized request is capped to remaining (29_000).
+                    r2 = await service.request_refund(db, payment, 99_000, "operator", key="p242:2")
+                    assert r2 is not None and r2.amount_kopecks == amount - 20_000
+                    r2_id = r2.id
+
+                gateway_calls = 0
+
+                class RaceProbe(FakeProvider):
+                    async def refund(
+                        self, invoice_no: int, amount_kopecks: int, full: bool, item_name: str
+                    ):
+                        nonlocal gateway_calls
+                        gateway_calls += 1
+                        async with async_session(engine) as other_db:
+                            second = await service.execute_refund(other_db, FakeProvider(), r2_id)
+                            assert second.status == "pending"
+                        return await super().refund(invoice_no, amount_kopecks, full, item_name)
+
+                done2 = await service.execute_refund(db, RaceProbe(), r2_id)
+                assert done2.status == "succeeded" and gateway_calls == 1
+                async with db.begin():
+                    payment = await db.get(Payment, payment_id, populate_existing=True)
+                    assert payment is not None and payment.status == "refunded"
+                    assert (
+                        await service.request_refund(db, payment, 100, "operator", key="p242:3")
+                        is None
+                    )
+
+                # 4. In-flight hold (Code=50 -> unstarted=False) is NOT expired by settle_open.
+                async with db.begin():
+                    await db.execute(
+                        text(
+                            "UPDATE practice.billing_payment SET created_at = now() - "
+                            "interval '2 hours' WHERE invoice_no = :inv"
+                        ),
+                        {"inv": hold_invoice},
+                    )
+
+                class InFlightHold(FakeProvider):
+                    async def fetch_status(self, invoice_no: int) -> Status:
+                        if invoice_no == hold_invoice:
+                            return Status("pending", unstarted=False)
+                        return await super().fetch_status(invoice_no)
+
+                await jobs.settle_open(db, InFlightHold())
+                async with db.begin():
+                    hold_status = await db.scalar(
+                        select(Payment.status).where(Payment.invoice_no == hold_invoice)
+                    )
+                    assert hold_status == "created"
+
+                # 5. Manual full refund does not trigger false reconcile_mismatch alert.
+                async with db.begin():
+                    mp = await db.scalar(
+                        select(Payment).where(Payment.invoice_no == manual_invoice)
+                    )
+                    assert mp is not None
+                    mr = await service.request_refund(
+                        db, mp, manual_amount, "operator", key="p242:manual"
+                    )
+                    assert mr is not None
+                    mr_id = mr.id
+                await service.refund_paid_manually(db, mr_id, "manual transfer 242")
+                operator.clear()
+                # Provider ledger marks the provider-refunded payment refunded, while the
+                # manually refunded payment stays "succeeded" at the provider (no provider call).
+                LEDGER[invoice_no] = ("refunded", amount)
+                LEDGER[manual_invoice] = ("succeeded", manual_amount)
+                await jobs.reconcile(db, FakeProvider())
+                assert not any("сверка с провайдером" in subj for subj, _ in operator)
+        finally:
+            await engine.dispose()
+
+    asyncio.run(db_checks())

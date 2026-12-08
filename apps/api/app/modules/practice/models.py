@@ -30,6 +30,7 @@ class TaskRecord(Base):
         Index("ix_task_catalog_order", "exam_order", "difficulty", "id", postgresql_where=VISIBLE),
         Index("ix_task_catalog_difficulty", "difficulty", "id", postgresql_where=VISIBLE),
         Index("ix_task_exam_numbers", "exam_numbers", postgresql_using="gin"),
+        Index("ix_task_skills", "skills", postgresql_using="gin"),
     )
     id: Mapped[str] = mapped_column(String(120), primary_key=True)
     content: Mapped[dict[str, Any]] = mapped_column(JSONB)

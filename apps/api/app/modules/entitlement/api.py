@@ -6,7 +6,7 @@ from typing import Annotated, Any, Literal, cast
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from app.core.config import settings
-from app.modules.entitlement.service import AccessUnavailable, Viewer, record_paid_chunk
+from app.modules.entitlement.service import AccessUnavailable, Viewer, queue_paid_chunk
 from app.modules.practice.schemas import StrictModel
 
 router = APIRouter(prefix="/access", tags=["access"])
@@ -63,9 +63,9 @@ async def get_access(current: ViewerDep, response: Response) -> AccessView:
 @router.get("/asset", status_code=204, include_in_schema=False)
 async def check_asset(current: ViewerDep) -> Response:
     """Nginx `auth_request` for /assets/paid/: 204 serves the chunk, 403 refuses it."""
-    if await current.may_read_paid():
+    if await current.may_read_paid_asset():
         state = current.cached()
         if settings.paywall_enabled and state is not None and state.user_id is not None:
-            await record_paid_chunk(current.request, state.user_id)
+            queue_paid_chunk(current.request, state.user_id)
         return Response(status_code=204, headers={"Cache-Control": "no-store"})
     return Response(status_code=403, headers={"Cache-Control": "no-store"})

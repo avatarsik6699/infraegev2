@@ -147,6 +147,9 @@ async def restrict(
 
         await end_access_with_refund(db, user_id, "restriction")
     await db.flush()
+    from app.modules.entitlement.service import invalidate_access_cache
+
+    invalidate_access_cache(user_id)
     return row
 
 
@@ -177,6 +180,9 @@ async def lift(db: AsyncSession, user_id: UUID, *, compensate: bool = False) -> 
                 .values(ends_at=AccessGrant.ends_at + taken)
             )
     await db.flush()
+    from app.modules.entitlement.service import invalidate_access_cache
+
+    invalidate_access_cache(user_id)
     return len(rows)
 
 

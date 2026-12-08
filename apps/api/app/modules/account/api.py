@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import base64
 import hashlib
 from collections.abc import AsyncIterator
@@ -21,7 +20,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.core.database import request_engine
+from app.core.database import async_session, request_engine
 from app.modules.account import fake_provider, service
 from app.modules.account.device import Device, device_of, set_device_cookie
 from app.modules.account.mail import MailUnavailable, send_account_mail
@@ -142,10 +141,13 @@ def require_origin(request: Request) -> None:
 async def account_db(request: Request, response: Response) -> AsyncIterator[AsyncSession]:
     response.headers["Cache-Control"] = "no-store"
     try:
+        # Change 242: DB connection/lock/statement limits live on the engine (`pool_timeout=5`,
+        # `connect timeout=2`, `lock_timeout=2s`, `statement_timeout=30s`), not around the full
+        # HTTP handler lifetime, so 10s Robokassa or 5s SMTP calls outside DB transactions are not
+        # cancelled into HTTP 503.
         async with (
-            asyncio.timeout(8),
             request_engine(request, settings.account_database_url, role="infraege_app") as engine,
-            AsyncSession(engine) as db,
+            async_session(engine) as db,
         ):
             yield db
     except (OSError, TimeoutError, SQLAlchemyError, PostgresError, ValueError) as exc:
@@ -486,11 +488,13 @@ async def _complete_provider(
     return response
 
 
-async def pending_challenge(request: Request, db: AsyncSession) -> AccountProviderChallenge:
+async def pending_challenge(
+    request: Request, db: AsyncSession, *, for_update: bool = False
+) -> AccountProviderChallenge:
     browser_token = request.cookies.get(provider_cookie_name())
     if not browser_token or len(browser_token) > 256 or not browser_token.isascii():
         raise HTTPException(404, "no pending sign-in")
-    challenge = await db.scalar(
+    query = (
         select(AccountProviderChallenge)
         .where(
             AccountProviderChallenge.browser_hash == token_hash(browser_token),
@@ -499,8 +503,10 @@ async def pending_challenge(request: Request, db: AsyncSession) -> AccountProvid
         )
         .order_by(AccountProviderChallenge.created_at.desc())
         .limit(1)
-        .with_for_update()
     )
+    if for_update:
+        query = query.with_for_update()
+    challenge = await db.scalar(query)
     if challenge is None or challenge.provider not in enabled_providers():
         raise HTTPException(404, "no pending sign-in")
     return challenge
@@ -522,7 +528,7 @@ async def provider_register(
     device, fresh_device = device_of(request)
     try:
         async with db.begin():
-            challenge = await pending_challenge(request, db)
+            challenge = await pending_challenge(request, db, for_update=True)
             subject = challenge.pending_subject
             assert subject is not None
             return_path = challenge.return_path

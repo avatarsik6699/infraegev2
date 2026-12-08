@@ -72,4 +72,12 @@ printf '191_01\n' > "$test_root/previous/infra/database-schema"
 if application_schema_preflight "$test_root/candidate" "$test_root/previous" "$test_root/proof"; then exit 1; fi
 application_allowed_transition 140_01 198_01
 if application_allowed_transition 191_01 198_01; then exit 1; fi
+# Change 242: 242_01 follows 198_01 only (additive indexes).
+printf '242_01\n' > "$test_root/candidate/infra/database-schema"
+printf '198_01\n' > "$test_root/previous/infra/database-schema"
+if application_schema_preflight "$test_root/candidate" "$test_root/previous" "$test_root/proof"; then exit 1; fi
+printf '242_01 %s\n' "$DEPLOY_SHA" > "$test_root/proof"
+application_schema_preflight "$test_root/candidate" "$test_root/previous" "$test_root/proof"
+application_allowed_transition 198_01 242_01
+if application_allowed_transition 140_01 242_01; then exit 1; fi
 echo 'Deploy preflight: PASS (sourceable env, compatible schema, exact candidate acceptance)'

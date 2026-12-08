@@ -2,7 +2,7 @@
 
 # Ordered schema heads; a transition is allowed only from the immediately previous head, or
 # along a reviewed skip below.
-APPLICATION_SCHEMAS=(122_01 140_01 191_01 192_01 198_01)
+APPLICATION_SCHEMAS=(122_01 140_01 191_01 192_01 198_01 242_01)
 # Change 192: production runs 140_01 (191_01 was never released). Both later heads are
 # additive, so one isolated rehearsal of 140_01 -> 192_01 proves the whole step.
 # Change 198: neither 192_01 was released; one rehearsal of 140_01 -> 198_01 proves it.

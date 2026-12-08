@@ -282,3 +282,32 @@ def test_refund_state_maps_labels(monkeypatch):
         lambda request: httpx.Response(200, json={"requestId": "r-1", "label": "canceled"}),
     )
     assert asyncio.run(robokassa.Robokassa().refund_state("r-1")).state == "failed"
+
+
+def test_unstarted_vs_inflight_hold_and_non_dict_refund_json(monkeypatch):
+    transport(
+        monkeypatch, lambda request: httpx.Response(200, content=UNKNOWN_INVOICE.encode("utf-8"))
+    )
+    unknown = asyncio.run(robokassa.Robokassa().fetch_status(7))
+    assert unknown.state == "pending" and unknown.unstarted is True
+
+    transport(monkeypatch, lambda request: httpx.Response(200, text=STATE_XML.format(code=5)))
+    created = asyncio.run(robokassa.Robokassa().fetch_status(7))
+    assert created.state == "pending" and created.unstarted is True
+
+    transport(monkeypatch, lambda request: httpx.Response(200, text=STATE_XML.format(code=50)))
+    inflight = asyncio.run(robokassa.Robokassa().fetch_status(7))
+    assert inflight.state == "pending" and inflight.unstarted is False
+
+    def non_dict_refund(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("OpStateExt"):
+            return httpx.Response(200, text=STATE_XML.format(code=100))
+        return httpx.Response(200, json=["unexpected"])
+
+    transport(monkeypatch, non_dict_refund)
+    with pytest.raises(ProviderError, match="unexpected JSON shape"):
+        asyncio.run(robokassa.Robokassa().refund(1001, 49_000, True, ITEM))
+
+    transport(monkeypatch, lambda request: httpx.Response(200, json="not-a-dict"))
+    with pytest.raises(ProviderError, match="unexpected JSON shape"):
+        asyncio.run(robokassa.Robokassa().refund_state("r-1"))

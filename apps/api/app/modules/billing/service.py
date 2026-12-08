@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 import structlog
 from sqlalchemy import func, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -90,25 +91,36 @@ async def checkout(
     if await checkout_paused(db):
         raise CheckoutRefused("checkout_paused")
     plan = plans()[plan_id]
-    acceptance = OfferAcceptance(
-        user_id=user_id, version=offer.version, text_sha256=offer.text_sha256
-    )
-    db.add(acceptance)
-    await db.flush()
-    payment = Payment(
-        user_id=user_id,
-        offer_acceptance_id=acceptance.id,
-        plan=plan.id,
-        amount_kopecks=plan.price_kopecks,
-        days=plan.days,
-        status="created",
-        idempotency_key=idempotency_key,
-        provider=provider,
-        return_path=safe_return_path(return_path) if return_path else None,
-        contact_email=email,
-    )
-    db.add(payment)
-    await db.flush()
+    try:
+        async with db.begin_nested():
+            acceptance = OfferAcceptance(
+                user_id=user_id, version=offer.version, text_sha256=offer.text_sha256
+            )
+            db.add(acceptance)
+            await db.flush()
+            payment = Payment(
+                user_id=user_id,
+                offer_acceptance_id=acceptance.id,
+                plan=plan.id,
+                amount_kopecks=plan.price_kopecks,
+                days=plan.days,
+                status="created",
+                idempotency_key=idempotency_key,
+                provider=provider,
+                return_path=safe_return_path(return_path) if return_path else None,
+                contact_email=email,
+            )
+            db.add(payment)
+            await db.flush()
+    except IntegrityError:
+        existing = await db.scalar(
+            select(Payment).where(Payment.idempotency_key == idempotency_key)
+        )
+        if existing is None:
+            raise
+        if existing.user_id != user_id:
+            raise CheckoutRefused("idempotency_conflict") from None
+        return existing
     return payment
 
 
@@ -138,6 +150,9 @@ async def grant_access(db: AsyncSession, payment: Payment) -> AccessGrant | None
     )
     db.add(grant)
     await db.flush()
+    from app.modules.entitlement.service import invalidate_access_cache
+
+    invalidate_access_cache(payment.user_id)
     return grant
 
 
@@ -214,9 +229,12 @@ async def request_refund(
     existing = await db.scalar(select(Refund).where(Refund.idempotency_key == idempotency_key))
     if existing is not None:
         return existing
+    remaining = await remainder_kopecks(db, payment)
+    if remaining <= 0:
+        return None
     refund = Refund(
         payment_id=payment.id,
-        amount_kopecks=min(amount_kopecks, payment.amount_kopecks),
+        amount_kopecks=min(amount_kopecks, remaining),
         reason=reason,
         status="requested",
         idempotency_key=idempotency_key,
@@ -240,6 +258,9 @@ async def end_access(db: AsyncSession, payment: Payment) -> None:
         .where(AccessGrant.payment_id == payment.id, AccessGrant.revoked_at.is_(None))
         .values(revoked_at=now())
     )
+    from app.modules.entitlement.service import invalidate_access_cache
+
+    invalidate_access_cache(payment.user_id)
 
 
 async def end_access_with_refund(db: AsyncSession, user_id: UUID, reason: str) -> None:
@@ -258,6 +279,9 @@ async def end_access_with_refund(db: AsyncSession, user_id: UUID, reason: str) -
     for payment, grant in rows.all():
         await request_refund(db, payment, unused_kopecks(payment, grant, moment), reason)
         grant.revoked_at = moment
+    from app.modules.entitlement.service import invalidate_access_cache
+
+    invalidate_access_cache(user_id)
 
 
 async def on_account_deletion(db: AsyncSession, user_id: UUID) -> None:
@@ -279,7 +303,8 @@ async def execute_refund(
     db: AsyncSession, gateway: PaymentProvider, refund_id: UUID
 ) -> RefundOutcome:
     """Send a requested refund to the provider and record the outcome. The provider call
-    happens between two short transactions; a retry reuses the same refund row."""
+    happens between two short transactions; marking `pending` under the row lock before the
+    network call prevents concurrent callers from submitting the same refund twice."""
     async with db.begin():
         refund = await db.get(Refund, refund_id, with_for_update=True)
         if refund is None:
@@ -288,6 +313,7 @@ async def execute_refund(
             return RefundOutcome(refund.id, refund.amount_kopecks, refund.status)
         payment = await db.get(Payment, refund.payment_id)
         assert payment is not None
+        refund.status = "pending"
         invoice_no, amount, full, item_name = (
             payment.invoice_no,
             refund.amount_kopecks,
@@ -437,9 +463,10 @@ async def finish_refund(db: AsyncSession, refund: Refund, state: str) -> None:
     if state != "succeeded":
         return
     refund.completed_at = now()
+    await db.flush()
     payment = await db.get(Payment, refund.payment_id, with_for_update=True)
     assert payment is not None
     await end_access(db, payment)
-    if refund.amount_kopecks >= payment.amount_kopecks:
+    if await remainder_kopecks(db, payment) <= 0:
         payment.status = "refunded"
         payment.updated_at = now()

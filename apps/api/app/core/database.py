@@ -6,11 +6,11 @@ from contextlib import asynccontextmanager
 from fastapi import Request
 from sqlalchemy import MetaData
 from sqlalchemy.engine import make_url
-from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.pool import NullPool
 
-SCHEMA_REVISION = "198_01"
+SCHEMA_REVISION = "242_01"
 SCHEMA_LOCK = 114001
 
 
@@ -41,7 +41,13 @@ def database_engine(value: str, *, role: str | None = None, pooled: bool = False
         raise ValueError("database role does not match the operation")
     pool = (
         # a new connection costs ~20 ms (TCP, SCRAM, codecs) against ~0.3 ms for a query
-        {"pool_size": 5, "max_overflow": 5, "pool_pre_ping": True, "pool_recycle": 1800}
+        {
+            "pool_size": 5,
+            "max_overflow": 5,
+            "pool_timeout": 5,
+            "pool_pre_ping": True,
+            "pool_recycle": 1800,
+        }
         if pooled
         else {"poolclass": NullPool}
     )
@@ -55,6 +61,11 @@ def database_engine(value: str, *, role: str | None = None, pooled: bool = False
             "server_settings": {"statement_timeout": "30000", "lock_timeout": "2000"},
         },
     )
+
+
+def async_session(engine: AsyncEngine) -> AsyncSession:
+    """Async session keeping loaded columns readable after commit (prevents MissingGreenlet)."""
+    return AsyncSession(engine, expire_on_commit=False)
 
 
 class EnginePool:
