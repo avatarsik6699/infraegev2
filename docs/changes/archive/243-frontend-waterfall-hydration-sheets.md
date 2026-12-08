@@ -9,7 +9,7 @@
 | Change | `243` |
 | Slug | `frontend-waterfall-hydration-sheets` |
 | Title | Frontend waterfall removal, SSR hydration stability, and LiveSheet performance |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/243-frontend-waterfall-hydration-sheets` |
 
 ---
@@ -87,7 +87,7 @@ See `docs/SPEC.md` §5 and `docs/FRONTEND.md` §2–§6 and the Files list above
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Run `web-lint`, `web-typecheck`, `paid-leak` (`pnpm --filter web build && node scripts/check-paid-leak.mjs`), focused Vitest suites, `typescript-lsp`, live `make dev`, and Playwriter desktop + mobile verification (checking network tab for single `/api/progress` and mobile lesson progress rendering).
