@@ -9,7 +9,7 @@
 | Change | `242` |
 | Slug | `billing-entitlement-db-hardening` |
 | Title | Billing reliability, fast asset entitlement gate, and DB indexes |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/242-billing-entitlement-db-hardening` |
 
 ---
@@ -83,7 +83,7 @@ See `docs/SPEC.md` §3–§4, §6–§7 and the Files list above. Do not hand-co
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Run focused API suites (`test_robokassa.py`, `test_billing.py`, `test_devices_restrictions.py`, `test_minimal_bank.py`), `deploy-preflight.test.sh`, `application_db_test.py`, `make dev` (validates `alembic upgrade head && alembic check` on local dev DB), and Playwriter smoke on `http://localhost:8080`.
