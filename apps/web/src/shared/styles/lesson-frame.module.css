@@ -49,9 +49,13 @@
   margin-bottom: var(--space-3);
 }
 
-/* F38: lesson progress under «На этой странице» (wide screens). */
+/* F38: lesson progress under «На этой странице» (wide screens) and inside the left menu below 72rem. */
 .pageProgress {
   margin-top: var(--space-3);
+}
+
+.railProgress {
+  display: none;
 }
 
 .pageHead {
@@ -177,6 +181,10 @@
 
   .pageRail {
     display: none;
+  }
+
+  .railProgress {
+    display: block;
   }
 }
 

@@ -6,7 +6,6 @@ import { courseIdentity, getCourseLessons } from "~/entities/course";
 import { cssUtils } from "~/shared/lib/css-utils";
 import { Breadcrumbs } from "~/shared/components/breadcrumbs";
 import { Typography } from "~/shared/components/typography";
-import { useMediaQuery } from "~/shared/lib/media-query";
 import { russianCount } from "~/shared/lib/russian-count";
 import { theoryLinkLabel } from "~/shared/lib/theory-link-label";
 import { useAccountSession } from "~/features/account";
@@ -105,9 +104,8 @@ export const CourseLessonPage: React.FC<CourseLessonPageTypes.Props> = (
           ) ?? 0) + 1,
         )}`
       : undefined;
-  // F38: progress sits under «На этой странице»; below 72rem it moves into
-  // the course menu. One instance either way.
-  const narrow = useMediaQuery("(max-width: 72rem)");
+  // F38 / Change 243: progress sits under «На этой странице» on wide screens and
+  // inside the course menu below 72rem via CSS breakpoints (no post-mount JS remount).
   const progress = (
     <LessonProgressPanel
       kind="course_lesson"
@@ -158,7 +156,7 @@ export const CourseLessonPage: React.FC<CourseLessonPageTypes.Props> = (
               modules={modules}
               currentLessonId={props.lesson.id}
               masteredLessonIds={masteredLessonIds}
-              progress={narrow ? progress : null}
+              progress={<div className={styles.railProgress}>{progress}</div>}
               locks={accessState.locks(props.access)}
             />
           </div>
@@ -287,9 +285,7 @@ export const CourseLessonPage: React.FC<CourseLessonPageTypes.Props> = (
         >
           <div className={styles.pageRailContents}>
             <PageOutline items={outline} />
-            {narrow ? null : (
-              <div className={styles.pageProgress}>{progress}</div>
-            )}
+            <div className={styles.pageProgress}>{progress}</div>
           </div>
         </aside>
       </main>

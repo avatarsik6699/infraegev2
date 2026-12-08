@@ -105,9 +105,9 @@ export function tokenize(formula: string): Token[] {
   const body = formula.startsWith("=") ? formula.slice(1) : formula;
   const offset = formula.length - body.length;
   const toks: Token[] = [];
-  const re = new RegExp(TOKEN.source, TOKEN.flags);
+  TOKEN.lastIndex = 0;
   let m: RegExpExecArray | null;
-  while (re.lastIndex < body.length && (m = re.exec(body))) {
+  while (TOKEN.lastIndex < body.length && (m = TOKEN.exec(body))) {
     let kind: (typeof KINDS)[number] = null;
     for (let i = 1; i < KINDS.length; i++)
       if (m[i] !== undefined) {

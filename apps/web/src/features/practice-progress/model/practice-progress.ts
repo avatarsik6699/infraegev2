@@ -36,7 +36,8 @@ function create(accountId?: string) {
     examNumbers: {},
     hydrated: false,
     status: accountId ? "loading" : "guest",
-    setHydrated: () => set({ hydrated: true, status: "ready" }),
+    setHydrated: () =>
+      set({ hydrated: true, status: accountId ? "ready" : "guest" }),
     setUnavailable: () => set({ hydrated: false, status: "error" }),
     clear: () => set({ history: {}, examNumbers: {} }),
     markSolved: (id, revision) => {

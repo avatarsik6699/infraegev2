@@ -16,17 +16,17 @@ export const Route = createFileRoute("/ege_/$slug/praktika")({
     const publication = lessonPublications.find(
       (item) => item.routeSlug === params.slug,
     );
-    // Change 222: only this topic's module loads, before rendering.
+    // Change 222 / 243: preload this topic's module concurrently with practice and access reads.
     const outline = findTopicOutline(params.slug);
-    const lesson = outline ? await lazyValue.preload(outline.load) : undefined;
-    if (!publication || !lesson) throw notFound();
-    const [routeData, access] = await Promise.all([
+    if (!publication || !outline) throw notFound();
+    const [lesson, routeData, access] = await Promise.all([
+      lazyValue.preload(outline.load),
       getTopicLessonRouteData({ data: params.slug }),
       getAccessState(),
     ]);
+    if (!routeData) throw notFound();
     if (accessState.opens(access))
       await paidContent.preload(lesson.paidPractice?.load);
-    if (!routeData) throw notFound();
     const offer =
       lesson.paidPractice && accessState.locks(access)
         ? await getOffer()

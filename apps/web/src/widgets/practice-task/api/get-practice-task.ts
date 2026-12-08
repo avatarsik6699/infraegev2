@@ -32,7 +32,10 @@ export const getPracticeTask = createServerFn({ method: "GET" })
     }
     const result = await loadStandaloneTask(data);
     if (result.status !== "ready") {
-      setResponseStatus(result.status === "missing" ? 404 : 503);
+      const errorStatus = { missing: 404, locked: 403, unavailable: 503 }[
+        result.status
+      ];
+      setResponseStatus(errorStatus);
       return { ...result, links: [] };
     }
     // Change 222: a link loads only the module of the topic or lesson it names.

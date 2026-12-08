@@ -87,15 +87,13 @@ export const Route = createFileRoute("/courses_/$courseSlug/$lessonSlug")({
       params.lessonSlug,
     );
     if (!course || !lesson) throw notFound();
-    // Change 222: only this lesson's module loads, before rendering.
+    // Change 222 / 243: preload only this lesson's module concurrently with API reads.
     const outline = findCourseLessonOutline(
       params.courseSlug,
       params.lessonSlug,
     );
-    const definition = outline
-      ? await lazyValue.preload(outline.load)
-      : undefined;
-    const [routeData, practiceSummary, access] = await Promise.all([
+    const [definition, routeData, practiceSummary, access] = await Promise.all([
+      outline ? lazyValue.preload(outline.load) : Promise.resolve(undefined),
       getCourseLessonRouteData({
         data: {
           courseRouteSlug: params.courseSlug,

@@ -300,11 +300,22 @@
   outline: none;
 }
 
-.cell[data-changed] {
-  animation: changed 1.2s ease-out;
+/* Change 243: alternating keyframes restart the highlight without remounting <td> nodes. */
+.cell[data-changed="0"] {
+  animation: changed-a 1.2s ease-out;
 }
 
-@keyframes changed {
+.cell[data-changed="1"] {
+  animation: changed-b 1.2s ease-out;
+}
+
+@keyframes changed-a {
+  from {
+    background: color-mix(in srgb, var(--color-link) 18%, var(--color-surface));
+  }
+}
+
+@keyframes changed-b {
   from {
     background: color-mix(in srgb, var(--color-link) 18%, var(--color-surface));
   }

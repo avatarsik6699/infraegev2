@@ -1,23 +1,23 @@
 import {
-  createRootRouteWithContext,
+  createRootRoute,
   Outlet,
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
-import type { AppRouterContext } from "~/router";
 import { AppDocumentHead, AppProviders, RouteError } from "~/app";
 import { getOffer } from "~/entities/billing";
 import { siteConfig } from "~/shared/config/site";
 import { SiteFlagsProvider } from "~/shared/lib/site-flags";
 import "~/app/styles.css";
 
-export const Route = createRootRouteWithContext<AppRouterContext>()({
-  // Change 192: the footer links plans, the offer and refunds only while selling
-  // is on (BILLING_ENABLED); the server keeps the answer for a minute.
+export const Route = createRootRoute({
+  // Change 192 / 243: the footer links plans, the offer and refunds only while selling
+  // is on (BILLING_ENABLED); match the server's 60s offer cache instead of freezing
+  // prerendered routes indefinitely.
   loader: async () => ({
     billing: Boolean((await getOffer().catch(() => undefined))?.billing),
   }),
-  staleTime: Infinity,
+  staleTime: 60_000,
   head: () => ({
     meta: [
       { charSet: "utf-8" },

@@ -19,8 +19,22 @@ export namespace LessonProgressTypes {
     headingId?: string;
   };
 
+  export type ServerProgressRecord = {
+    context_kind: string;
+    context_id: string;
+    task_id: string;
+    solution_revision: number;
+    exam_numbers?: readonly number[];
+  };
+
+  export type ServerProgressState =
+    | { status: "loading" }
+    | { status: "ready"; results: readonly ServerProgressRecord[] }
+    | { status: "error" };
+
   export type ProviderProps = {
     children: React.ReactNode;
     accountId?: string;
+    serverProgress?: ServerProgressState;
   };
 }

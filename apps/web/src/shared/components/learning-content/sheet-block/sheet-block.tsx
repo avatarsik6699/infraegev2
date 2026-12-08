@@ -133,16 +133,20 @@ const LiveSheet: React.FC<SheetBlockProps> = (props) => {
     [props, book],
   );
   const selectedText = inputOf(book, selection.sheet, selection.addr);
-  const frames = enhanced
-    ? framesOf(selectedText, selection.sheet)
-    : framesOf(
-        props.select
-          ? (props.sheets.find((s) => s.name === props.select?.[0])?.inputs[
-              props.select[1]
-            ] ?? "")
-          : "",
-        props.select?.[0] ?? props.sheets[0].name,
-      );
+  const frames = useMemo(
+    () =>
+      enhanced
+        ? framesOf(selectedText, selection.sheet)
+        : framesOf(
+            props.select
+              ? (props.sheets.find((s) => s.name === props.select?.[0])?.inputs[
+                  props.select[1]
+                ] ?? "")
+              : "",
+            props.select?.[0] ?? props.sheets[0].name,
+          ),
+    [enhanced, selectedText, selection.sheet, props.select, props.sheets],
+  );
   const multi = props.sheets.length > 1;
   const lines = useMemo(() => barLines(props.sheets), [props.sheets]);
   const barText = enhanced
@@ -150,7 +154,7 @@ const LiveSheet: React.FC<SheetBlockProps> = (props) => {
     : (props.sheets.find((s) => s.name === props.select?.[0])?.inputs[
         props.select?.[1] ?? ""
       ] ?? "");
-  const layout = formulaLayout(barText);
+  const layout = useMemo(() => formulaLayout(barText), [barText]);
   const foldable = layout.length > 1;
 
   // the whole screen: the Fullscreen API where there is one, else the block
@@ -518,9 +522,7 @@ const LiveSheet: React.FC<SheetBlockProps> = (props) => {
                         const flash = changed.keys.has(key);
                         return (
                           <td
-                            key={
-                              flash ? `${addr}-${String(changed.round)}` : addr
-                            }
+                            key={addr}
                             ref={(node) => {
                               if (node) cellRefs.current.set(key, node);
                               else cellRefs.current.delete(key);
@@ -540,7 +542,9 @@ const LiveSheet: React.FC<SheetBlockProps> = (props) => {
                             data-ref={frame?.color}
                             data-edge={frame?.edge}
                             data-at={at}
-                            data-changed={flash || undefined}
+                            data-changed={
+                              flash ? String(changed.round % 2) : undefined
+                            }
                             role={enhanced ? "gridcell" : undefined}
                             aria-selected={enhanced ? selected : undefined}
                             tabIndex={tabStop(enhanced, selected || entry)}

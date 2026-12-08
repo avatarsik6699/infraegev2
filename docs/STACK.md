@@ -12,7 +12,7 @@
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React + TanStack Start (SSR/SSG, file-based routing and automatic route splitting) on Vite **8.2.4 exact** (Rolldown/Oxc); Base UI **1.7.0 exact** with local CSS Modules; Zustand **5.0.12 exact** for the cross-route lesson-progress registry; synchronous Python tokenization through `@speed-highlight/core` **2.0.0 exact**; TanStack Query for future server state; generated `openapi-typescript` contracts with `openapi-fetch` transport |
+| Frontend | React + TanStack Start (SSR/SSG, file-based routing and automatic route splitting) on Vite **8.2.4 exact** (Rolldown/Oxc); Base UI **1.7.0 exact** with local CSS Modules; Zustand **5.0.12 exact** for the cross-route lesson/practice progress registries; synchronous Python tokenization through `@speed-highlight/core` **2.0.0 exact**; generated `openapi-typescript` contracts with `openapi-fetch` transport |
 | Backend | Python/FastAPI (`apps/api`) |
 | Database | PostgreSQL 18.6, separate runtime/app/import/migration/backup roles; Alembic `242_01`, additive account/progress, billing, device and index schema and generated catalog columns on the isolated bank volume |
 | Observability | Health, structured server logs, fail2ban and scheduled external availability/TLS probe |
@@ -354,8 +354,7 @@ Tooling facts: `eslint.config.js` enforces the downward import zones and the pla
 (raw `window`, `document`, `navigator`, storage, `fetch`, `process` only in owning adapters,
 `shared/config/client-env.ts` and `*.server.ts`). TanStack route modules keep two narrow
 unsafe-value exemptions (generated augmentation resolved by `tsc` but not Project Service) plus
-the route-only `only-throw-error` exemption for `notFound()`. Server state uses a per-router
-TanStack Query client; regenerate `contracts/openapi.json` and `shared/api/schema.ts` with
+the route-only `only-throw-error` exemption for `notFound()`. Regenerate `contracts/openapi.json` and `shared/api/schema.ts` with
 `pnpm api:generate` and prove no drift with `pnpm api:check`.
 
 ### Backend modules (`apps/api/app/`)

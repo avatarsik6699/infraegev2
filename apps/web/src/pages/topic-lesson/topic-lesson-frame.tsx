@@ -11,7 +11,6 @@ import { masteryTasks } from "~/entities/practice-task";
 import { ReadingPositionIndicator } from "~/features/reading-position";
 import { Breadcrumbs } from "~/shared/components/breadcrumbs";
 import { ScrollToTop } from "~/shared/components/scroll-to-top";
-import { useMediaQuery } from "~/shared/lib/media-query";
 import { scrollToTop } from "~/shared/lib/scroll-to-top";
 import { PageOutline } from "~/widgets/lesson-outline";
 import { LessonProgressPanel } from "~/widgets/lesson-progress-panel";
@@ -48,9 +47,8 @@ export const TopicLessonFrame: React.FC<TopicLessonPageTypes.FrameProps> = (
   const currentTitle =
     subtopics.find((subtopic) => subtopic.slug === props.current)?.title ??
     "Практика и итог";
-  // F38: progress sits under «На этой странице»; below 72rem that rail is
-  // hidden, so it moves into the subtopic menu. One instance either way.
-  const narrow = useMediaQuery("(max-width: 72rem)");
+  // F38 / Change 243: progress sits under «На этой странице» on wide screens and
+  // inside the subtopic menu below 72rem via CSS breakpoints (no post-mount JS remount).
   const progress = props.practiceUnavailable ? null : (
     <LessonProgressPanel
       kind="topic_lesson"
@@ -80,7 +78,11 @@ export const TopicLessonFrame: React.FC<TopicLessonPageTypes.FrameProps> = (
                   props.tasks.filter((task) => task.theoryLinks.length === 0),
                 ).length
               }
-              progress={narrow ? progress : null}
+              progress={
+                progress ? (
+                  <div className={styles.railProgress}>{progress}</div>
+                ) : null
+              }
               locks={accessState.locks(props.access)}
             />
           </div>
@@ -119,7 +121,7 @@ export const TopicLessonFrame: React.FC<TopicLessonPageTypes.FrameProps> = (
         >
           <div className={styles.pageRailContents}>
             <PageOutline items={props.outline} />
-            {!narrow && progress ? (
+            {progress ? (
               <div className={styles.pageProgress}>{progress}</div>
             ) : null}
           </div>

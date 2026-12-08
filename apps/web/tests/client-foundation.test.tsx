@@ -1,11 +1,6 @@
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import {
-  AppNavigationProgress,
-  createAppQueryClient,
-  RouteNotFound,
-  RouteError,
-} from "~/app";
+import { AppNavigationProgress, RouteNotFound, RouteError } from "~/app";
 import { EmptyState } from "~/shared/components/empty-state";
 import { render } from "./render";
 
@@ -63,15 +58,6 @@ describe("client foundation states", () => {
     expect(links).toHaveLength(1);
     expect(links[0]?.getAttribute("href")).toBe("/");
     expect(links[0]?.textContent).toContain("На главную");
-  });
-
-  it("creates isolated query clients with requests configured for no retries", () => {
-    const first = createAppQueryClient();
-    const second = createAppQueryClient();
-
-    expect(first).not.toBe(second);
-    expect(first.getDefaultOptions().queries?.retry).toBe(false);
-    expect(first.getDefaultOptions().mutations?.retry).toBe(false);
   });
 
   it("renders a semantic empty state", () => {

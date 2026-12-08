@@ -24,20 +24,23 @@ export const Route = createFileRoute("/ege_/$slug/$subtopic")({
     const publication = lessonPublications.find(
       (item) => item.routeSlug === params.slug,
     );
-    // Change 222: only this topic's module loads, before rendering, so the page reads
-    // it synchronously and SSR HTML stays complete.
+    // Change 222 / 243: validate from the generated outline first, then preload the
+    // topic module concurrently with practice and access reads.
     const outline = findTopicOutline(params.slug);
-    const lesson = outline ? await lazyValue.preload(outline.load) : undefined;
-    const subtopic = lesson ? findSubtopic(lesson, params.subtopic) : undefined;
-    if (!publication || !subtopic) throw notFound();
+    const subtopicOutline = outline?.subtopics.find(
+      (item) => item.slug === params.subtopic,
+    );
+    if (!publication || !outline || !subtopicOutline) throw notFound();
     // Change 192: every topic page knows the visitor's access, so the tree locks
     // paid subtopics of every topic alike; paid text renders from a loaded module,
     // never a suspended boundary, so SSR HTML stays complete without JavaScript.
-    const [routeData, access] = await Promise.all([
+    const [lesson, routeData, access] = await Promise.all([
+      lazyValue.preload(outline.load),
       getTopicLessonRouteData({ data: params.slug }),
       getAccessState(),
     ]);
-    if (!routeData) throw notFound();
+    const subtopic = findSubtopic(lesson, params.subtopic);
+    if (!subtopic || !routeData) throw notFound();
     if (accessState.opens(access))
       await paidContent.preload(subtopic.paid?.load);
     // prices only for a visitor who meets the paywall here

@@ -72,6 +72,10 @@
   composes: pageProgress from "../../shared/styles/lesson-frame.module.css";
 }
 
+.railProgress {
+  composes: railProgress from "../../shared/styles/lesson-frame.module.css";
+}
+
 .head {
   composes: pageHead from "../../shared/styles/lesson-frame.module.css";
 }

@@ -1,10 +1,11 @@
 /** Loads a value on demand, usually a content module's export. */
 type Loader<Value> = () => Promise<Value>;
 
-/** React reads `status`/`value` of a settled thenable without suspending. */
+/** React reads `status`/`value`/`reason` of a settled thenable without suspending. */
 type TrackedPromise<Value> = Promise<Value> & {
   status?: string;
   value?: Value;
+  reason?: unknown;
 };
 
 // Content modules are static, the same for every viewer, so one promise per loader
@@ -22,7 +23,9 @@ function load<Value>(loader: Loader<Value>): TrackedPromise<Value> {
       promise.status = "fulfilled";
       promise.value = value;
     },
-    () => {
+    (reason: unknown) => {
+      promise.status = "rejected";
+      promise.reason = reason;
       // A failed chunk (offline, no access) is retried on the next request.
       loads.delete(loader);
     },

@@ -139,7 +139,7 @@ describe("topic lesson with unavailable practice", () => {
 
       expect(screen.getByText(`Задание ${number}`)).toBeTruthy();
       expect(screen.queryByText(/0 задач/)).toBeNull();
-      expect(screen.queryByTestId("topic-lesson-progress")).toBeNull();
+      expect(screen.queryAllByTestId("topic-lesson-progress")).toHaveLength(0);
       unmount();
 
       render(
@@ -164,7 +164,9 @@ describe("topic lesson with unavailable practice", () => {
     expect(
       screen.getByText(/^\d+ подтем\S* · 8 задач · повышенный · ≈ \d+ мин$/u),
     ).toBeTruthy();
-    expect(screen.getByTestId("topic-lesson-progress")).toBeTruthy();
+    expect(
+      screen.getAllByTestId("topic-lesson-progress").length,
+    ).toBeGreaterThan(0);
   });
 
   it("keeps the published lesson count and progress presentation", () => {
@@ -182,6 +184,8 @@ describe("topic lesson with unavailable practice", () => {
     expect(
       screen.getByText(/^\d+ подтем\S* · 5 задач · повышенный · ≈ \d+ мин$/u),
     ).toBeTruthy();
-    expect(screen.getByTestId("topic-lesson-progress")).toBeTruthy();
+    expect(
+      screen.getAllByTestId("topic-lesson-progress").length,
+    ).toBeGreaterThan(0);
   });
 });
