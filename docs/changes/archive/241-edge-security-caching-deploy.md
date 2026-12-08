@@ -9,7 +9,7 @@
 | Change | `241` |
 | Slug | `edge-security-caching-deploy` |
 | Title | Edge security headers, asset caching, keepalive, and compact deploy |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/241-edge-security-caching-deploy` |
 
 ---
@@ -71,7 +71,7 @@ See `docs/SPEC.md` §6–§8 and the Files list above. Do not hand-copy the sche
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Run Nginx isolated edge contracts (`paid-gate.test.sh`, `practice-read-limit.test.sh`, `auth-edge.test.sh`, `auxiliary-pages.test.sh`), `deploy_orchestration_test.py`, `security_gate_test.py`, `apps/api/Dockerfile` build smoke check, and local dev stack (`make dev`) header/Playwriter verification.
