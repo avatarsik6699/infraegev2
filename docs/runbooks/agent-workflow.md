@@ -13,24 +13,27 @@ bash <repository>/scripts/codex-orchestrator.sh
 ```
 
 Then invoke the existing work skill with the active change number and optional Backlog ID. The launcher changes to the
-repository and forwards normal Codex arguments. It does not change global settings, permissions
-or an existing session's model. Explicit client selections override the project default.
-Use `/status` and `/agent` to inspect the actual primary and child sessions.
+repository and forwards normal Codex arguments. The primary uses the model and reasoning effort
+from the user's Codex configuration, including `plan_mode_reasoning_effort` in Plan Mode.
+Explicit client selections take precedence.
+Use `/status` to inspect the primary session and `/subagents` to inspect its children.
 
-| Role                            | Model / effort | Deliverable                                               |
-| ------------------------------- | -------------- | --------------------------------------------------------- |
-| Primary / unclassified fallback | GPT-6.1 Sol / medium   | Scope, decomposition, integration, acceptance             |
-| `explorer`                      | Luna / high    | A bounded code-path or dependency map with references     |
-| `worker`                        | Luna / high    | Settled implementation in explicitly owned files          |
-| `tester`                        | Luna / high    | Isolated reproduction or owned behavioral tests           |
-| `architect`                     | GPT-6.1 Sol / high     | Cross-module design, dependencies and acceptance plan     |
-| `reviewer`                      | GPT-6.1 Sol / high     | Independent findings on the completed scoped diff         |
-| `escalation`                    | Astra / high   | Difficult diagnosis or consequential risk decision advice |
+| Role                  | Model / effort                      | Deliverable                                               |
+| --------------------- | ----------------------------------- | --------------------------------------------------------- |
+| Primary               | User selection                      | Scope, decomposition, integration, acceptance             |
+| Unclassified subagent | GPT-6.2 Sol / user subagent default | Scoped work assigned by the primary                       |
+| `explorer`            | GPT-6 Luna / high                   | A bounded code-path or dependency map with references     |
+| `worker`              | GPT-6 Luna / high                   | Settled implementation in explicitly owned files          |
+| `tester`              | GPT-6 Luna / high                   | Isolated reproduction or owned behavioral tests           |
+| `architect`           | GPT-6.2 Sol / high                  | Cross-module design, dependencies and acceptance plan     |
+| `reviewer`            | GPT-6.2 Sol / high                  | Independent findings on the completed scoped diff         |
+| `escalation`          | GPT-6.2 Astra / high                | Difficult diagnosis or consequential risk decision advice |
 
 The standalone `.codex/agents/*.toml` files supply `name`, `description` and
-`developer_instructions`, plus model/effort and sandbox defaults. Codex discovers these files;
+`developer_instructions`, plus each role's model and reasoning effort. Codex discovers these files;
 no duplicate `[agents.<role>]` registry is needed. `explorer` and `worker` intentionally override
-the built-in roles. Unclassified subagents default to GPT-6.1 Sol; only explicitly bounded roles use Luna.
+the built-in roles. The project sets the unclassified subagent model in `.codex/config.toml`.
+The user's `agents.default_subagent_reasoning_effort` supplies the effort when configured.
 The concurrency cap is **two children**, excluding the primary.
 
 Use the project `reviewer` for independent change acceptance and `tester` for reproduction and
@@ -44,8 +47,7 @@ delegating. If an older running session cannot see these custom roles, start a n
 do not claim role activation from the presence of TOML alone. If a model is unavailable, report
 the failure and use the capable primary for the task; do not silently change model or retry forever.
 
-Read-only role defaults are defense in depth, not an absolute boundary: Codex reapplies live
-parent permission overrides when spawning. All read-only assignments must explicitly prohibit
+Custom agents inherit the parent's live permissions. All read-only assignments must explicitly prohibit
 mutations even when the parent runs with full access. No role increases production authority.
 
 ## Automatic execution loop
@@ -101,6 +103,6 @@ When a real change feels slow, report the dominant step (the gate summary prints
 group). Do not create a benchmark platform, force all roles to run, or claim cost savings without
 usage data.
 
-Configuration reference checked 2026-09-26 with Codex CLI 0.157.1:
-[OpenAI subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) and
+For Codex configuration details, see the OpenAI guides to
+[subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) and
 [configuration precedence](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence).

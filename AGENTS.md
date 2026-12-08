@@ -137,10 +137,12 @@ playbooks:
 
 ### Model routing and delegation (Codex)
 
-The project `.codex/config.toml` selects GPT-6.2 Sol (high); `.codex/agents/` defines Luna (high)
-`explorer`, `worker`, `tester`, GPT-6.2 Sol (high) `architect`, `reviewer` and GPT-6.2 Astra (high)
-`escalation`. Do simple sequential tasks directly; delegate substantial independent work with at
-most two concurrent children, disjoint file ownership and concise context. Children never delegate.
+The primary uses the user's selected model and reasoning effort, including the Plan Mode setting.
+The project default for unclassified subagents is GPT-6.2 Sol. The roles in `.codex/agents/` use
+GPT-6 Luna/high for `explorer`, `worker` and `tester`, GPT-6.2 Sol/high for `architect` and
+`reviewer`, and GPT-6.2 Astra/high for `escalation`. Do simple sequential tasks directly. Delegate
+substantial independent work with at most two concurrent children, disjoint file ownership and
+concise context. Children never delegate.
 One parent owns Backlog updates, integration, shared gates, Docker lifecycle, cleanup, Git and
 release. After two distinct failed focused attempts, or immediately for ambiguous high-risk work,
 consult `escalation`; the technical `architect` cannot grant human approval. Full policy:
