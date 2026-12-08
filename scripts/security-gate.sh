@@ -48,14 +48,17 @@ check_range() {
     die "head must be the checked-out commit so the candidate matches the requested range"
 }
 
+GITLEAKS_IMAGE='zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f'
+TRIVY_IMAGE='aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c'
+
 gitleaks_dir() {
-  docker run --rm --volume "$repo_dir:/src:ro" zricethezav/gitleaks:v8.30.1 \
+  docker run --rm --volume "$repo_dir:/src:ro" "$GITLEAKS_IMAGE" \
     dir /src --config=/src/.gitleaks.toml --no-banner --redact
 }
 
 gitleaks_history() {
   local log_opts=$1
-  docker run --rm --volume "$repo_dir:/src:ro" zricethezav/gitleaks:v8.30.1 \
+  docker run --rm --volume "$repo_dir:/src:ro" "$GITLEAKS_IMAGE" \
     git --log-opts="$log_opts" --config=/src/.gitleaks.toml --no-banner --redact /src
 }
 
@@ -67,7 +70,7 @@ run_sast() {
 }
 
 run_config() {
-  docker run --rm --volume "$repo_dir:/src:ro" aquasec/trivy:0.76.1 \
+  docker run --rm --volume "$repo_dir:/src:ro" "$TRIVY_IMAGE" \
     fs --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
     --ignorefile /src/.trivyignore.yaml /src
 }

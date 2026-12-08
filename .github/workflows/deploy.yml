@@ -50,11 +50,16 @@ jobs:
           INFRAEGE_SSH_PASSWORD: ${{ secrets.PROD_ROOT_PASSWORD }}
           INFRAEGE_PROD_KNOWN_HOSTS: /home/runner/.ssh/known_hosts
         run: |
-          # Change 210: the practice-bank attachments (~500 MB) are imported content, never read from a
-          # release directory; leaving them out keeps the upload small on a slow runner-to-host link.
-          # Change 217: the development override must never reach a production release directory.
+          # Change 210 / 241: production runs prebuilt GHCR images and only reads Compose, ops and
+          # host runtime scripts from the release directory; keeping the archive scoped drops it
+          # from ~31 MB to <300 KB and excludes development overlays and offline authoring tools.
           git archive --format=tar.gz --output="/tmp/infraege-$DEPLOY_SHA.tar.gz" "$DEPLOY_SHA" \
-            -- . ':(exclude)content/practice-bank/files' ':(exclude)infra/docker-compose.override.yml'
+            -- infra ops scripts \
+            ':(exclude)infra/docker-compose.override.yml' \
+            ':(exclude)infra/docker-compose.dev.yml' \
+            ':(exclude)scripts/lesson_design' \
+            ':(exclude)scripts/mascot' \
+            ':(exclude)scripts/tests'
           ls -l "/tmp/infraege-$DEPLOY_SHA.tar.gz"
           source scripts/lib/production-ssh.sh
           INFRAEGE_PROD_HOST="$PROD_HOST"

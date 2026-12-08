@@ -63,13 +63,38 @@ expect 403 "$(request -H 'Cookie: __Host-kodumka_session=other' "$base/assets/pa
   'paid chunk for an account without access'
 expect 200 "$(request -H 'Cookie: __Host-kodumka_session=granted' "$base/assets/paid/x.js")" \
   'paid chunk with access'
+expect_security_headers() {
+  local what=$1
+  shift
+  local headers
+  headers=$(curl -ks -D - -o /dev/null -H 'Host: kodumka.ru' "$@" | tr -d '\r')
+  grep -qi '^strict-transport-security: max-age=31536000$' <<<"$headers" || {
+    echo "$what: missing HSTS header" >&2; exit 1
+  }
+  grep -qi '^x-content-type-options: nosniff$' <<<"$headers" || {
+    echo "$what: missing X-Content-Type-Options header" >&2; exit 1
+  }
+  grep -qi '^content-security-policy:' <<<"$headers" || {
+    echo "$what: missing CSP header" >&2; exit 1
+  }
+}
+
 cache=$(curl -ks -D - -o /dev/null -H 'Host: kodumka.ru' -H 'Cookie: __Host-kodumka_session=granted' \
   "$base/assets/paid/x.js" | tr -d '\r' | grep -i '^cache-control:')
 [[ $cache == *private* && $cache == *no-store* && $cache != *immutable* ]] || {
   echo "gated chunk cache policy: $cache" >&2
   exit 1
 }
+expect_security_headers 'paid chunk' -H 'Cookie: __Host-kodumka_session=granted' "$base/assets/paid/x.js"
+
 expect 200 "$(request "$base/assets/public-chunk.js")" 'public chunk'
+public_cache=$(curl -ks -D - -o /dev/null -H 'Host: kodumka.ru' \
+  "$base/assets/public-chunk.js" | tr -d '\r' | grep -i '^cache-control:')
+[[ $public_cache == *public* && $public_cache == *max-age=31536000* && $public_cache == *immutable* ]] || {
+  echo "public chunk cache policy: $public_cache" >&2
+  exit 1
+}
+expect_security_headers 'public chunk' "$base/assets/public-chunk.js"
 expect 404 "$(request "$base/_entitlement")" 'internal access check is not public'
 
 big=$(head -c 40000 /dev/zero | tr '\0' 'a')
@@ -77,6 +102,8 @@ expect 413 "$(request -X POST --data "InvId=1&pad=$big" "$base/api/billing/webho
   'oversized notification'
 expect 200 "$(request -X POST --data 'InvId=1' "$base/api/billing/webhooks/robokassa")" \
   'notification'
+expect_security_headers 'billing webhook' -X POST --data 'InvId=1' "$base/api/billing/webhooks/robokassa"
+expect_security_headers 'billing checkout' -X POST --data '{}' "$base/api/billing/checkout"
 # Change 198: a reader's page loads 1–3 chunks; only a downloader meets the paid budget.
 codes=$(for _ in $(seq 1 125); do
   request -H 'Cookie: __Host-kodumka_session=granted' "$base/assets/paid/x.js"; echo

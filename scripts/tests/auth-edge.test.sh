@@ -96,4 +96,19 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:
 PY
 
 grep -Fq -- '--no-access-log' "$repo_dir/apps/api/entrypoint.sh"
-printf 'Auth edge contract: PASS (bounded auth, session check on the page budget, no callback query access logging, Uvicorn access disabled)\n'
+
+# Change 241: locations setting `add_header Cache-Control` must retain edge security headers.
+for path in /api/auth/session /api/auth/login /api/tasks/1/check /health; do
+  headers=$(curl -ks -D - -o /dev/null -H 'Host: kodumka.ru' "https://127.0.0.1:$port$path" | tr -d '\r')
+  for required in \
+    '^strict-transport-security: max-age=31536000$' \
+    '^x-content-type-options: nosniff$' \
+    '^referrer-policy: strict-origin-when-cross-origin$' \
+    '^content-security-policy:'; do
+    grep -qiE "$required" <<<"$headers" || {
+      echo "$path missing required header matching $required" >&2
+      exit 1
+    }
+  done
+done
+printf 'Auth edge contract: PASS (bounded auth, session check on the page budget, security headers preserved, no callback query access logging, Uvicorn access disabled)\n'

@@ -48,6 +48,61 @@ production_ssh() {
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), "ACTIVATED")
 
+    def test_release_archive_is_compact_and_contains_runtime_files_only(self):
+        step = workflow_step("Upload release bundle")
+        archive_lines = []
+        collecting = False
+        for line in step.splitlines():
+            if line.startswith("git archive "):
+                collecting = True
+            if collecting:
+                archive_lines.append(line)
+                if not line.rstrip().endswith("\\"):
+                    break
+        self.assertTrue(archive_lines, "Upload release bundle step missing git archive")
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        with tempfile.TemporaryDirectory() as temp:
+            archive = Path(temp) / f"infraege-{sha}.tar.gz"
+            cmd = "\n".join(archive_lines).replace(
+                '"/tmp/infraege-$DEPLOY_SHA.tar.gz"', f'"{archive}"'
+            )
+            subprocess.run(
+                ["bash", "-e", "-o", "pipefail", "-c", cmd],
+                cwd=ROOT,
+                env={**os.environ, "DEPLOY_SHA": sha},
+                check=True,
+                capture_output=True,
+            )
+            self.assertLess(archive.stat().st_size, 1_000_000)
+            members = set(
+                subprocess.check_output(["tar", "-tzf", str(archive)], text=True).splitlines()
+            )
+            for required in (
+                "infra/docker-compose.yml",
+                "infra/docker-compose.prod.yml",
+                "infra/database-schema",
+                "ops/install-backup-timers.sh",
+                "scripts/deploy-remote.sh",
+                "scripts/lib/application_db/bundle.py",
+            ):
+                self.assertIn(required, members)
+            for forbidden in (
+                "infra/docker-compose.override.yml",
+                "infra/docker-compose.dev.yml",
+            ):
+                self.assertNotIn(forbidden, members)
+            for prefix in (
+                "docs/",
+                "apps/",
+                "content/",
+                "scripts/lesson_design/",
+                "scripts/tests/",
+            ):
+                self.assertFalse(
+                    any(m.startswith(prefix) for m in members),
+                    f"unexpected {prefix} in release archive",
+                )
+
     def test_independent_public_check_rejects_false_remote_success(self):
         for sha in ("a" * 40, "b" * 40):
             with self.subTest(sha=sha):
