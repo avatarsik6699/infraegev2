@@ -87,12 +87,16 @@ export const Route = createFileRoute("/ege_/$slug/$subtopic")({
     // Change 194 / 252: each subtopic page carries the EGE task number and its own lead.
     const description = `${taskLabel} ЕГЭ по информатике (${publication.title}). ${subtopic.lead ?? publication.summary}`;
     const path = `/ege/${publication.routeSlug}/${subtopic.slug}`;
+    const imagePath = pageHead.topicOgImagePath(publication.taskNumbers);
+    const imageAlt = `${taskLabel} ЕГЭ по информатике: ${publication.title}`;
     const head = pageHead.create({
       title,
       description,
       path,
       type: "article",
       noIndex: publication.status !== "published",
+      imagePath,
+      imageAlt,
     });
     // Change 192 / 249 / 252: emit paywall JSON-LD only when the paywall gate is rendered.
     const hasPaywall = Boolean(
@@ -116,6 +120,7 @@ export const Route = createFileRoute("/ege_/$slug/$subtopic")({
         learningResourceType: "Урок",
         teaches: [publication.title, subtopic.title],
         hasPaywall,
+        imagePath,
       }),
     ]);
   },

@@ -5,6 +5,7 @@ import { ScrollToTop } from "~/shared/components/scroll-to-top";
 import { courseIdentity, getCourseLessons } from "~/entities/course";
 import { cssUtils } from "~/shared/lib/css-utils";
 import { Breadcrumbs } from "~/shared/components/breadcrumbs";
+import { ShareLink } from "~/shared/components/share-link";
 import { Typography } from "~/shared/components/typography";
 import { russianCount } from "~/shared/lib/russian-count";
 import { theoryLinkLabel } from "~/shared/lib/theory-link-label";
@@ -198,9 +199,15 @@ export const CourseLessonPage: React.FC<CourseLessonPageTypes.Props> = (
             >
               {props.lesson.summary}
             </Typography.Text>
-            <Typography.Text className={styles.meta}>
-              {russianCount.tasks(props.tasks.length + lockedTasks.length)}
-            </Typography.Text>
+            <div className={styles.metaRow}>
+              <Typography.Text className={styles.meta}>
+                {russianCount.tasks(props.tasks.length + lockedTasks.length)}
+              </Typography.Text>
+              <ShareLink
+                path={lessonPath}
+                title={`${props.lesson.title} — ${props.course.title}`}
+              />
+            </div>
           </header>
 
           <Suspense fallback={null}>

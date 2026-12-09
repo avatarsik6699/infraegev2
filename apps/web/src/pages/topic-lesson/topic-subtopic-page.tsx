@@ -20,6 +20,7 @@ import {
   createCheckAndSaveAnswer,
 } from "~/features/lesson-practice";
 import { LessonIntro } from "~/shared/components/learning-content";
+import { ShareLink } from "~/shared/components/share-link";
 import { Typography } from "~/shared/components/typography";
 import { LessonPracticeFlow } from "~/widgets/lesson-practice-flow";
 import { LegacySectionRedirect } from "./components/legacy-section-redirect";
@@ -97,14 +98,20 @@ export const TopicSubtopicPage: React.FC<TopicLessonPageTypes.SubtopicProps> = (
         data-subtopic-head
         data-first={first || undefined}
       >
-        <Typography.Text className={styles.position}>
-          {position}
-          {advanced ? (
-            <span className={styles.level} data-subtopic-level>
-              {` · ${advancedLevelLabel}`}
-            </span>
-          ) : null}
-        </Typography.Text>
+        <div className={styles.subtopicMetaRow}>
+          <Typography.Text className={styles.position}>
+            {position}
+            {advanced ? (
+              <span className={styles.level} data-subtopic-level>
+                {` · ${advancedLevelLabel}`}
+              </span>
+            ) : null}
+          </Typography.Text>
+          <ShareLink
+            path={`/ege/${props.lesson.routeSlug}/${subtopic.slug}`}
+            title={`${props.lesson.title} — ${subtopic.title}`}
+          />
+        </div>
         <Typography.Title
           order={first ? 2 : 1}
           id={first ? "subtopic-title" : "lesson-title"}

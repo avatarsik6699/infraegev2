@@ -1,0 +1,19 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+}
+
+.button {
+  min-height: 2.5rem;
+  gap: var(--space-1);
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.button:hover {
+  color: var(--color-text);
+}
+
+.live {
+  composes: visuallyHidden from "../../styles/patterns.module.css";
+}

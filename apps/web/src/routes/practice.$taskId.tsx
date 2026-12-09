@@ -40,12 +40,18 @@ export const Route = createFileRoute("/practice/$taskId")({
       ? `${examLabel} ЕГЭ по информатике. ${baseDescription}`
       : baseDescription;
     const path = `/practice/${params.taskId}`;
+    const imagePath =
+      detail && detail.examNumbers.length > 0
+        ? pageHead.topicOgImagePath(detail.examNumbers)
+        : undefined;
     const head = pageHead.create({
       title,
       description,
       path,
       type: "article",
       robots,
+      imagePath,
+      imageAlt: examLabel ? `${examLabel} ЕГЭ по информатике` : undefined,
     });
     if (!task || !detail?.catalogVisible) return head;
     return pageHead.withStructuredData(head, [
@@ -60,6 +66,7 @@ export const Route = createFileRoute("/practice/$taskId")({
         path,
         learningResourceType: "Задача ЕГЭ",
         teaches: [examLabel ? `${examLabel}. ${task.title}` : task.title],
+        imagePath,
       }),
     ]);
   },

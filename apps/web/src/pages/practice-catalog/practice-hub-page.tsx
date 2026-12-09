@@ -10,6 +10,7 @@ import { Button } from "~/shared/components/button";
 import { EmptyState } from "~/shared/components/empty-state";
 import { PageContainer } from "~/shared/components/page-container";
 import { PageHead } from "~/shared/components/page-head";
+import { ShareLink } from "~/shared/components/share-link";
 import { Typography } from "~/shared/components/typography";
 import { PublicFooter } from "~/widgets/public-footer";
 import { PublicHeader } from "~/widgets/public-header";
@@ -85,6 +86,10 @@ export const PracticeHubPage: React.FC<Props> = (props) => {
               >
                 Открыть с фильтрами
               </ActionLink>
+              <ShareLink
+                path={props.hub.path}
+                title={`${taskLabel} ЕГЭ: ${props.hub.title}`}
+              />
             </div>
           </div>
 

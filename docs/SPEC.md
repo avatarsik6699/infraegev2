@@ -810,14 +810,15 @@ and receipts for the rest).
      заданий ЕГЭ и поисковым спросом; JSON-LD (`WebSite` + `SearchAction`, `BreadcrumbList`,
      `CollectionPage`, `Course`, `LearningResource`/`Article` с полными полями и корректным
      paywall-сигналом, `Product`/`Offer`); `/llms.txt`; публичный мета-анонс состава на закрытых `/praktika`.
-   - **7.4 (Change 253 — Хабы практики по номерам ЕГЭ, перелинковка и быстрый TTFB):** 25 чистых
+   - **7.4 (Change 253 — shipped locally 2026-12-09 — Хабы практики по номерам ЕГЭ, перелинковка и быстрый TTFB):** 25 чистых
      посадочных `/practice/ege-$number` (с 301-алиасами `ege-19`/`20`/`21` → `ege-19-21`, порогом
      `≥ 5` публичных задач для `index,follow` и включением индексируемых хабов в `sitemap-static.xml`),
      блок «Похожие задачи» и ссылка на хаб номера на `/practice/$taskId` и безопасный Nginx
      `proxy_cache` для анонимного публичного HTML без session cookie.
    - **7.5 (Change 254 — Виральность, персональные OG-карточки и IndexNow):** build-time генерация
-     OG-карточек (1200×630 PNG) для 25 тем и 2 курсов, кнопки «Скопировать ссылку / Поделиться»
-     на задачах, уроках и подборках практики, ключ и CLI-скрипт IndexNow.
+     27 OG-карточек (1200×630 PNG в `apps/web/public/og/`) для всех 25 тем ЕГЭ и 2 курсов, кнопки
+     «Поделиться / Скопировать ссылку» (`ShareLink`) на задачах, уроках и хабах практики, файл ключа
+     `kodumka-indexnow-2026.txt` и CLI-скрипт `scripts/indexnow_submit.py`.
    - **7.6 (Конверсия и тексты сайта):** conversion (`cro`) и copy (`copy-editing`) для главной,
      `/pricing`, paywall-блока, каталогов в рамках [DESIGN](../DESIGN.md).
    - **7.7 (Пилот и волны редактуры уроков):** пилот на одной теме ЕГЭ (`humanizer` + `copy-editing`

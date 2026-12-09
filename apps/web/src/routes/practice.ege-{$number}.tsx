@@ -60,11 +60,14 @@ export const Route = createFileRoute("/practice/ege-{$number}")({
     else if (pageNumber === 1 && practiceHubs.isIndexable(total))
       robots = "index,follow";
 
+    const imagePath = pageHead.topicOgImagePath(hub.taskNumbers);
     const head = pageHead.create({
       title,
       description,
       path,
       robots,
+      imagePath,
+      imageAlt: `${taskLabel} ЕГЭ по информатике: ${hub.title}`,
     });
     return pageHead.withStructuredData(head, [
       pageHead.createBreadcrumbStructuredData([

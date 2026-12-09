@@ -33,6 +33,7 @@ export const Route = createFileRoute("/courses/$courseSlug")({
       ? `${course.title} (${lessonCount} уроков с практикой и разборами). ${course.summary}`
       : course.summary;
     const path = `/courses/${course.routeSlug}`;
+    const imagePath = pageHead.courseOgImagePath(course.routeSlug);
     const hasPaidLessons =
       catalogEntry?.status === "published" &&
       catalogEntry.advancedLessonIds.length > 0;
@@ -41,6 +42,8 @@ export const Route = createFileRoute("/courses/$courseSlug")({
       description,
       path,
       noIndex: course.status !== "published",
+      imagePath,
+      imageAlt: `${course.title} — Кодумка`,
     });
     return pageHead.withStructuredData(head, [
       pageHead.createBreadcrumbStructuredData([

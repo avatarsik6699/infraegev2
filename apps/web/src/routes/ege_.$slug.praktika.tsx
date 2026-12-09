@@ -66,12 +66,16 @@ export const Route = createFileRoute("/ege_/$slug/praktika")({
     const title = `${taskLabel} ЕГЭ по информатике: практика и итог — ${publication.title} — Кодумка`;
     const description = `Итоговая практика, разбор ошибок и задачи в формате ЕГЭ по теме «${publication.title}» (${taskLabel}). ${publication.summary}`;
     const path = `/ege/${publication.routeSlug}/praktika`;
+    const imagePath = pageHead.topicOgImagePath(publication.taskNumbers);
+    const imageAlt = `${taskLabel} ЕГЭ по информатике: ${publication.title}`;
     const head = pageHead.create({
       title,
       description,
       path,
       type: "article",
       noIndex: publication.status !== "published",
+      imagePath,
+      imageAlt,
     });
     // Change 192 / 249 / 252: emit paywall JSON-LD only when the paywall gate is rendered.
     const hasPaywall = Boolean(
@@ -94,6 +98,7 @@ export const Route = createFileRoute("/ege_/$slug/praktika")({
         learningResourceType: "Практика",
         teaches: [publication.title],
         hasPaywall,
+        imagePath,
       }),
     ]);
   },

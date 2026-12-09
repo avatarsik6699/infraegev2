@@ -14,6 +14,7 @@ import {
   checkPracticeAnswer,
   createCheckAndSaveAnswer,
 } from "~/features/lesson-practice";
+import { ShareLink } from "~/shared/components/share-link";
 import { Typography } from "~/shared/components/typography";
 import { LessonPracticeFlow } from "~/widgets/lesson-practice-flow";
 import { PracticeBody } from "./components/practice-body";
@@ -63,9 +64,15 @@ export const TopicPracticePage: React.FC<TopicLessonPageTypes.PracticeProps> = (
     <TopicLessonFrame {...props} current="practice" outline={outline}>
       <header className={styles.subtopicHead} data-subtopic-head>
         {/* F43: the topic in the EGE ink, not the orange of «you are here». */}
-        <Typography.Text className={styles.examEyebrow}>
-          {`${topicCatalog.formatTaskNumbers(props.lesson.taskNumbers)} · ${props.lesson.title}`}
-        </Typography.Text>
+        <div className={styles.subtopicMetaRow}>
+          <Typography.Text className={styles.examEyebrow}>
+            {`${topicCatalog.formatTaskNumbers(props.lesson.taskNumbers)} · ${props.lesson.title}`}
+          </Typography.Text>
+          <ShareLink
+            path={`/ege/${props.lesson.routeSlug}/praktika`}
+            title={`Практика и итог — ${props.lesson.title}`}
+          />
+        </div>
         <Typography.Title
           order={1}
           id="lesson-title"

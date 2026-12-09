@@ -48,6 +48,7 @@ function courseLessonHead(
     : `${lesson.title} — ${course.title} для ЕГЭ — Кодумка`;
   const description = `Урок курса «${course.title}»: ${lesson.title}. ${lesson.summary}`;
   const path = `/courses/${course.routeSlug}/${lesson.routeSlug}`;
+  const imagePath = pageHead.courseOgImagePath(course.routeSlug);
   const head = pageHead.create({
     title,
     description,
@@ -56,6 +57,8 @@ function courseLessonHead(
     noIndex: [course.status, lesson.status].some(
       (status) => status !== "published",
     ),
+    imagePath,
+    imageAlt: `${course.title} — Кодумка`,
   });
   // Change 192 / 249 / 252: emit paywall JSON-LD only when the paywall gate is rendered.
   const hasPaywall = Boolean(
@@ -76,6 +79,7 @@ function courseLessonHead(
       learningResourceType: "Урок",
       teaches: [course.title, lesson.title],
       hasPaywall,
+      imagePath,
     }),
   ]);
 }

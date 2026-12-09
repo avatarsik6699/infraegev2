@@ -9,6 +9,8 @@ type PageHeadOptions = {
   type?: "website" | "article";
   noIndex?: boolean;
   robots?: PageHeadRobots;
+  imagePath?: string;
+  imageAlt?: string;
 };
 
 type BreadcrumbItem = {
@@ -24,6 +26,7 @@ type LearningResourceOptions = {
   learningResourceType?: string;
   teaches?: readonly string[];
   hasPaywall?: boolean;
+  imagePath?: string;
 };
 
 type CourseOptions = {
@@ -55,12 +58,27 @@ function truncateDescription(text: string, maxLength = 165): string {
   return `${cut.replace(/[,:;—–-]+$/u, "").trim()}…`;
 }
 
+function topicOgImagePath(taskNumbers: readonly number[]): string {
+  const first = taskNumbers[0];
+  const last = taskNumbers[taskNumbers.length - 1];
+  if (first === undefined || last === undefined)
+    return siteConfig.socialImagePath;
+  const range =
+    first === last ? String(first) : `${String(first)}-${String(last)}`;
+  return `/og/ege-${range}.png`;
+}
+
+function courseOgImagePath(courseRouteSlug: string): string {
+  return `/og/course-${courseRouteSlug}.png`;
+}
+
 function create(options: PageHeadOptions) {
   const canonical = new URL(options.path, siteConfig.origin).toString();
   const socialImage = new URL(
-    siteConfig.socialImagePath,
+    options.imagePath ?? siteConfig.socialImagePath,
     siteConfig.origin,
   ).toString();
+  const imageAlt = options.imageAlt ?? siteConfig.socialImageAlt;
   const description = truncateDescription(options.description);
   const robots =
     options.robots ?? (options.noIndex ? "noindex,nofollow" : "index,follow");
@@ -80,12 +98,12 @@ function create(options: PageHeadOptions) {
       { property: "og:image:type", content: "image/png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: siteConfig.socialImageAlt },
+      { property: "og:image:alt", content: imageAlt },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: options.title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: socialImage },
-      { name: "twitter:image:alt", content: siteConfig.socialImageAlt },
+      { name: "twitter:image:alt", content: imageAlt },
     ],
     links: [{ rel: "canonical", href: canonical }],
   };
@@ -161,7 +179,10 @@ function createLearningResourceStructuredData(
     description: truncateDescription(options.description),
     url: new URL(options.path, siteConfig.origin).toString(),
     inLanguage: "ru",
-    image: new URL(siteConfig.socialImagePath, siteConfig.origin).toString(),
+    image: new URL(
+      options.imagePath ?? siteConfig.socialImagePath,
+      siteConfig.origin,
+    ).toString(),
     dateModified: siteConfig.staticContentUpdatedAt,
     isAccessibleForFree: !hasPaywall,
     educationalLevel: options.educationalLevel ?? "ЕГЭ по информатике",
@@ -266,6 +287,8 @@ function withPaidArticle(
 
 export const pageHead = {
   truncateDescription,
+  topicOgImagePath,
+  courseOgImagePath,
   create,
   createWebsiteStructuredData,
   createBreadcrumbStructuredData,

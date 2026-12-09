@@ -19,6 +19,7 @@ import { Typography } from "~/shared/components/typography";
 import { PracticeBackLink } from "./components/practice-back-link";
 import { ActionLink } from "~/shared/components/action-link";
 import { Button } from "~/shared/components/button";
+import { ShareLink } from "~/shared/components/share-link";
 import { StatusScene } from "~/shared/components/status-scene";
 import { LockedTaskState } from "./components/locked-task-state";
 import { PracticeSources } from "./components/practice-sources";
@@ -101,6 +102,10 @@ export const PracticeTaskPage: React.FC<PracticeTaskPageTypes.Props> = (
                 ) : null}
                 <PracticeSources sources={detail.sources} />
                 <PracticeTheory links={result.links} />
+                <ShareLink
+                  path={`/practice/${detail.task.id}`}
+                  title={detail.task.title}
+                />
               </div>
             </header>
             <div className={styles.task}>
