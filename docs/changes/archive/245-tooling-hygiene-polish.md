@@ -9,7 +9,7 @@
 | Change | `245` |
 | Slug | `tooling-hygiene-polish` |
 | Title | Tooling AST upgrade, stand retirement, backend ASGI/pool polish, and frontend cleanup |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/245-tooling-hygiene-polish` |
 
 ---
@@ -108,7 +108,7 @@ See `docs/SPEC.md`, `docs/FRONTEND.md`, and `docs/STACK.md`. Public HTTP API con
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Run all affected `gate.py` groups (`format`, `python-format`, `web-lint`, `web-typecheck`, `api-lint`, `api-typecheck`, `api-contract`, `paid-leak`, `docs-links`), `node scripts/practice-registry.mjs --check`, `python3 -m unittest scripts.tests.sheet_eval_test`, focused pytest + Vitest suites, `python-lsp` + `typescript-lsp`, `make dev`, Playwriter desktop + mobile check, and `make clean`.
