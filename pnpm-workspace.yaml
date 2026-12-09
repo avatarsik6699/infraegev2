@@ -34,6 +34,10 @@ overrides:
   "zod@>=4.0.0 <4.6.6": "4.6.6"
   # Change 229: GHSA-27r3-jxmh-p828 (body-parser DoS), Lighthouse CI's local server only.
   "body-parser@<1.20.9": "1.20.9"
+  # Change 247: release audit 2026-12-09, dev tooling only (ESLint, Lighthouse CI).
+  "cross-spawn@>=7.0.0 <7.1.2": "7.1.2"
+  "ws@>=7.0.0 <7.5.14": "7.5.14"
+  "ws@>=8.0.0 <8.23.1": "8.23.1"
 
 # Change 194: extract-zip has no fixed release. It is reached only through Lighthouse CI's
 # browser download (@lhci/cli → lighthouse → puppeteer), never with untrusted archives and
