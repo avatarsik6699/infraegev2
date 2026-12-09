@@ -74,7 +74,7 @@ describe("canonical EGE 2027 taxonomy", () => {
       topicCatalog.entries
         .filter((topic) => topic.status === "planned")
         .flatMap((topic) => topic.taskNumbers),
-    ).toEqual([10]);
+    ).toEqual([]);
   });
 
   it("preserves mini-course options and their published lesson membership", () => {

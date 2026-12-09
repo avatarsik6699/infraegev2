@@ -53,6 +53,9 @@ describe("site discovery sitemaps (Change 249)", () => {
     expect(body).toContain(`${siteConfig.origin}/pricing</loc>`);
     expect(body).toContain(`${siteConfig.origin}/oferta</loc>`);
     expect(body).toContain(
+      `${siteConfig.origin}/ege/10-poisk-v-tekstovom-processore/oblast-i-snoski</loc>`,
+    );
+    expect(body).toContain(
       `${siteConfig.origin}/ege/13-ip-adresa-i-maski/adres-i-maska</loc>`,
     );
     expect(body).toContain(

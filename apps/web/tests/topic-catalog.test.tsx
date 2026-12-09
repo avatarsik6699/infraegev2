@@ -534,7 +534,9 @@ it("dims topics outside the chosen goal and keeps the goal on this device", asyn
   expect(row("string-processing")?.getAttribute("data-in-goal")).toBe("false");
   expect(row("networks")?.getAttribute("data-in-goal")).toBe("false");
   expect(row("text-search")?.getAttribute("data-in-goal")).toBe("true");
-  expect(row("text-search")?.getAttribute("data-topic-status")).toBe("planned");
+  expect(row("text-search")?.getAttribute("data-topic-status")).toBe(
+    "published",
+  );
   expect(row("spreadsheets")?.getAttribute("data-in-goal")).toBe("true");
   expect(
     (screen.getByRole("radio", { name: /База/ }) as HTMLInputElement).checked,

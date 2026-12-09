@@ -5380,6 +5380,194 @@ def oracle_check_svg(tone: str | None = None) -> str:
     return "".join(out)
 
 
+def doc_zones_svg() -> str:
+    """Four zones of a text document and how search scope changes the count."""
+    zones = [
+        ("Название повести", "Повесть «Старый дом»", "1", False),
+        ("Заголовок и глава I", "Глава I. Старый дом — Дом стоял у реки...", "1 + 6", False),
+        (
+            "Основной текст главы II",
+            "Дом казался тихим... дом-музей... старый дом... «ДОМ»",
+            "8",
+            True,
+        ),
+        ("Сноска внизу страницы", "Сноска ¹: В XIX веке дом-музей перестраивали...", "1", False),
+    ]
+    out: list[str] = []
+    y = 14
+    for title, sample, count, active in zones:
+        stroke = ACCENT if active else INK
+        sw = 2.0 if active else 1.25
+        fill = "#ffffff" if active else WASH
+        out.append(
+            f'<rect x="16" y="{y}" width="528" height="46" rx="4" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+        )
+        out.append(_text(28, y + 18, title, 13, ACCENT if active else INK, weight=600))
+        out.append(_text(28, y + 36, sample, 12.5, MUTED))
+        out.append(
+            _text(
+                602,
+                y + 28,
+                count,
+                15,
+                ACCENT if active else MUTED,
+                anchor="middle",
+                weight=600 if active else 400,
+            )
+        )
+        y += 56
+    out.append(
+        f'<line x1="556" y1="18" x2="556" y2="{y - 14}" stroke="{FAINT}" stroke-width="1.25"/>'
+    )
+    out.append(_text(602, y + 10, "всего: 17", 13, MUTED, anchor="middle"))
+    out.append(
+        _text(
+            16,
+            y + 10,
+            "Выделенная область (глава II без сносок): 8 вхождений «дом»",
+            13,
+            ACCENT,
+            weight=600,
+        )
+    )
+    return (
+        f'<svg viewBox="0 0 660 {y + 24}" role="img" '
+        'aria-label="Четыре зоны документа: название (1), глава I (7), глава II (8), сноска (1); всего 17">'
+        + "".join(out)
+        + "</svg>"
+    )
+
+
+def word_bounds_svg() -> str:
+    """Compare how Word/Writer/\\b splits hyphenated words vs whole-word tokens."""
+    out: list[str] = []
+    out.append(
+        _text(
+            16,
+            26,
+            "Word, LibreOffice Writer и \\b в Python (дефис = граница слова):",
+            13.5,
+            INK,
+            weight=600,
+        )
+    )
+    boxes1 = [
+        (16, 38, 72, "дом", True),
+        (98, 38, 28, "-", False),
+        (136, 38, 92, "музей", False),
+        (270, 38, 66, "кто", False),
+        (346, 38, 28, "-", False),
+        (384, 38, 56, "то", True),
+    ]
+    for x, y, w, label, hit in boxes1:
+        out.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="4" '
+            f'fill="{"#ffffff" if hit else WASH}" stroke="{ACCENT if hit else INK}" '
+            f'stroke-width="{2.0 if hit else 1.25}"/>'
+        )
+        out.append(
+            _text(
+                x + w / 2,
+                y + 22,
+                label,
+                15,
+                ACCENT if hit else INK,
+                anchor="middle",
+                weight=600 if hit else 400,
+            )
+        )
+    out.append(_text(460, 60, "ложное «целое слово»", 13, ACCENT, weight=600))
+    out.append(
+        _text(
+            16,
+            112,
+            "Слова через дефис как одно слово — [А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*:",
+            13.5,
+            INK,
+            weight=600,
+        )
+    )
+    for x, y, w, label in [(16, 124, 174, "дом-музей"), (270, 124, 130, "кто-то")]:
+        out.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="4" fill="#ffffff" stroke="{INK}" stroke-width="1.5"/>'
+        )
+        out.append(_text(x + w / 2, y + 22, label, 15, INK, anchor="middle", weight=600))
+    out.append(_text(460, 146, "часть другого слова", 13, MUTED))
+    return (
+        '<svg viewBox="0 0 660 176" role="img" '
+        'aria-label="Word, Writer и \\b делят дом-музей и кто-то по дефису; шаблон с дефисом сохраняет их одним словом">'
+        + "".join(out)
+        + "</svg>"
+    )
+
+
+def occ_vs_words_svg() -> str:
+    """Distinguish number of substring occurrences vs number of matching words."""
+    out: list[str] = []
+    cards = [
+        (16, 16, 164, [("по", True), ("шёл", False)], "1 раз · 1 слово", True),
+        (198, 16, 198, [("по", False)], "отдельное (исключаем)", False),
+        (414, 16, 230, [("по", True), ("по", True), ("лам", False)], "2 раза · 1 слово", True),
+    ]
+    for x, y, w, parts, note, keep in cards:
+        out.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="74" rx="4" '
+            f'fill="{"#ffffff" if keep else WASH}" stroke="{INK if keep else FAINT}" stroke-width="1.25"/>'
+        )
+        cx = x + 16
+        for piece, hit in parts:
+            pw = len(piece) * 14 + 14
+            out.append(
+                f'<rect x="{cx}" y="{y + 12}" width="{pw}" height="28" rx="3" '
+                f'fill="{"#ffffff" if hit else WASH}" stroke="{ACCENT if hit else FAINT}" '
+                f'stroke-width="{2.0 if hit else 1.0}"/>'
+            )
+            out.append(
+                _text(
+                    cx + pw / 2,
+                    y + 31,
+                    piece,
+                    14.5,
+                    ACCENT if hit else MUTED,
+                    anchor="middle",
+                    weight=600 if hit else 400,
+                )
+            )
+            cx += pw + 6
+        out.append(
+            _text(
+                x + 16, y + 61, note, 12.5, ACCENT if keep else MUTED, weight=600 if keep else 400
+            )
+        )
+    out.append(
+        _text(
+            16,
+            118,
+            "Сколько раз встречается «по» в составе других слов: 1 + 2 = 3",
+            14,
+            ACCENT,
+            weight=600,
+        )
+    )
+    out.append(
+        _text(
+            16,
+            140,
+            "Сколько слов (кроме отдельного «по») содержат «по»: 1 + 1 = 2",
+            14,
+            INK,
+            weight=600,
+        )
+    )
+    return (
+        '<svg viewBox="0 0 660 156" role="img" '
+        'aria-label="Слова пошёл, по и пополам: в составе других слов 3 вхождения по, но 2 слова">'
+        + "".join(out)
+        + "</svg>"
+    )
+
+
 FIGURES = {
     "rectangles": rectangles_svg,
     "cover": cover_svg,
@@ -5471,6 +5659,9 @@ FIGURES = {
     "decorator_wrap": decorator_wrap_svg,
     "async_timeline": async_timeline_svg,
     "oracle_check": oracle_check_svg,
+    "doc_zones": doc_zones_svg,
+    "word_bounds": word_bounds_svg,
+    "occ_vs_words": occ_vs_words_svg,
 }
 
 # Step-through figures as (svg, caption) frames, for the site media

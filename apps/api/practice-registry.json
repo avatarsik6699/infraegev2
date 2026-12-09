@@ -2808,6 +2808,95 @@
       "final_access": "paid"
     },
     {
+      "id": "text-search",
+      "sections": [
+        "kak-ustroena-tema-10",
+        "zony-dokumenta",
+        "vydelenie-glavy",
+        "snoski-word-writer",
+        "oblast-itogo",
+        "podstroka-i-slovo",
+        "tolko-slovo-celikom",
+        "registr-bukv",
+        "bukva-yo",
+        "slovo-itogo",
+        "defis-lovushka",
+        "tire-i-defis",
+        "v-sostave-drugih-slov",
+        "raz-protiv-slov",
+        "defis-itogo",
+        "zachem-python",
+        "lovushka-granicy-b",
+        "spisok-slov-python",
+        "reshenie-vseh-tipov",
+        "python-itogo",
+        "arhiv-docx-odt",
+        "chtenie-docx-odt",
+        "regulyarki-writer",
+        "shablony-itogo"
+      ],
+      "kind": "topic",
+      "status": "published",
+      "course_id": null,
+      "subtopics": [
+        {
+          "slug": "oblast-i-snoski",
+          "access": "free",
+          "sections": [
+            "kak-ustroena-tema-10",
+            "zony-dokumenta",
+            "vydelenie-glavy",
+            "snoski-word-writer",
+            "oblast-itogo"
+          ]
+        },
+        {
+          "slug": "slovo-i-registr",
+          "access": "free",
+          "sections": [
+            "podstroka-i-slovo",
+            "tolko-slovo-celikom",
+            "registr-bukv",
+            "bukva-yo",
+            "slovo-itogo"
+          ]
+        },
+        {
+          "slug": "defis-i-podstroki",
+          "access": "free",
+          "sections": [
+            "defis-lovushka",
+            "tire-i-defis",
+            "v-sostave-drugih-slov",
+            "raz-protiv-slov",
+            "defis-itogo"
+          ]
+        },
+        {
+          "slug": "proverka-na-python",
+          "access": "free",
+          "sections": [
+            "zachem-python",
+            "lovushka-granicy-b",
+            "spisok-slov-python",
+            "reshenie-vseh-tipov",
+            "python-itogo"
+          ]
+        },
+        {
+          "slug": "shablony-i-formaty",
+          "access": "free",
+          "sections": [
+            "arhiv-docx-odt",
+            "chtenie-docx-odt",
+            "regulyarki-writer",
+            "shablony-itogo"
+          ]
+        }
+      ],
+      "final_access": "free"
+    },
+    {
       "id": "truth-tables",
       "sections": [
         "kak-ustroena-tema-2",

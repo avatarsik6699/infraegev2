@@ -133,6 +133,15 @@ export const wordEnumerationLessonPublication: Readonly<{
   status: "published";
 }>;
 
+export const textSearchLessonPublication: Readonly<{
+  id: "text-search";
+  routeSlug: "10-poisk-v-tekstovom-processore";
+  taskNumbers: readonly [10];
+  title: "Поиск в текстовом процессоре";
+  summary: string;
+  status: "published";
+}>;
+
 export const networksLessonPublication: Readonly<{
   id: "networks";
   routeSlug: "13-ip-adresa-i-maski";

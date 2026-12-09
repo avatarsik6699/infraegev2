@@ -53,7 +53,7 @@ def test_topic_task_files_are_stored_and_match_the_lesson_files() -> None:
             else:
                 assert lesson_file.read_bytes() == data, task.id
             checked.add(task.id)
-    # topics 3, 9, 17, 18, 22, 24, 26 and 27 work with files; topic 1 shows its
-    # schemes as PNG images of the figure builder (Change 190 / 250)
+    # topics 3, 9, 10, 17, 18, 22, 24, 26 and 27 work with files; topic 1 shows its
+    # schemes as PNG images of the figure builder (Change 190 / 250 / 251)
     prefixes = {task_id.split("-")[1] for task_id in checked}
-    assert prefixes == {"1", "3", "9", "17", "18", "22", "24", "26", "27"}
+    assert prefixes == {"1", "3", "9", "10", "17", "18", "22", "24", "26", "27"}

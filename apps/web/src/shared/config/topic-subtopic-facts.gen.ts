@@ -8,6 +8,7 @@ export const topicSubtopicFacts: Readonly<
   "preobrazovanie-zapisey-chisel": { count: 5, first: "chislo-i-zapis" },
   "media-coding": { count: 5, first: "bity-i-kody" },
   "word-enumeration": { count: 6, first: "slova-i-umnozhenie" },
+  "text-search": { count: 5, first: "oblast-i-snoski" },
   networks: { count: 6, first: "adres-i-maska" },
   "information-amount": { count: 6, first: "parol-v-bajtah" },
   "numeral-systems": { count: 6, first: "zapis-i-znachenie" },

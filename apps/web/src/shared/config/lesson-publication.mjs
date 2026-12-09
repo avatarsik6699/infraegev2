@@ -138,6 +138,16 @@ export const wordEnumerationLessonPublication = Object.freeze({
   status: "published",
 });
 
+export const textSearchLessonPublication = Object.freeze({
+  id: "text-search",
+  routeSlug: "10-poisk-v-tekstovom-processore",
+  taskNumbers: Object.freeze([10]),
+  title: "Поиск в текстовом процессоре",
+  summary:
+    "Область поиска и сноски, «Только слово целиком», регистр и «ё», ловушка дефиса, «сколько раз» против «сколько слов» и сверка на Python.",
+  status: "published",
+});
+
 export const networksLessonPublication = Object.freeze({
   id: "networks",
   routeSlug: "13-ip-adresa-i-maski",
@@ -245,6 +255,7 @@ export const lessonPublications = Object.freeze([
   preobrazovanieZapiseyChiselLessonPublication,
   mediaCodingLessonPublication,
   wordEnumerationLessonPublication,
+  textSearchLessonPublication,
   networksLessonPublication,
   informationAmountLessonPublication,
   numeralSystemsLessonPublication,

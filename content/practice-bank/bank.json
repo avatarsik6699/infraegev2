@@ -827616,6 +827616,4278 @@
         }
       },
       "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts1-01",
+        "title": "Подстрока «дом» в главе I учебного рассказа",
+        "short_description": "Подстрока «дом» в главе I учебного рассказа",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько раз в основном тексте **главы I** (не считая названия повести и заголовка главы) встречается сочетание букв `дом` в любом регистре?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Выделите только абзацы главы I после строки «Глава I. Старый дом» до строки «Глава II.» и посчитайте все вхождения `дом` без учёта регистра."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В основном тексте главы I подстрока `дом` без учёта регистра встречается в словах `Дом`, `дом`, `рядом`, `домик`, `По-домашнему`, `ДОМ`. Ответ: `6`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава I.\") + 1:at(\"Глава II\")]).lower()\nprint(t.count(\"дом\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 0,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "zony-dokumenta",
+            "label": "Зоны текстового документа"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["6"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts1-02",
+        "title": "Влияние названия повести и заголовка на поиск",
+        "short_description": "Влияние названия повести и заголовка на поиск",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько раз во **всём файле целиком** (включая название повести и заголовки глав) встречается сочетание букв `дом` в любом регистре?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Ищите `дом` без учёта регистра по всему файлу: к 6 вхождениям главы I и 8 вхождениям главы II добавятся название повести и заголовок главы I."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В названии повести 1 вхождение, в заголовке главы I — 1, в тексте главы I — 6, в тексте главы II — 8. Ответ: `16`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\nprint(\"\\n\".join(ls).lower().count(\"дом\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 1,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "zony-dokumenta",
+            "label": "Зоны текстового документа"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["16"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts1-03",
+        "title": "Поиск в главе II файла .docx без сносок",
+        "short_description": "Поиск в главе II файла .docx без сносок",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-lighthouse.docx`. Сколько раз в основном тексте **главы II** (не считая заголовка главы и сносок) встречается сочетание букв `свет` в любом регистре?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Скопируйте только абзацы главы II в новый документ без сносок (в Word можно использовать «Найти в → Основной документ» в копии главы) и ищите `свет` без учёта регистра."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Выделяем основной текст главы II без заголовка и сносок и считаем все вхождения подстроки `свет` в нижнем регистре. Ответ: `7`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")]).lower()\nprint(t.count(\"свет\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 2,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "vydelenie-glavy",
+            "label": "Выделение нужной главы"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["7"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts1-04",
+        "title": "Основной текст документа .docx без сносок",
+        "short_description": "Основной текст документа .docx без сносок",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-lighthouse.docx`. Сколько раз во всём **основном тексте** документа (включая заголовки, но **не считая сносок**) встречается сочетание букв `свет` в любом регистре?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В Microsoft Word выберите «Расширенный поиск → Найти в → Основной документ», чтобы исключить сноски внизу страниц."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В основном документе (`word/document.xml`) сноски отсутствуют, поэтому считаем все вхождения `свет` только в основном тексте. Ответ: `13`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\nprint(\"\\n\".join(ls).lower().count(\"свет\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 3,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "snoski-word-writer",
+            "label": "Сноски в Word и Writer"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["13"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts1-05",
+        "title": "Сколько вхождений добавляют сноски в .docx",
+        "short_description": "Сколько вхождений добавляют сноски в .docx",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-lighthouse.docx`. На сколько больше вхождений сочетания букв `свет` (в любом регистре) найдётся, если искать **включая сноски**, по сравнению с поиском **без сносок**?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В Word откройте «Найти в → Сноски» (или посмотрите обе сноски внизу страниц) и посчитайте вхождения `свет` только в тексте сносок."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Разность между поиском со сносками и без сносок равна числу вхождений `свет` непосредственно в сносках (`word/footnotes.xml`). Ответ: `3`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile(\"10-lighthouse.docx\") as z:\n    r = ET.fromstring(z.read(\"word/footnotes.xml\"))\nt = \"\\n\".join(\"\".join(p.itertext()) for p in r.iter()\n              if p.tag.endswith(\"}p\")).lower()\nprint(t.count(\"свет\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 4,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "snoski-word-writer",
+            "label": "Сноски в Word и Writer"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["3"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts1-06",
+        "title": "Поиск в главе II документа .odt без сносок (формат ЕГЭ)",
+        "short_description": "Поиск в главе II документа .odt без сносок (формат ЕГЭ)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-station.odt`. Определите, сколько раз в основном тексте **главы II** (не считая заголовка главы и сносок) встречается сочетание букв `лес` в любом регистре."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Выделите абзацы главы II (между «Глава II.» и «Глава III.»), вставьте в новый документ без форматирования, чтобы не захватить сноску, и выполните поиск `лес`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Изолируем абзацы главы II без заголовка и без `<text:note>` и считаем все вхождения подстроки `лес` в любом регистре. Ответ: `5`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-station.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")]).lower()\nprint(t.count(\"лес\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+            "filename": "10-station.odt",
+            "description": "Документ «Дневник станции» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 5,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "snoski-word-writer",
+            "label": "Сноски в Word и Writer"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["5"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts2-01",
+        "title": "Отдельное слово «дом» со строчной буквы в главе I",
+        "short_description": "Отдельное слово «дом» со строчной буквы в главе I",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько раз в основном тексте **главы I** (без заголовка) встречается отдельное слово `дом` строго со строчной буквы (слова `Дом` и `ДОМ` не учитывать)?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Включите обе галочки: «Только слово целиком» и «Учитывать регистр», затем ищите `дом` в тексте главы I."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Среди слов главы I строго строчное отдельное слово `дом` встречается в фразе «Наш дом был виден издалека». Ответ: `1`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава I.\") + 1:at(\"Глава II\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x == \"дом\" for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 6,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "registr-bukv",
+            "label": "Регистр букв"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["1"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts2-02",
+        "title": "Слово «дом» или «Дом» без «ДОМ» в главе I",
+        "short_description": "Слово «дом» или «Дом» без «ДОМ» в главе I",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько раз в основном тексте **главы I** (без заголовка) встречается отдельное слово `дом` или `Дом`? Слова, записанные полностью прописными буквами (`ДОМ`), не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Сделайте два поиска с галочками «Только слово целиком» и «Учитывать регистр»: отдельно `дом` и отдельно `Дом`, затем сложите."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Находим отдельно `дом` (1) и `Дом` (1), не захватывая `ДОМ` с таблички. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава I.\") + 1:at(\"Глава II\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"дом\", \"Дом\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 7,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "registr-bukv",
+            "label": "Регистр букв"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts2-03",
+        "title": "Отдельное слово «и» или «И» в главе II (как в демо-2027)",
+        "short_description": "Отдельное слово «и» или «И» в главе II (как в демо-2027)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько раз в основном тексте **главы II** (без заголовка) встречается отдельное слово `и` или `И`?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Включите «Только слово целиком» и «Учитывать регистр»: проверьте `и` и `И` в абзацах главы II."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Ищем только отдельные слова `и` и `И` в главе II (не захватывая букву `и` внутри других слов). Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II\") + 1:])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"и\", \"И\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 8,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "tolko-slovo-celikom",
+            "label": "Только слово целиком"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts2-04",
+        "title": "Буква «е» против «ё»: слова «все» и «всё»",
+        "short_description": "Буква «е» против «ё»: слова «все» и «всё»",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-station.odt`. Сколько раз во всём основном тексте (не считая сносок) встречается отдельное слово `всё` в любом регистре? Слово `все` (через `е`) не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В редакторе ищите именно `всё` (с буквой `ё`) с галочкой «Только слово целиком» без учёта регистра и без сносок."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Буквы `е` и `ё` различаются: считаем только отдельные слова, равные `всё` в нижнем регистре. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-station.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x.lower() == \"всё\" for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+            "filename": "10-station.odt",
+            "description": "Документ «Дневник станции» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 9,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "bukva-yo",
+            "label": "Буква «ё» и «е»"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts2-05",
+        "title": "Слово «свет» или «Свет» без «СВЕТ» в главе I .docx",
+        "short_description": "Слово «свет» или «Свет» без «СВЕТ» в главе I .docx",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-lighthouse.docx`. Сколько раз в основном тексте **главы I** (не считая заголовка главы и сносок) встречается отдельное слово `свет` или `Свет`? Слово `СВЕТ` полностью прописными буквами не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Скопируйте абзацы главы I без заголовка и сносок, включите «Только слово целиком» и «Учитывать регистр», посчитайте отдельно `свет` и `Свет`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В главе I есть `Свет`, `свет` и `СВЕТ`; учитываем только первые два варианта. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава I.\") + 1:at(\"Глава II.\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"свет\", \"Свет\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 10,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "registr-bukv",
+            "label": "Регистр букв"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts2-06",
+        "title": "Отдельное слово «и» или «И» во всём .odt без сносок (формат ЕГЭ)",
+        "short_description": "Отдельное слово «и» или «И» во всём .odt без сносок (формат ЕГЭ)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-station.odt`. Определите, сколько раз в основном тексте повести (не считая сносок) встречается отдельное слово `и` или `И`."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Уберите сноски (в Writer — копия без форматирования), включите «Только целые слова» и проверьте `и` и `И` с учётом регистра."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Собираем все целые слова основного текста без сносок и считаем совпадения с `и` или `И`. Ответ: `5`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-station.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x in (\"и\", \"И\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+            "filename": "10-station.odt",
+            "description": "Документ «Дневник станции» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 11,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "tolko-slovo-celikom",
+            "label": "Только слово целиком"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["5"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts3-01",
+        "title": "Отдельное слово «дом» в главе II с учётом дефиса",
+        "short_description": "Отдельное слово «дом» в главе II с учётом дефиса",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько раз в основном тексте **главы II** (без заголовка) встречается отдельное слово `дом` или `Дом`? Слова, написанные через дефис (например, `дом-музей`), считать **одним словом** (не отдельным словом `дом`), а `ДОМ` не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "После поиска «Только слово целиком» проверьте `-дом` и `дом-`: слово `дом-музей` нужно исключить."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Редактор найдёт `дом` внутри `дом-музей`, но по условию это одно слово; из «дом или Дом» остаются только `Дом` и `дом`. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II\") + 1:])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"дом\", \"Дом\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 12,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "defis-lovushka",
+            "label": "Дефис как граница слова"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts3-02",
+        "title": "Сочетание «то» в составе других слов в главе II",
+        "short_description": "Сочетание «то» в составе других слов в главе II",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько **раз** в основном тексте **главы II** (без заголовка) встречается сочетание букв `то` (в любом регистре) только в составе других слов, но не как отдельное слово? Слова, написанные через дефис, считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Не забудьте: в слове `кто-то` сочетание `то` встречается дважды, и оба раза в составе другого слова!"
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Исключаем только настоящие отдельные слова `то` (`то ли сон`, `то ли явь`); в остальных словах считаем все вхождения `то`. Ответ: `7`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II\") + 1:])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x.lower().count(\"то\") for x in w\n          if x.lower() != \"то\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 13,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "v-sostave-drugih-slov",
+            "label": "Формула и её границы"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["7"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts3-03",
+        "title": "Сколько СЛОВ содержат «по» в главе II",
+        "short_description": "Сколько СЛОВ содержат «по» в главе II",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько **слов** (не считая отдельного слова `по`) в основном тексте **главы II** содержат сочетание букв `по` в любом регистре? Слова через дефис считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Внимание на вопрос: спрашивают количество **слов**, а не количество вхождений (`пополам` — это одно слово, хотя `по` в нём стоит дважды)."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Подходят `пошёл` и `пополам` — 2 слова (при 3 вхождениях сочетания `по`). Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II\") + 1:])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(\"по\" in x.lower() and x.lower() != \"по\" for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 14,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "raz-protiv-slov",
+            "label": "«Сколько раз» против «сколько слов»"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts3-04",
+        "title": "Дефисные слова в .docx: «свет» в главе II",
+        "short_description": "Дефисные слова в .docx: «свет» в главе II",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-lighthouse.docx`. Сколько раз в основном тексте **главы II** (без заголовка и сносок) встречается отдельное слово `свет` или `Свет`? Слова через дефис (`свет-сигнал`) считать одним словом, слово `СВЕТ` не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Проверьте `-свет` и `свет-`: слово `свет-сигнал` не является отдельным словом `свет`, а `СВЕТ` отсеивается по регистру."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем целые слова с дефисом из основного текста главы II и считаем точные совпадения `свет` или `Свет`. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"свет\", \"Свет\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 15,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "defis-lovushka",
+            "label": "Дефис как граница слова"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts3-05",
+        "title": "Сочетание «по» в составе других слов в .docx: число вхождений",
+        "short_description": "Сочетание «по» в составе других слов в .docx: число вхождений",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-lighthouse.docx`. Сколько **раз** в основном тексте **главы II** (без заголовка и сносок) встречается сочетание букв `по` (в любом регистре) только в составе других слов, но не как отдельное слово? Слова через дефис считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Проверьте слово `пополам`: в нём `по` встречается два раза, и оба раза идут в счёт вхождений."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Отбрасываем отдельное слово `по`, а в каждом из остальных слов суммируем число вхождений `по`. Ответ: `4`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x.lower().count(\"по\") for x in w\n          if x.lower() != \"по\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 16,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "raz-protiv-slov",
+            "label": "«Сколько раз» против «сколько слов»"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["4"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts3-06",
+        "title": "Сочетание «лес» только в составе других слов в .odt (формат ЕГЭ)",
+        "short_description": "Сочетание «лес» только в составе других слов в .odt (формат ЕГЭ)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-station.odt`. Определите, сколько **раз** в основном тексте повести (не считая сносок, включая заголовки) встречается сочетание букв `лес` (в любом регистре) только в составе других слов, включая слова через дефис, но не как отдельное слово."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Не забудьте: слово `лес-заповедник` через дефис считается одним словом, поэтому `лес` в нём входит в состав другого слова!"
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Разбиваем основной текст без сносок на слова с сохранением дефиса и суммируем вхождения `лес` во всех словах, кроме отдельного `лес`. Ответ: `4`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-station.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x.lower().count(\"лес\") for x in w\n          if x.lower() != \"лес\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+            "filename": "10-station.odt",
+            "description": "Документ «Дневник станции» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 17,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "v-sostave-drugih-slov",
+            "label": "Формула и её границы"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["4"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts4-01",
+        "title": "Сколько раз ошибается \\b на дефисе в главе II",
+        "short_description": "Сколько раз ошибается \\b на дефисе в главе II",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Для основного текста **главы II** (без заголовка) сравните число совпадений `re.findall(r\"\\bто\\b\", text, re.I)` и точное число отдельных слов `то` (если дефисные слова считать одним словом). В ответе укажите их разность."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Посчитайте оба числа на Python: `\\bто\\b` захватит оба `-то` из `кто-то`, поэтому разность равна числу таких ложных срабатываний."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Шаблон `\\bто\\b` находит 4 совпадения, а настоящих отдельных слов `то` только 2. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II\") + 1:])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\na = len(re.findall(r\"\\bто\\b\", t, re.I))\nb = sum(x.lower() == \"то\" for x in w)\nprint(a - b)",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 18,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "lovushka-granicy-b",
+            "label": "Ловушка границы \\b"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts4-02",
+        "title": "Сколько слов через дефис в учебном рассказе",
+        "short_description": "Сколько слов через дефис в учебном рассказе",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько всего слов, содержащих дефис `-`, встречается во всём тексте файла?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлеките слова шаблоном `[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*` и посчитайте те, у которых `\"-\" in w`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Перебираем список слов с дефисами и считаем элементы, содержащие символ `-`. Ответ: `4`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(\"-\" in x for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 19,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "spisok-slov-python",
+            "label": "Список слов с дефисом"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["4"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts4-03",
+        "title": "Слова, начинающиеся на «п» в главе II",
+        "short_description": "Слова, начинающиеся на «п» в главе II",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-story.txt`. Сколько слов в основном тексте **главы II** (без заголовка) начинаются на букву `п` или `П`? Слова через дефис считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "После извлечения списка `words` проверьте условие `w.lower().startswith(\"п\")`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Проверяем первую букву каждого слова из списка `words` главы II в нижнем регистре. Ответ: `4`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re\nls = open('10-story.txt', encoding=\"utf-8\").read().splitlines()\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II\") + 1:])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x.lower().startswith(\"п\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+            "filename": "10-story.txt",
+            "description": "Текст повести «Старый дом» (главы I–II и примечания)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 20,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "reshenie-vseh-tipov",
+            "label": "Решение всех типов по words"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["4"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts4-04",
+        "title": "Отдельное слово «из» в .docx при дефисе как одном слове",
+        "short_description": "Отдельное слово «из» в .docx при дефисе как одном слове",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-chronicle.docx`. Сколько раз во всём основном тексте (не считая сносок) встречается отдельное слово `из` или `Из`? Слова через дефис (`из-за`, `из-под`) считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Если использовать `\\bиз\\b`, попадут `из-за` и `из-под`. Извлеките целые слова с дефисом и сравните `w in (\"из\", \"Из\")`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Среди всех слов основного текста исключаем `из-за` и `из-под`, так как дефис склеивает их в одно слово. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-chronicle.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x in (\"из\", \"Из\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+            "filename": "10-chronicle.docx",
+            "description": "Документ «Хроника перевала» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 21,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "lovushka-granicy-b",
+            "label": "Ловушка границы \\b"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts4-05",
+        "title": "Слова, содержащие «то» в .odt (глава II и III)",
+        "short_description": "Слова, содержащие «то» в .odt (глава II и III)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-station.odt`. Сколько **слов** (не считая отдельного слова `то`) в основном тексте **глав II и III** (без заголовков глав и без сносок) содержат сочетание `то` в любом регистре? Слова через дефис (`кто-то`, `то-то`) считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Соберите текст глав II и III без их заголовков и сносок, извлеките `words` и посчитайте слова с `\"то\" in w.lower() and w.lower() != \"то\"`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Заметьте, что `то-то` и `кто-то` засчитываются по одному разу как слова, содержащие `то`. Ответ: `5`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-station.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\ni, j = at(\"Глава II.\"), at(\"Глава III\")\nbody = ls[i + 1:j] + ls[j + 1:]\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(body))\nprint(sum(\"то\" in x.lower() and x.lower() != \"то\" for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+            "filename": "10-station.odt",
+            "description": "Документ «Дневник станции» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 22,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "reshenie-vseh-tipov",
+            "label": "Решение всех типов по words"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["5"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts4-06",
+        "title": "Слова ровно из 3 букв в главе II .docx (формат ЕГЭ)",
+        "short_description": "Слова ровно из 3 букв в главе II .docx (формат ЕГЭ)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-lighthouse.docx`. Определите, сколько слов длиной ровно **3 буквы** встречается в основном тексте **главы II** (без заголовка и сносок). Слова через дефис считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлеките список `words` из главы II и посчитайте слова, для которых `len(w) == 3`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "По списку `words` главы II проверяем `len(x) == 3` и печатаем количество. Ответ: `8`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(len(x) == 3 for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 23,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "reshenie-vseh-tipov",
+            "label": "Решение всех типов по words"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["8"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts5-01",
+        "title": "Прямое чтение .docx без сносок: слово «день»",
+        "short_description": "Прямое чтение .docx без сносок: слово «день»",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-chronicle.docx`. Прочитав только `word/document.xml` (без сносок), определите, сколько раз во всём основном тексте встречается отдельное слово `день` или `День` (слова через дефис считать одним словом, `ДЕНЬ` не учитывать)."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В `.docx` сноски лежат в `word/footnotes.xml`, поэтому чтение `word/document.xml` автоматически исключает сноски."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Читаем параграфы `word/document.xml`, извлекаем слова с дефисом и считаем `x in (\"день\", \"День\")`. Ответ: `5`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-chronicle.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x in (\"день\", \"День\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+            "filename": "10-chronicle.docx",
+            "description": "Документ «Хроника перевала» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 24,
+            "counts_toward_mastery": false
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "chtenie-docx-odt",
+            "label": "Чтение .docx и .odt на Python"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["5"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts5-02",
+        "title": "Прямое чтение .docx со сносками: слово «день»",
+        "short_description": "Прямое чтение .docx со сносками: слово «день»",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-chronicle.docx`. Сколько раз во всём файле **включая сноски** (`word/document.xml` и `word/footnotes.xml`) встречается отдельное слово `день` или `День` (слова через дефис считать одним словом, `ДЕНЬ` не учитывать)?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Сложите параграфы из `word/document.xml` и `word/footnotes.xml`, затем отфильтруйте `x in (\"день\", \"День\")`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Добавляем к основному тексту параграфы из `word/footnotes.xml` и считаем отдельные слова `день` и `День`. Ответ: `7`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-chronicle.docx') as z:\n    r1 = ET.fromstring(z.read(\"word/document.xml\"))\n    r2 = ET.fromstring(z.read(\"word/footnotes.xml\"))\nls = [\"\".join(p.itertext()) for r in (r1, r2)\n      for p in r.iter() if p.tag.endswith(\"}p\")]\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x in (\"день\", \"День\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+            "filename": "10-chronicle.docx",
+            "description": "Документ «Хроника перевала» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 25,
+            "counts_toward_mastery": false
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "arhiv-docx-odt",
+            "label": "Устройство .docx и .odt"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["7"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts5-03",
+        "title": "Прямое чтение .odt без сносок: слово «ночь»",
+        "short_description": "Прямое чтение .odt без сносок: слово «ночь»",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-observatory.odt`. Прочитав `content.xml` с пропуском тегов `<text:note>`, определите, сколько раз во всём основном тексте встречается отдельное слово `ночь` или `Ночь` (слова через дефис считать одним словом, `НОЧЬ` не учитывать)."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "При обходе дерева `content.xml` пропускайте целиком элементы, чьё имя тега заканчивается на `}note`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Рекурсивный обход `walk` не заходит внутрь `<text:note>`, поэтому сноски не попадают в список параграфов. Ответ: `5`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-observatory.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x in (\"ночь\", \"Ночь\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+            "filename": "10-observatory.odt",
+            "description": "Документ «Записи обсерватории» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 26,
+            "counts_toward_mastery": false
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "chtenie-docx-odt",
+            "label": "Чтение .docx и .odt на Python"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["5"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts5-04",
+        "title": "Сколько вхождений «ночь» спрятано в сносках .odt",
+        "short_description": "Сколько вхождений «ночь» спрятано в сносках .odt",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-observatory.odt`. Сколько раз сочетание букв `ночь` (в любом регистре) встречается **только внутри сносок** `<text:note>` этого документа?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Прочитайте напрямую текст всех элементов `content.xml`, чей тег заканчивается на `}note`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем текст только из тегов `<text:note>` и считаем вхождения подстроки `ночь` в нижнем регистре. Ответ: `4`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile(\"10-observatory.odt\") as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\nnotes = [\"\".join(n.itertext()) for n in r.iter()\n         if n.tag.endswith(\"}note\")]\nprint(\"\\n\".join(notes).lower().count(\"ночь\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+            "filename": "10-observatory.odt",
+            "description": "Документ «Записи обсерватории» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 27,
+            "counts_toward_mastery": false
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "arhiv-docx-odt",
+            "label": "Устройство .docx и .odt"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["4"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts5-05",
+        "title": "Поиск словоформ «дорога» / «дороге» шаблоном",
+        "short_description": "Поиск словоформ «дорога» / «дороге» шаблоном",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-chronicle.docx`. Сколько раз в основном тексте (без сносок) встречается слово, начинающееся на `дорог` и заканчивающееся ровно одной русской буквой (шаблон `\\<дорог[а-яё]\\>` в Writer, без учёта регистра)?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В LibreOffice Writer включите «Регулярные выражения» и введите `\\<дорог[а-яё]\\>` (или проверьте в Python `re.fullmatch(r\"дорог[а-яё]\", w.lower())`)."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Шаблон `дорог[а-яё]` находит формы `дорога`, `дороге`, `дорогу`, `дороги` длиной 6 букв. Ответ: `3`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-chronicle.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(bool(re.fullmatch(r\"дорог[а-яё]\", x.lower()))\n          for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+            "filename": "10-chronicle.docx",
+            "description": "Документ «Хроника перевала» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 28,
+            "counts_toward_mastery": false
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "regulyarki-writer",
+            "label": "Регулярные выражения в Writer"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["3"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts5-06",
+        "title": "Поиск слов по шаблону «ноч» длиной 5–6 букв в .odt",
+        "short_description": "Поиск слов по шаблону «ноч» длиной 5–6 букв в .odt",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-observatory.odt`. Сколько слов во всём основном тексте (не считая сносок) начинаются с `ноч` и имеют длину 5 или 6 букв без дефиса (шаблон `\\<ноч[а-яё]{2,3}\\>` без учёта регистра)?"
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Проверьте в Python по списку слов основного текста: `re.fullmatch(r\"ноч[а-яё]{2,3}\", w.lower())`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Отбираем слова основного текста без сносок, совпадающие с `ноч[а-яё]{2,3}` без учёта регистра. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-observatory.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(bool(re.fullmatch(r\"ноч[а-яё]{2,3}\", x.lower()))\n          for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+            "filename": "10-observatory.odt",
+            "description": "Документ «Записи обсерватории» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 29,
+            "counts_toward_mastery": false
+          }
+        ],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "regulyarki-writer",
+            "label": "Регулярные выражения в Writer"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts6-01",
+        "title": "Отдельное слово «море» или «Море» в .docx без сносок",
+        "short_description": "Отдельное слово «море» или «Море» в .docx без сносок",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-lighthouse.docx`. Определите, сколько раз в основном тексте рассказа (не считая сносок) встречается отдельное слово `море` или `Море`. Слова через дефис (`море-океан`), другие формы слова и запись `МОРЕ` не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Вспомните подтемы 1–3: уберите сноски, включите учёт регистра (`море` и `Море`) и исключите дефисное слово `море-океан`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем слова из `word/document.xml` с сохранением дефиса и считаем точные совпадения `море` или `Море`. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x in (\"море\", \"Море\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 30,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts6-02",
+        "title": "Сочетание «то» в составе других слов в главе II .odt",
+        "short_description": "Сочетание «то» в составе других слов в главе II .odt",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-station.odt`. Определите, сколько **раз** в основном тексте **главы II** (не считая заголовка главы и сносок) встречается сочетание букв `то` (в любом регистре) только в составе других слов, включая слова через дефис, но не как отдельное слово."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Подтемы 1 и 3: выделите только главу II без сносок и помните, что в `кто-то` сочетание `то` встречается дважды."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем слова главы II без сносок с сохранением дефиса и суммируем вхождения `то` во всех словах, кроме отдельного `то`. Ответ: `6`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-station.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x.lower().count(\"то\") for x in w\n          if x.lower() != \"то\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+            "filename": "10-station.odt",
+            "description": "Документ «Дневник станции» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 31,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["6"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts6-03",
+        "title": "Отдельное слово «и» или «И» в главе III .docx",
+        "short_description": "Отдельное слово «и» или «И» в главе III .docx",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-chronicle.docx`. Определите, сколько раз в основном тексте **главы III** (не считая заголовка главы и сносок) встречается отдельное слово `и` или `И`."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Подтемы 1 и 2: изолируйте абзацы главы III и ищите целое слово `и` и `И` с учётом регистра."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Выделяем абзацы после строки «Глава III.» и считаем точные совпадения `и` или `И`. Ответ: `3`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-chronicle.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава III\") + 1:])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"и\", \"И\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+            "filename": "10-chronicle.docx",
+            "description": "Документ «Хроника перевала» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 32,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["3"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts6-04",
+        "title": "Сколько слов содержат «по» в главе II .docx",
+        "short_description": "Сколько слов содержат «по» в главе II .docx",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-chronicle.docx`. Определите, сколько **слов** (не считая отдельного слова `по`) в основном тексте **главы II** (без заголовка и сносок) содержат сочетание букв `по` в любом регистре. Слова через дефис считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Подтемы 3 и 4: считаем количество **слов**, а не вхождений (`пополам` — одно слово)."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Разбираем главу II без сносок на слова с дефисом и считаем слова, содержащие `по` и не равные `по`. Ответ: `1`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-chronicle.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(\"по\" in x.lower() and x.lower() != \"по\" for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+            "filename": "10-chronicle.docx",
+            "description": "Документ «Хроника перевала» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 33,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["1"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts6-05",
+        "title": "Слово «все» без «всё» во всём .odt без сносок",
+        "short_description": "Слово «все» без «всё» во всём .odt без сносок",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-observatory.odt`. Определите, сколько раз в основном тексте (не считая сносок) встречается отдельное слово `все` в любом регистре. Слово `всё` (с буквой `ё`) учитывать не нужно."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Подтемы 1 и 2: уберите сноски и помните, что `е` и `ё` — разные символы."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем слова основного текста `10-observatory.odt` без сносок и считаем точные совпадения `x.lower() == \"все\"`. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-observatory.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x.lower() == \"все\" for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+            "filename": "10-observatory.odt",
+            "description": "Документ «Записи обсерватории» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 34,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-ts6-06",
+        "title": "Сочетание «ночь» только в составе других слов в .odt без сносок",
+        "short_description": "Сочетание «ночь» только в составе других слов в .odt без сносок",
+        "explanation_kind": "worked_solution",
+        "difficulty": 2,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Откройте файл `10-observatory.odt`. Определите, сколько **раз** в основном тексте (не считая сносок, включая заголовки) встречается сочетание букв `ночь` (в любом регистре) только в составе других слов, включая слова через дефис, но не как отдельное слово."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Подтемы 1, 3 и 4: проверьте дефисное слово `ночь-наблюдение` — в нём `ночь` является частью другого слова."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем слова основного текста без сносок с сохранением дефиса и суммируем вхождения `ночь` во всех словах, кроме отдельного `ночь`. Ответ: `1`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-observatory.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x.lower().count(\"ночь\") for x in w\n          if x.lower() != \"ночь\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+            "filename": "10-observatory.odt",
+            "description": "Документ «Записи обсерватории» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [
+          {
+            "material_id": "text-search",
+            "position": 35,
+            "counts_toward_mastery": true
+          }
+        ],
+        "theory_links": [],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["1"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": false,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-pub-01",
+        "title": "Поиск слова «и» или «И» в главе II (.odt)",
+        "short_description": "Поиск слова «и» или «И» в главе II (.odt)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "С помощью текстового редактора определите, сколько раз в основном тексте **главы II** файла `10-station.odt` (не считая заголовка главы и сносок) встречается отдельное слово `и` или `И`."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Скопируйте абзацы главы II без сносок в новый документ, включите «Только слово целиком» и «Учитывать регистр», посчитайте `и` и `И`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Выделяем основной текст главы II без заголовка и сносок и считаем отдельные слова `и` и `И`. Ответ: `3`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-station.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"и\", \"И\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+            "filename": "10-station.odt",
+            "description": "Документ «Дневник станции» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "tolko-slovo-celikom",
+            "label": "Только слово целиком"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["3"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": true,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-pub-02",
+        "title": "Поиск слова «свет» или «Свет» без сносок (.docx)",
+        "short_description": "Поиск слова «свет» или «Свет» без сносок (.docx)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "С помощью текстового редактора определите, сколько раз в основном тексте файла `10-lighthouse.docx` (не считая сносок) встречается отдельное слово `свет` или `Свет`. Слова через дефис и запись `СВЕТ` не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В Word используйте «Найти в → Основной документ» с «Только слово целиком» и «Учитывать регистр», затем исключите `свет-сигнал`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Читаем основной текст `.docx` без сносок, сохраняя дефисные слова целиком, и считаем `свет` и `Свет`. Ответ: `6`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x in (\"свет\", \"Свет\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "defis-lovushka",
+            "label": "Дефис как граница слова"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["6"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": true,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-pub-03",
+        "title": "Поиск слова «лес» или «Лес» в главе II (.odt)",
+        "short_description": "Поиск слова «лес» или «Лес» в главе II (.odt)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Определите, сколько раз в основном тексте **главы II** файла `10-station.odt` (не считая заголовка главы и сносок) встречается отдельное слово `лес` или `Лес`. Слова через дефис (`лес-заповедник`) и `ЛЕС` не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Изолируйте главу II без сносок, ищите с учётом регистра `лес` и `Лес` и исключите `лес-заповедник`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем целые слова с дефисом из главы II без сносок и считаем совпадения с `лес` или `Лес`. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-station.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"лес\", \"Лес\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+            "filename": "10-station.odt",
+            "description": "Документ «Дневник станции» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "defis-lovushka",
+            "label": "Дефис как граница слова"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": true,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-pub-04",
+        "title": "Сочетание «то» в составе других слов (.docx)",
+        "short_description": "Сочетание «то» в составе других слов (.docx)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Определите, сколько **раз** в основном тексте **главы II** файла `10-lighthouse.docx` (не считая заголовка и сносок) встречается сочетание букв `то` (в любом регистре) только в составе других слов, включая слова через дефис, но не как отдельное слово."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В слове `кто-то` сочетание `то` входит дважды — и оба раза в составе другого слова, а не как отдельное `то`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Исключаем только отдельные слова `то` и суммируем все вхождения `то` в остальных словах главы II. Ответ: `10`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-lighthouse.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x.lower().count(\"то\") for x in w\n          if x.lower() != \"то\"))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+            "filename": "10-lighthouse.docx",
+            "description": "Документ «Записки маяка» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "v-sostave-drugih-slov",
+            "label": "Формула и её границы"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["10"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": true,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-pub-05",
+        "title": "Сколько слов содержат «по» в главе II (.odt)",
+        "short_description": "Сколько слов содержат «по» в главе II (.odt)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Определите, сколько **слов** (не считая отдельного слова `по`) в основном тексте **главы II** файла `10-observatory.odt` (без заголовка и сносок) содержат сочетание букв `по` в любом регистре. Слова через дефис считать одним словом."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Отличайте число **слов** от числа **вхождений**: слово `пополам` даёт 1 слово, хотя `по` в нём дважды."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем слова главы II без сносок и считаем те, которые содержат `по` и не равны `по`. Ответ: `3`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-observatory.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(\"по\" in x.lower() and x.lower() != \"по\" for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+            "filename": "10-observatory.odt",
+            "description": "Документ «Записи обсерватории» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "raz-protiv-slov",
+            "label": "«Сколько раз» против «сколько слов»"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["3"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": true,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-pub-06",
+        "title": "Поиск слова «день» без дефисных слов (.docx)",
+        "short_description": "Поиск слова «день» без дефисных слов (.docx)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Определите, сколько раз в основном тексте **главы II** файла `10-chronicle.docx` (не считая заголовка и сносок) встречается отдельное слово `день` или `День`. Слово `день-переход` считать одним словом, запись `ДЕНЬ` не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Включите учёт регистра и проверьте дефисное слово `день-переход` — оно не должно попасть в ответ."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В главе II без сносок считаем только целые слова `день` и `День`, исключая `день-переход` и `ДЕНЬ`. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-chronicle.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"день\", \"День\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+            "filename": "10-chronicle.docx",
+            "description": "Документ «Хроника перевала» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "defis-lovushka",
+            "label": "Дефис как граница слова"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": true,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-pub-07",
+        "title": "Поиск слова «всё» с буквой «ё» (.docx)",
+        "short_description": "Поиск слова «всё» с буквой «ё» (.docx)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Определите, сколько раз в основном тексте файла `10-chronicle.docx` (не считая сносок) встречается отдельное слово `всё` в любом регистре. Слово `все` (через `е`) не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "В редакторе вводите именно букву `ё`: для поиска `е` и `ё` — разные символы."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Считаем в основном тексте без сносок отдельные слова, равные `всё` в нижнем регистре. Ответ: `1`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-chronicle.docx') as z:\n    r = ET.fromstring(z.read(\"word/document.xml\"))\nls = [\"\".join(p.itertext()) for p in r.iter()\n      if p.tag.endswith(\"}p\")]\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", \"\\n\".join(ls))\nprint(sum(x.lower() == \"всё\" for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+            "filename": "10-chronicle.docx",
+            "description": "Документ «Хроника перевала» с главами I–III и сносками (.docx)",
+            "attribution": null
+          }
+        ],
+        "lessons": [],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "bukva-yo",
+            "label": "Буква «ё» и «е»"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["1"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": true,
+        "archived": false
+      },
+      "solution_revision": 1
+    },
+    {
+      "task": {
+        "id": "task-10-pub-08",
+        "title": "Поиск слова «ночь» в главе II без сносок (.odt)",
+        "short_description": "Поиск слова «ночь» в главе II без сносок (.odt)",
+        "explanation_kind": "worked_solution",
+        "difficulty": 1,
+        "estimated_minutes": 3,
+        "answer_instruction": "В ответе запишите только целое число.",
+        "interaction_type": "production",
+        "content_schema_version": 2,
+        "statement": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Определите, сколько раз в основном тексте **главы II** файла `10-observatory.odt` (не считая заголовка и сносок) встречается отдельное слово `ночь` или `Ночь`. Слово `ночь-наблюдение` считать одним словом, запись `НОЧЬ` не учитывать."
+            }
+          },
+          {
+            "type": "attachment",
+            "data": {
+              "usage_id": "source-file"
+            }
+          }
+        ],
+        "hint": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Изолируйте главу II без сносок, выполните два поиска с учётом регистра (`ночь` и `Ночь`) и исключите `ночь-наблюдение`."
+            }
+          }
+        ],
+        "explanation": [
+          {
+            "type": "text",
+            "data": {
+              "markdown": "Извлекаем слова главы II без сносок с сохранением дефиса и считаем точные совпадения `ночь` или `Ночь`. Ответ: `2`."
+            }
+          },
+          {
+            "type": "code_example",
+            "data": {
+              "language": "python",
+              "code": "import re, zipfile, xml.etree.ElementTree as ET\nwith zipfile.ZipFile('10-observatory.odt') as z:\n    r = ET.fromstring(z.read(\"content.xml\"))\ndef col(e):\n    if e.tag.endswith(\"}note\"): return \"\"\n    return (e.text or \"\") + \"\".join(\n        col(c) + (c.tail or \"\") for c in e)\nls = []\ndef walk(e):\n    if e.tag.endswith(\"}note\"): return\n    if e.tag.endswith((\"}p\", \"}h\")):\n        ls.append(col(e)); return\n    for c in e: walk(c)\nwalk(r)\ndef at(p):\n    return next(k for k, s in enumerate(ls) if s.startswith(p))\nt = \"\\n\".join(ls[at(\"Глава II.\") + 1:at(\"Глава III\")])\nw = re.findall(r\"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*\", t)\nprint(sum(x in (\"ночь\", \"Ночь\") for x in w))",
+              "caption": "Проверка на Python"
+            }
+          }
+        ],
+        "skills": [],
+        "exam_numbers": [10],
+        "files": [
+          {
+            "id": "source-file",
+            "purpose": "attachment",
+            "checksum": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+            "filename": "10-observatory.odt",
+            "description": "Документ «Записи обсерватории» с главами I–II и сносками (.odt)",
+            "attribution": null
+          }
+        ],
+        "lessons": [],
+        "theory_links": [
+          {
+            "material_id": "text-search",
+            "section": "snoski-word-writer",
+            "label": "Сноски в Word и Writer"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "original",
+            "role": "original",
+            "primary": true,
+            "title": null,
+            "author": null,
+            "original_id": null,
+            "url": null,
+            "year": null,
+            "adaptation": null,
+            "is_public": true
+          }
+        ],
+        "checker": {
+          "checker_type": "exact_match",
+          "answer_variants": ["2"],
+          "numeric_tolerance": null
+        },
+        "catalog_visible": true,
+        "archived": false
+      },
+      "solution_revision": 1
     }
   ],
   "files": [
@@ -841247,6 +845519,41 @@
       "mime_type": "image/png",
       "size_bytes": 31859,
       "storage_key": "c88ae074819902ff8151252eb6787c9893c8ccb8ed25f21c842e589d3223fefd"
+    },
+    {
+      "checksum": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+      "storage_key": "e37d7e9e58cd71c218f8c963df6f1bbd057e437675012274e2fc19755749db26",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "size_bytes": 2591
+    },
+    {
+      "checksum": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+      "storage_key": "e3aa4e4e2bb9afc6418ed1c185b80303ca92d1a1e78b1ef21cadc25f4b075c8a",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "size_bytes": 2626
+    },
+    {
+      "checksum": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+      "storage_key": "7fa8fb2a66e6743ba4ecdafbcae8a913c89a86502e8cb48a114dc8e161b0fea3",
+      "format": "odt",
+      "mime_type": "application/vnd.oasis.opendocument.text",
+      "size_bytes": 1651
+    },
+    {
+      "checksum": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+      "storage_key": "8299428ed9f0daa18d10da3221692a21277cd6c88159c16ffb49ec1bfc49e1ed",
+      "format": "odt",
+      "mime_type": "application/vnd.oasis.opendocument.text",
+      "size_bytes": 1642
+    },
+    {
+      "checksum": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+      "storage_key": "62f7e27ca07555d78e6532d1d4fbe73230d660f4c72749161a579e98974e7989",
+      "format": "txt",
+      "mime_type": "text/plain",
+      "size_bytes": 922
     }
   ],
   "materials": [
@@ -844055,6 +848362,95 @@
         }
       ],
       "final_access": "paid"
+    },
+    {
+      "id": "text-search",
+      "sections": [
+        "kak-ustroena-tema-10",
+        "zony-dokumenta",
+        "vydelenie-glavy",
+        "snoski-word-writer",
+        "oblast-itogo",
+        "podstroka-i-slovo",
+        "tolko-slovo-celikom",
+        "registr-bukv",
+        "bukva-yo",
+        "slovo-itogo",
+        "defis-lovushka",
+        "tire-i-defis",
+        "v-sostave-drugih-slov",
+        "raz-protiv-slov",
+        "defis-itogo",
+        "zachem-python",
+        "lovushka-granicy-b",
+        "spisok-slov-python",
+        "reshenie-vseh-tipov",
+        "python-itogo",
+        "arhiv-docx-odt",
+        "chtenie-docx-odt",
+        "regulyarki-writer",
+        "shablony-itogo"
+      ],
+      "kind": "topic",
+      "status": "published",
+      "course_id": null,
+      "subtopics": [
+        {
+          "slug": "oblast-i-snoski",
+          "access": "free",
+          "sections": [
+            "kak-ustroena-tema-10",
+            "zony-dokumenta",
+            "vydelenie-glavy",
+            "snoski-word-writer",
+            "oblast-itogo"
+          ]
+        },
+        {
+          "slug": "slovo-i-registr",
+          "access": "free",
+          "sections": [
+            "podstroka-i-slovo",
+            "tolko-slovo-celikom",
+            "registr-bukv",
+            "bukva-yo",
+            "slovo-itogo"
+          ]
+        },
+        {
+          "slug": "defis-i-podstroki",
+          "access": "free",
+          "sections": [
+            "defis-lovushka",
+            "tire-i-defis",
+            "v-sostave-drugih-slov",
+            "raz-protiv-slov",
+            "defis-itogo"
+          ]
+        },
+        {
+          "slug": "proverka-na-python",
+          "access": "free",
+          "sections": [
+            "zachem-python",
+            "lovushka-granicy-b",
+            "spisok-slov-python",
+            "reshenie-vseh-tipov",
+            "python-itogo"
+          ]
+        },
+        {
+          "slug": "shablony-i-formaty",
+          "access": "free",
+          "sections": [
+            "arhiv-docx-odt",
+            "chtenie-docx-odt",
+            "regulyarki-writer",
+            "shablony-itogo"
+          ]
+        }
+      ],
+      "final_access": "free"
     },
     {
       "id": "truth-tables",
