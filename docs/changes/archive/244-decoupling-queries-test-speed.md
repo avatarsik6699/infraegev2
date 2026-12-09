@@ -9,7 +9,7 @@
 | Change | `244` |
 | Slug | `decoupling-queries-test-speed` |
 | Title | Decoupling, backend query & Argon2id optimization, fast PG18 test suite, and frontend hotspot cleanup |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/244-decoupling-queries-test-speed` |
 
 ---
@@ -115,7 +115,7 @@ See `docs/SPEC.md` §3–§6, `docs/FRONTEND.md`, and the Files list above. All 
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Run all affected `gate.py` groups (`format`, `python-format`, `api-lint`, `api-typecheck`, `api-contract`, `web-lint`, `web-typecheck`, `paid-leak`, `docs-links`), full `apps/api` pytest (`pytest -m pure` without Docker + full `pytest` verifying session-scoped PG18 speed and 100% pass), Vitest suites, `python-lsp` + `typescript-lsp`, `make dev`, Playwriter desktop + mobile smoke check, and `make clean`.
