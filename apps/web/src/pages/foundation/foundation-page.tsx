@@ -26,6 +26,12 @@ const foundation = {
     (entry): entry is CourseCatalogTypes.PublishedEntry =>
       entry.status === "published",
   ),
+  totalCourseLessons: courseCatalog.entries
+    .filter(
+      (entry): entry is CourseCatalogTypes.PublishedEntry =>
+        entry.status === "published",
+    )
+    .reduce((sum, entry) => sum + courseCatalog.coreLessonCount(entry), 0),
   featuredTopicCount: 4,
   moduleForms: ["модуль", "модуля", "модулей"],
   topicForms: ["тема", "темы", "тем"],
@@ -44,8 +50,8 @@ export const FoundationPage: React.FC = () => (
           и решить самому
         </Typography.Title>
         <Typography.Text variant="lead" className={styles.heroLead}>
-          Понятная теория, разобранные примеры и задачи с проверкой. От первой
-          программы до заданий ЕГЭ по информатике.
+          Разборы всех 27 заданий ЕГЭ-2027, мини-курсы по Python и Excel и банк
+          задач с мгновенной проверкой. Начать можно без регистрации.
         </Typography.Text>
         <div className={styles.heroActions}>
           <ActionLink presentation="button" hierarchy="primary" to="/ege">
@@ -56,10 +62,11 @@ export const FoundationPage: React.FC = () => (
           </ActionLink>
         </div>
         <ul className={styles.facts} aria-label="Что есть на сайте">
-          <li>{`${russianCount.of(foundation.publishedTopics.length, foundation.topicForms)} ЕГЭ`}</li>
-          {foundation.course?.status === "published" ? (
-            <li>{`${russianCount.of(courseCatalog.coreLessonCount(foundation.course), russianForms.lesson)} Python`}</li>
+          <li>{`${russianCount.of(foundation.publishedTopics.length, foundation.topicForms)} ЕГЭ-2027`}</li>
+          {foundation.courses.length > 0 ? (
+            <li>{`Python и Excel · ${russianCount.of(foundation.totalCourseLessons, russianForms.lesson)}`}</li>
           ) : null}
+          <li>Банк задач с проверкой</li>
         </ul>
       </PageHead>
 
@@ -69,7 +76,8 @@ export const FoundationPage: React.FC = () => (
             Выберите путь
           </Typography.Title>
           <Typography.Text className={styles.sectionLead}>
-            Теория по темам, курс с нуля или сразу задачи.
+            Разберите теорию, освойте Python и Excel с нуля или сразу переходите
+            к задачам.
           </Typography.Text>
           <ul className={styles.paths}>
             <li className={styles.path} data-tone="sage">
@@ -80,15 +88,18 @@ export const FoundationPage: React.FC = () => (
                 Темы ЕГЭ
               </Typography.Title>
               <Typography.Text className={styles.pathText}>
-                Теория и практика по заданиям
+                Все задания ЕГЭ-2027 по порядку
               </Typography.Text>
               <Typography.Text className={styles.pathDescription}>
-                Теория, разобранные примеры и задачи с проверкой по каждому
-                заданию экзамена.
+                Пошаговые схемы, разборы типовых ловушек и встроенная практика
+                по каждому номеру.
               </Typography.Text>
               <div className={styles.pathFoot}>
                 <span className={styles.cardFacts}>
-                  {`${russianCount.of(foundation.publishedTopics.length, foundation.topicForms)} из ${String(foundation.plannedTopicCount)}`}
+                  {foundation.publishedTopics.length >=
+                  foundation.plannedTopicCount
+                    ? `${russianCount.of(foundation.publishedTopics.length, foundation.topicForms)} · задания 1–27`
+                    : `${russianCount.of(foundation.publishedTopics.length, foundation.topicForms)} из ${String(foundation.plannedTopicCount)}`}
                 </span>
                 <ActionLink
                   className={styles.stretchedLink}
@@ -112,7 +123,8 @@ export const FoundationPage: React.FC = () => (
                   Курс с нуля, опыт не нужен
                 </Typography.Text>
                 <Typography.Text className={styles.pathDescription}>
-                  В каждом уроке объяснение, разобранный пример и практика.
+                  Пошаговый код, интерактивный разбор строк и задачи под формат
+                  ЕГЭ. Курс открыт бесплатно.
                 </Typography.Text>
                 <div className={styles.pathFoot}>
                   <span className={styles.cardFacts}>
@@ -145,7 +157,9 @@ export const FoundationPage: React.FC = () => (
                 проверяйте ответ.
               </Typography.Text>
               <div className={styles.pathFoot}>
-                <span className={styles.cardFacts}>3 уровня сложности</span>
+                <span className={styles.cardFacts}>
+                  5 600+ задач · 3 уровня
+                </span>
                 <ActionLink
                   className={styles.stretchedLink}
                   hierarchy="text"
@@ -272,10 +286,11 @@ export const FoundationPage: React.FC = () => (
             </Typography.Title>
             <Typography.Text>
               Так решается каждое задание в банке: введите ответ, нажмите
-              «Проверить» и сразу узнайте результат. Без регистрации.
+              «Проверить» и сразу увидите результат. Проверить ответ можно без
+              входа, а бесплатный аккаунт сохраняет прогресс по темам.
             </Typography.Text>
             <ActionLink hierarchy="text" to="/practice">
-              Решать задачи
+              Открыть банк задач
             </ActionLink>
           </div>
           <div className={styles.tryTask} data-try-demo>

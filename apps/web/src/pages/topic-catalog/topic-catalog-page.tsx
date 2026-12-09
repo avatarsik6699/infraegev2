@@ -28,7 +28,7 @@ export const TopicCatalogPage: React.FC = () => {
         <PageHead
           title="Темы ЕГЭ"
           titleId="exam-map-heading"
-          lead="Теория, разобранные примеры и задачи с проверкой по каждому заданию экзамена."
+          lead="Все 25 тем и 27 заданий по актуальной спецификации ФИПИ ЕГЭ-2027. Выберите целевой балл, чтобы сфокусироваться на нужных номерах."
           meta={
             <>
               <div className={styles.summary} data-topic-summary>
@@ -63,12 +63,12 @@ export const TopicCatalogPage: React.FC = () => {
                 </Button>
               </div>
               <span data-topic-source-note>
-                Задания 19–21 — одна тема ·{" "}
+                Задания 19–21 — одна тема · Актуально для ЕГЭ-2027 ·{" "}
                 <ExternalLink
                   href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory"
                   newTab
                 >
-                  Структура экзамена — ФИПИ
+                  Спецификация ФИПИ
                 </ExternalLink>
               </span>
             </>

@@ -815,12 +815,13 @@ and receipts for the rest).
      `≥ 5` публичных задач для `index,follow` и включением индексируемых хабов в `sitemap-static.xml`),
      блок «Похожие задачи» и ссылка на хаб номера на `/practice/$taskId` и безопасный Nginx
      `proxy_cache` для анонимного публичного HTML без session cookie.
-   - **7.5 (Change 254 — Виральность, персональные OG-карточки и IndexNow):** build-time генерация
+   - **7.5 (Change 254 — shipped & released 2026-12-09 — Виральность, персональные OG-карточки и IndexNow):** build-time генерация
      27 OG-карточек (1200×630 PNG в `apps/web/public/og/`) для всех 25 тем ЕГЭ и 2 курсов, кнопки
      «Поделиться / Скопировать ссылку» (`ShareLink`) на задачах, уроках и хабах практики, файл ключа
      `kodumka-indexnow-2026.txt` и CLI-скрипт `scripts/indexnow_submit.py`.
-   - **7.6 (Конверсия и тексты сайта):** conversion (`cro`) и copy (`copy-editing`) для главной,
-     `/pricing`, paywall-блока, каталогов в рамках [DESIGN](../DESIGN.md).
+   - **7.6 (Change 255 — shipped locally 2026-12-09 — Конверсия и тексты сайта):** conversion (`cro`) и copy (`copy-editing`) для главной,
+     `/pricing` (`PricingFaq` со снятием возражений и `/refund`), `/subscribe`, paywall-блока
+     (состав закрытых разделов для гостей без цены) и каталогов `/ege`, `/courses`, `/practice` в рамках [DESIGN](../DESIGN.md).
    - **7.7 (Пилот и волны редактуры уроков):** пилот на одной теме ЕГЭ (`humanizer` + `copy-editing`
      только для читаемости без искажения смысла/терминов), закрепление правил в
      [lesson-review](runbooks/lesson-review.md), затем волны: темы ЕГЭ (по 4–5 за change), Python

@@ -36,6 +36,29 @@ const taskForms = [
   "задач с проверкой ответа",
 ] as const;
 
+const paywallGateHelpers = {
+  guestSummary(unlocks: PaywallTypes.Unlocks): string | null {
+    const parts: string[] = [];
+    if (unlocks.lessons.length) {
+      parts.push(
+        `${russianCount.of(unlocks.lessons.length, russianForms.lesson)} с разбором`,
+      );
+    }
+    if (unlocks.questions) {
+      parts.push(russianCount.of(unlocks.questions, questionForms));
+    }
+    if (unlocks.tasks) {
+      parts.push(russianCount.of(unlocks.tasks, taskForms));
+    }
+    if (!parts.length) return null;
+    const joined =
+      parts.length > 1
+        ? `${parts.slice(0, -1).join(", ")} и ${parts.at(-1) ?? ""}`
+        : (parts[0] ?? "");
+    return `В этом разделе с полным доступом: ${joined}.`;
+  },
+};
+
 /**
  * Change 192: the soft paywall under a paid preview. A guest is asked for an
  * account first (only the account owner pays); a signed-in learner sees what
@@ -59,7 +82,8 @@ export const PaywallGate: React.FC<Props> = (props) => {
       </div>
     );
 
-  if (guest)
+  if (guest) {
+    const guestSummary = paywallGateHelpers.guestSummary(props.unlocks);
     return (
       <section
         className={`paywall ${styles.root}`}
@@ -76,12 +100,21 @@ export const PaywallGate: React.FC<Props> = (props) => {
               Создайте аккаунт, чтобы продолжить
             </Typography.Title>
             <Typography.Text className={styles.why}>
-              Аккаунт бесплатный: в нём сохраняется прогресс, а доступ к
-              закрытым урокам можно оформить в любой момент.
+              Вход бесплатный через почту, Яндекс ID или VK ID. В аккаунте
+              сохраняется прогресс по темам, а доступ к закрытым урокам можно
+              оформить в любой момент.
             </Typography.Text>
           </div>
           <MascotScene scene="paywall-guest" className={styles.scene} />
         </div>
+        {guestSummary ? (
+          <Typography.Text
+            className={styles.guestSummary}
+            data-guest-unlock-summary
+          >
+            {guestSummary}
+          </Typography.Text>
+        ) : null}
         <div className={styles.actions}>
           <ActionLink
             presentation="button"
@@ -113,6 +146,7 @@ export const PaywallGate: React.FC<Props> = (props) => {
         </div>
       </section>
     );
+  }
 
   const { unlocks } = props;
   return (

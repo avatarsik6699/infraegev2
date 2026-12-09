@@ -76,8 +76,8 @@ export const CheckoutPage: React.FC<CheckoutPageTypes.Props> = (props) => {
     body = (
       <div className={styles.guest} data-checkout-guest>
         <Typography.Text>
-          Доступ оформляется на аккаунт: войдите или создайте его, и мы вернём
-          вас сюда.
+          Доступ привязывается к аккаунту: войдите через почту, Яндекс ID или VK
+          ID — и мы сразу вернём вас к оплате.
         </Typography.Text>
         <div className={styles.actions}>
           <ActionLink
@@ -203,7 +203,16 @@ export const CheckoutPage: React.FC<CheckoutPageTypes.Props> = (props) => {
           >
             оферты
           </ActionLink>
-          . Без автопродления.
+          . Разовый платёж без автопродления ·{" "}
+          <ActionLink
+            presentation="inline"
+            icon="none"
+            hierarchy="text"
+            to="/refund"
+          >
+            условия возврата
+          </ActionLink>
+          .
         </Typography.Text>
       </>
     );

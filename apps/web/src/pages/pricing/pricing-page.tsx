@@ -9,12 +9,15 @@ import { russianCount, russianForms } from "~/shared/lib/russian-count";
 import patterns from "~/shared/styles/patterns.module.css";
 import { PublicFooter } from "~/widgets/public-footer";
 import { PublicHeader } from "~/widgets/public-header";
+import { PricingFaq } from "./components/pricing-faq";
 import { freeScope } from "./model/free-scope";
 import type { PricingPageTypes } from "./pricing-page.types";
 import styles from "./pricing-page.module.css";
 
 const lessonWord = (count: number) =>
   russianCount.noun(count, russianForms.lesson);
+
+const topicForms = ["тема", "темы", "тем"] as const;
 
 /**
  * Change 192 (F1, approved v15): three plan cards in the home path-tile layout,
@@ -62,7 +65,7 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
               <span className={styles.highlight}>одним доступом</span>
             </>
           }
-          lead="Python, первые уроки Excel и половина тем открыты всем. Доступ открывает остальные уроки, их задачи и вопросы для самопроверки."
+          lead={`Курс Python, первые уроки Excel, банк задач и ${russianCount.of(scope.freeTopicCount, topicForms)} ЕГЭ открыты бесплатно. Полный доступ открывает сложные подтемы, итоговую практику по всем 25 темам и весь курс Excel.`}
           aside={<MascotScene scene="pricing" className={styles.scene} />}
         />
         <PageContainer component="div" className={styles.content}>
@@ -95,7 +98,8 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
                 </Typography.Text>
               </div>
               <Typography.Text className={styles.desc}>
-                Чтобы начать и попробовать, как устроены уроки.
+                Полноценный старт: базовая теория, курс Python и весь банк задач
+                без оплаты.
               </Typography.Text>
               <div className={styles.amount}>
                 <span className={styles.now}>0&nbsp;₽</span>
@@ -127,8 +131,8 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
                   </Typography.Text>
                 </div>
                 <Typography.Text className={styles.desc}>
-                  Попробуйте все уроки и задачи. Подойдёт — продлите или
-                  возьмите год.
+                  Полный доступ ко всем урокам и задачам на месяц. Подойдёт —
+                  продлите или перейдёте на год.
                 </Typography.Text>
                 <div className={styles.amount}>
                   <span className={styles.now}>
@@ -170,7 +174,8 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
                   </Typography.Text>
                 </div>
                 <Typography.Text className={styles.desc}>
-                  Если уже решили готовиться с нами до экзамена.
+                  Весь учебный сезон до экзамена: почти вдвое дешевле помесячной
+                  оплаты.
                 </Typography.Text>
                 <div className={styles.amount}>
                   <span className={styles.now}>
@@ -219,7 +224,7 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
                   <CompareRow
                     what="Теория тем ЕГЭ"
                     free={`${String(scope.freeTopicCount)} тем целиком, в остальных — первые уроки`}
-                    paid="Все уроки"
+                    paid="Все 25 тем целиком"
                   />
                   <CompareRow
                     what="Задачи с проверкой в уроках"
@@ -253,15 +258,17 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
                       paid="Целиком"
                     />
                   ))}
-                  <CompareRow what="Банк задач" free="Целиком" paid="Целиком" />
+                  <CompareRow
+                    what="Банк задач"
+                    free="Все задачи с проверкой"
+                    paid="Все задачи с проверкой"
+                  />
                 </tbody>
               </table>
             </div>
           </section>
 
-          <div className={styles.notes}>
-            <span>Повторная покупка продлевает доступ с даты окончания.</span>
-          </div>
+          <PricingFaq freeTopicCount={scope.freeTopicCount} />
         </PageContainer>
       </main>
       <PublicFooter />

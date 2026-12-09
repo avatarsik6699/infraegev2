@@ -17,7 +17,7 @@ export const PracticeCatalogPage: React.FC<PracticeCatalogPageTypes.Props> = (
       <main id="main-content" className={styles.mainFrame}>
         <PageHead
           title="Практика"
-          lead="Задачи ЕГЭ с проверкой ответа и разбором"
+          lead="Более 5 600 задач ЕГЭ-2027 с мгновенной проверкой ответа. Отфильтруйте по номеру, сложности или навыку и решайте без регистрации."
         />
         <PageContainer component="div" className={styles.main}>
           <div className={styles.catalog}>

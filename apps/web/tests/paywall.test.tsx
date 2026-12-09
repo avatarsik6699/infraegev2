@@ -101,6 +101,8 @@ describe("paywall (Change 192)", () => {
     );
     expect(registerLink.getAttribute("rel")).toBe("nofollow");
     expect(within(gate).queryByText(/₽/u)).toBeNull();
+    expect(gate.textContent).toContain("В этом разделе с полным доступом:");
+    expect(gate.textContent).toContain("3 задачи с проверкой ответа");
   });
 
   it("names the year price only with «при оплате за год»", () => {
@@ -122,7 +124,9 @@ describe("paywall (Change 192)", () => {
     const gate = screen.getByRole("region", {
       name: "Откройте доступ к сложным задачам",
     });
-    expect(gate.textContent).toContain("сложных вариантов задания 25");
+    expect(gate.textContent).toContain(
+      "сложных прототипов и итоговую практику задания 25",
+    );
     expect(gate.textContent).toContain(
       `от ${billingFormat.rub(24575)} в месяцпри оплате за год`,
     );
