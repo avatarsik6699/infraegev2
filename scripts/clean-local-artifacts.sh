@@ -71,7 +71,7 @@ done < <(
     -name 'C:\\Users\\user\\AppData\\Local\\lighthouse.*' -print
 )
 
-# Lint and test caches (.eslintcache, .ruff_cache, .pytest_cache) stay: the next gate reuses them.
+# Lint and test caches (.eslintcache, .prettiercache, .ruff_cache, .pytest_cache) stay: the next gate reuses them.
 for search_root in "$repo_dir/apps/api" "$repo_dir/ops" "$repo_dir/scripts" "$repo_dir/content" "$repo_dir/docs/artifacts"; do
   require_local_parent "$search_root/cache"
   [[ -d $search_root ]] || continue

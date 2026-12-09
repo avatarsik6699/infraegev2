@@ -17,6 +17,7 @@ import pytest
 
 from app.modules.practice.schemas import Bank, TaskData
 from app.shared.checker import is_correct
+from tests.bank_fixture import canonical_bank
 
 pytestmark = pytest.mark.pure
 
@@ -61,7 +62,7 @@ ARCHIVED = {"task-1-6-05", "task-1-6-08"}
 
 
 def _bank() -> Bank:
-    return Bank.model_validate_json((BANK_DIR / "bank.json").read_bytes())
+    return canonical_bank()
 
 
 def _entries() -> dict[str, TaskData]:

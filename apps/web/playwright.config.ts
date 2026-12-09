@@ -38,7 +38,7 @@ export default defineConfig({
     {
       name: "backend",
       command:
-        "uv run --project ../api uvicorn app.main:app --host 127.0.0.2 --port 8100",
+        "uv run --project ../api uvicorn app.main:app --host 127.0.0.2 --port 8100 --timeout-keep-alive 65",
       url: `${BACKEND_URL}/health`,
       reuseExistingServer: false,
       timeout: 120_000,

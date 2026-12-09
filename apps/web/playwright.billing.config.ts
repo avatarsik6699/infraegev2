@@ -14,6 +14,8 @@ export default defineConfig({
   outputDir: "../../.output/playwright-billing-integration",
   reporter: process.env.GATE_SUMMARY ? "dot" : "list",
   fullyParallel: false,
+  // Both spec files share one synthetic mailbox file (INFRAEGE_ACCOUNT_MAILBOX).
+  workers: 1,
   timeout: 45_000,
   retries: process.env.CI ? 1 : 0,
   failOnFlakyTests: Boolean(process.env.CI),

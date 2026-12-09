@@ -472,18 +472,20 @@ export class MinimalApplicationPage {
         .selectOption("10");
     } else {
       // The result list re-renders after the sort change and may close a popup that
-      // opened during it; reopen until the option is really offered.
+      // opened during it; reopen and click inside toPass until the option sticks.
       const limitOption = this.page.getByRole("option", {
         name: "10",
         exact: true,
       });
       await expect(async () => {
-        await this.page
-          .getByRole("combobox", { name: "На странице:", exact: true })
-          .click();
+        if (!(await limitOption.isVisible())) {
+          await this.page
+            .getByRole("combobox", { name: "На странице:", exact: true })
+            .click();
+        }
         await expect(limitOption).toBeVisible({ timeout: 2_000 });
+        await limitOption.click({ timeout: 2_000 });
       }).toPass({ timeout: 15_000 });
-      await limitOption.click();
     }
     if (noJavaScript)
       await this.page

@@ -18,8 +18,9 @@ from app.core.database import database_engine
 from app.main import create_app
 from app.modules.practice import catalog, readers
 from app.modules.practice.models import TaskChecker, TaskRecord
-from app.modules.practice.schemas import Bank, TheoryLink
+from app.modules.practice.schemas import TheoryLink
 from app.modules.practice.service import export_bank, import_bank
+from tests.bank_fixture import canonical_bank_copy
 
 pytestmark = pytest.mark.db
 
@@ -50,7 +51,7 @@ def consent_step(client: TestClient, origin: dict[str, str]) -> dict:
 def test_roundtrip_replay_and_atomic_failure(database):
     async def scenario():
         engine = database_engine(database("import"))
-        source = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+        source = canonical_bank_copy()
         try:
             async with AsyncSession(engine) as session, session.begin():
                 before = await export_bank(session)
@@ -84,7 +85,7 @@ def test_roundtrip_replay_and_atomic_failure(database):
 def test_http_catalog_privacy_checker_and_files(database, monkeypatch, tmp_path):
     monkeypatch.setattr(settings, "database_url", database("runtime"))
     monkeypatch.setenv("TASK_FILES_DIR", str(BANK / "files"))
-    source = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+    source = canonical_bank_copy()
     with TestClient(create_app()) as client:
         first = client.get("/api/tasks").json()
         second = client.get("/api/tasks?page=2").json()
@@ -156,7 +157,7 @@ def test_pagination_next_and_lesson_membership(database):
                     session, first.tasks[0].id, catalog.CatalogFilters(exam_number=16)
                 )
                 assert following.task_id == first.tasks[1].id
-                source = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+                source = canonical_bank_copy()
                 for material in source.materials:
                     expected = sorted(
                         [
@@ -181,7 +182,7 @@ def test_import_clears_parts_when_a_task_becomes_single_field(database):
 
     async def scenario():
         engine = database_engine(database("import"))
-        source = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+        source = canonical_bank_copy()
         entry = next(e for e in source.tasks if e.task.checker.parts)
         source.tasks = [entry]
         try:
@@ -214,7 +215,7 @@ def test_import_clears_parts_when_a_task_becomes_single_field(database):
 def test_solution_counter_and_role_failure(database, monkeypatch):
     async def scenario():
         engine = database_engine(database("import"))
-        source = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+        source = canonical_bank_copy()
         entry = source.tasks[0]
         # Restrict the write to one task, preserve its publication metadata.
         source.tasks = [entry]
@@ -254,7 +255,7 @@ def test_solution_counter_and_role_failure(database, monkeypatch):
 @pytest.mark.parametrize("field", ["material_id", "section"])
 def test_invalid_theory_reference_rolls_back_import(database, field):
     async def scenario():
-        source = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+        source = canonical_bank_copy()
         material = source.materials[0]
         link = {"material_id": material.id, "section": material.sections[0], "label": "Theory"}
         link[field] = "missing-review-reference"
@@ -595,7 +596,7 @@ def test_topic_summary_matches_published_lessons_and_excludes_hidden_tasks(datab
                 for task in lesson["tasks"]
             ]
             assert topic["tasks"]
-        source = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+        source = canonical_bank_copy()
         flagged = {
             (link.material_id, entry.task.id)
             for entry in source.tasks
@@ -661,7 +662,7 @@ def test_account_auth_guest_and_context_progress(database, monkeypatch):
     monkeypatch.setattr(settings, "auth_csrf_secret", SecretStr("a" * 48))
     monkeypatch.setattr(settings, "smtp_host", "fake-relay")
     monkeypatch.setattr(settings, "mail_from", "no-reply@example.com")
-    source = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+    source = canonical_bank_copy()
     materials = {item.id: item for item in source.materials}
     entry = next(
         item
@@ -1744,7 +1745,7 @@ def test_database_roles_deny_cross_boundary_access(database):
 def test_recursion_lesson_tasks_check_answers_and_link_to_real_sections():
     from app.shared.checker import is_correct
 
-    bank = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+    bank = canonical_bank_copy()
     sections = next(m.sections for m in bank.materials if m.id == "rekursiya")
     lesson_tasks = sorted(
         (link.position, entry.task)
@@ -1774,7 +1775,7 @@ def test_imported_tasks_without_help_and_original_file_formats(database, monkeyp
     """A native imported task remains solvable without exposing a fabricated explanation."""
     monkeypatch.setattr(settings, "database_url", database("runtime"))
     monkeypatch.setenv("TASK_FILES_DIR", str(BANK / "files"))
-    bank = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+    bank = canonical_bank_copy()
     task = next(
         entry
         for entry in bank.tasks

@@ -24,11 +24,10 @@ from app.modules.billing.models import AccessGrant, Payment, Refund
 from app.modules.billing.provider.fake import LEDGER, FakeProvider
 from app.modules.billing.provider.port import RefundResult
 from app.modules.entitlement.registry import task_access
-from app.modules.practice.schemas import Bank
-from tests.test_minimal_bank import BANK
+from tests.bank_fixture import canonical_bank
 
 ORIGIN = {"Origin": "http://testserver"}
-SOURCE = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+SOURCE = canonical_bank()
 
 
 def first_task(access: str, material_kind: str = "topic"):

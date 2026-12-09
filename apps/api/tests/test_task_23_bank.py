@@ -22,6 +22,7 @@ from app.modules.practice.models import FileObject, TaskRecord
 from app.modules.practice.readers import public_task
 from app.modules.practice.schemas import Bank, TaskData
 from app.shared.checker import is_correct
+from tests.bank_fixture import canonical_bank
 
 pytestmark = pytest.mark.pure
 
@@ -33,7 +34,7 @@ Edge = tuple[int, int, Decimal]
 
 
 def _bank() -> Bank:
-    return Bank.model_validate_json((BANK_DIR / "bank.json").read_bytes())
+    return canonical_bank()
 
 
 def _edges(text: str) -> list[Edge]:

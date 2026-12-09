@@ -16,8 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import database_engine
 from app.modules.entitlement.service import invalidate_access_cache
 from app.modules.practice.catalog import clear_facets_cache
-from app.modules.practice.schemas import Bank
 from app.modules.practice.service import import_bank
+from tests.bank_fixture import canonical_bank
 
 ROOT = Path(__file__).resolve().parents[3]
 BANK = ROOT / "content/practice-bank"
@@ -131,7 +131,7 @@ def _pg18_database() -> Iterator[Callable[[str], str]]:
                 async with AsyncSession(engine) as session, session.begin():
                     await import_bank(
                         session,
-                        Bank.model_validate_json((BANK / "bank.json").read_bytes()),
+                        canonical_bank(),
                         BANK / "files",
                     )
             finally:

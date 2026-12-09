@@ -18,6 +18,7 @@ import pytest
 
 from app.modules.practice.schemas import Bank
 from app.shared.checker import is_correct
+from tests.bank_fixture import canonical_bank
 
 pytestmark = pytest.mark.pure
 
@@ -28,7 +29,7 @@ ADVANCED = {"python-classes", "python-advanced-features", "python-testing"}
 
 
 def _bank() -> Bank:
-    return Bank.model_validate_json(BANK_PATH.read_bytes())
+    return canonical_bank()
 
 
 def _course_lessons() -> list[str]:

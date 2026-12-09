@@ -2,6 +2,9 @@ import { test } from "./fixtures";
 import { lessonPublications } from "../src/shared/config/lesson-publication.mjs";
 import { courseLessonPublications } from "../src/entities/course/content/course-publication.mjs";
 
+// Change 246: every lesson check is read-only with its own isolated page and mocked session.
+test.describe.configure({ mode: "parallel" });
+
 const publishedLessons = [
   ...lessonPublications,
   ...courseLessonPublications,

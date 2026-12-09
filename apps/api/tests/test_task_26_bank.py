@@ -24,6 +24,7 @@ import pytest
 
 from app.modules.practice.schemas import Bank, TaskData
 from app.shared.checker import is_correct
+from tests.bank_fixture import canonical_bank
 
 pytestmark = pytest.mark.pure
 
@@ -35,7 +36,7 @@ RETIRED = [f"task-26-{number:02d}" for number in range(1, 8)] + ["task-26-8-05"]
 
 
 def _bank() -> Bank:
-    return Bank.model_validate_json((BANK_DIR / "bank.json").read_bytes())
+    return canonical_bank()
 
 
 def _entries() -> dict[str, TaskData]:

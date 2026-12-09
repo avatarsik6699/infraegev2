@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from app.modules.practice.files import MIME
-from app.modules.practice.schemas import Bank
+from tests.bank_fixture import canonical_bank
 
 pytestmark = pytest.mark.pure
 
@@ -30,7 +30,7 @@ def _topics() -> set[str]:
 
 
 def test_topic_task_files_are_stored_and_match_the_lesson_files() -> None:
-    bank = Bank.model_validate_json((BANK / "bank.json").read_bytes())
+    bank = canonical_bank()
     records = {record.checksum: record for record in bank.files}
     topics = _topics()
     checked = set()

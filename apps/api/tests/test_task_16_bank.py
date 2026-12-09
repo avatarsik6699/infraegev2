@@ -15,8 +15,9 @@ from pathlib import Path
 
 import pytest
 
-from app.modules.practice.schemas import Bank, TaskData
+from app.modules.practice.schemas import TaskData
 from app.shared.checker import is_correct
+from tests.bank_fixture import canonical_bank
 
 pytestmark = pytest.mark.pure
 
@@ -26,7 +27,7 @@ MATERIAL = "rekursiya"
 
 
 def _entries() -> dict[str, TaskData]:
-    bank = Bank.model_validate_json((BANK_DIR / "bank.json").read_bytes())
+    bank = canonical_bank()
     return {
         entry.task.id: entry.task
         for entry in bank.tasks

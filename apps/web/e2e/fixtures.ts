@@ -141,6 +141,18 @@ async function useNoJavaScriptTopicLesson(
 }
 
 export const test = base.extend<AppFixtures>({
+  page: async ({ page }, use) => {
+    // Change 246: keep local/CI Playwright runs deterministic and offline-safe
+    // without altering public `<script>` tags or polluting live analytics.
+    await page.route("https://sre.infraege.ru/**", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/javascript",
+        body: "",
+      }),
+    );
+    await use(page);
+  },
   accountPage: async ({ page }, use) => {
     await use(new AccountPage(page));
   },
@@ -156,7 +168,7 @@ export const test = base.extend<AppFixtures>({
   accountIdentity: async ({ browser }, use, testInfo) => {
     void browser;
     await use({
-      email: `account-browser-${String(testInfo.workerIndex)}@example.com`,
+      email: `account-browser-${Date.now().toString(36)}-${String(testInfo.workerIndex)}-${String(testInfo.retry)}@example.com`,
       password: "correct horse battery",
     });
   },

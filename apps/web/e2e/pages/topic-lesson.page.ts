@@ -299,7 +299,9 @@ export class TopicLessonPage {
         this.config.downloadCount ?? 0,
       );
     } else {
-      await expect(this.page.locator("[data-result-progress]")).toContainText(
+      await expect(
+        this.page.locator("[data-result-progress]:visible"),
+      ).toContainText(
         `0 / ${String(this.config.masteryTaskCount ?? this.config.taskCount)}`,
       );
     }
@@ -780,7 +782,9 @@ export class TopicLessonPage {
       "border-bottom-width",
       "0px",
     );
-    await expect(this.page.locator("[data-result-progress]")).toContainText(
+    await expect(
+      this.page.locator("[data-result-progress]:visible"),
+    ).toContainText(
       `0 / ${this.config.masteryTaskCount ?? this.config.taskCount ?? 5}`,
     );
     await this.expectStudyDensity();
@@ -1001,9 +1005,9 @@ export class TopicLessonPage {
     ).toHaveAttribute("href", `${topic}/deliteli-parami`);
     await this.expectTaskPractice(noJavaScript);
     if (!noJavaScript)
-      await expect(this.page.locator("[data-result-progress]")).toContainText(
-        `0 / ${String(this.config.masteryTaskCount)}`,
-      );
+      await expect(
+        this.page.locator("[data-result-progress]:visible"),
+      ).toContainText(`0 / ${String(this.config.masteryTaskCount)}`);
     await this.expectNoHorizontalOverflow();
     if (!noJavaScript) await this.open();
   }
@@ -1106,9 +1110,9 @@ export class TopicLessonPage {
     if (noJavaScript) {
       await expect(this.page.locator("#practice a[download]")).toHaveCount(5);
     } else {
-      await expect(this.page.locator("[data-result-progress]")).toContainText(
-        `0 / ${String(this.config.masteryTaskCount)}`,
-      );
+      await expect(
+        this.page.locator("[data-result-progress]:visible"),
+      ).toContainText(`0 / ${String(this.config.masteryTaskCount)}`);
     }
     await this.expectNoHorizontalOverflow();
     if (!noJavaScript) await this.open();

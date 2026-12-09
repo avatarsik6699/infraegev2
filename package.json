@@ -15,7 +15,7 @@
     "lint:fix": "pnpm lint:tooling --fix && pnpm --filter web lint:fix",
     "lint:tooling": "node apps/web/node_modules/eslint/bin/eslint.js --config apps/web/eslint.tooling.config.js scripts lighthouserc.cjs --max-warnings 0",
     "format": "prettier . --write && cd apps/api && uv run ruff format app tests migrations $(python3 ../../scripts/gate.py host-python)",
-    "format:check": "prettier . --check",
+    "format:check": "prettier . --check --cache --cache-strategy content --cache-location .prettiercache",
     "api:generate": "node scripts/api-contracts.mjs",
     "api:check": "node scripts/api-contracts.mjs --check",
     "brand:generate": "node scripts/generate-brand-assets.mjs",

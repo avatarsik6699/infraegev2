@@ -18,6 +18,7 @@ from app.modules.practice.models import TaskRecord
 from app.modules.practice.readers import public_task
 from app.modules.practice.schemas import Bank, TaskData
 from app.shared.checker import is_correct
+from tests.bank_fixture import canonical_bank
 
 pytestmark = pytest.mark.pure
 
@@ -28,7 +29,7 @@ RETIRED = [f"task-25-{number:02d}" for number in range(1, 9)]
 
 
 def _bank() -> Bank:
-    return Bank.model_validate_json(BANK_PATH.read_bytes())
+    return canonical_bank()
 
 
 def _divisor_window(low: int, high: int) -> dict[int, list[int]]:

@@ -21,6 +21,7 @@ import pytest
 from app.modules.practice.files import MIME
 from app.modules.practice.schemas import Bank
 from app.shared.checker import is_correct
+from tests.bank_fixture import canonical_bank
 
 pytestmark = pytest.mark.pure
 
@@ -39,7 +40,7 @@ WORKBOOK_TASKS = {
 
 
 def _bank() -> Bank:
-    return Bank.model_validate_json(BANK_PATH.read_bytes())
+    return canonical_bank()
 
 
 def _course_lessons() -> list[str]:
