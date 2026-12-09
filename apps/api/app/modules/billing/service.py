@@ -396,32 +396,39 @@ async def remainder_receipts(db: AsyncSession) -> list[dict]:
     left on them; the operator issues that receipt in «Мой налог». There is no mark for an
     issued one: the list ages out instead of growing a column."""
     since = now() - timedelta(days=REMAINDER_DAYS)
-    payments = await db.scalars(
-        select(Payment)
-        .where(
-            Payment.id.in_(
-                select(Refund.payment_id).where(
-                    Refund.status == "succeeded", Refund.completed_at >= since
-                )
-            )
+    refund_totals = (
+        select(
+            Refund.payment_id.label("payment_id"),
+            func.coalesce(func.sum(Refund.amount_kopecks), 0).label("refunded"),
+            func.max(Refund.completed_at).label("last_completed_at"),
         )
-        .order_by(Payment.paid_at)
+        .where(Refund.status == "succeeded")
+        .group_by(Refund.payment_id)
+        .subquery()
     )
-    rows = []
-    for payment in payments.all():
-        remainder = await remainder_kopecks(db, payment)
-        if 0 < remainder < payment.amount_kopecks:
-            rows.append(
-                {
-                    "payment": str(payment.id),
-                    "invoice": payment.invoice_no,
-                    "item": receipt_item(payment.days),
-                    "remainder_kopecks": remainder,
-                    "paid_at": payment.paid_at.isoformat() if payment.paid_at else None,
-                    "receipt_email": payment.contact_email,
-                }
+    rows = (
+        await db.execute(
+            select(Payment, refund_totals.c.refunded)
+            .join(refund_totals, refund_totals.c.payment_id == Payment.id)
+            .where(
+                refund_totals.c.last_completed_at >= since,
+                refund_totals.c.refunded > 0,
+                refund_totals.c.refunded < Payment.amount_kopecks,
             )
-    return rows
+            .order_by(Payment.paid_at)
+        )
+    ).all()
+    return [
+        {
+            "payment": str(payment.id),
+            "invoice": payment.invoice_no,
+            "item": receipt_item(payment.days),
+            "remainder_kopecks": payment.amount_kopecks - int(refunded or 0),
+            "paid_at": payment.paid_at.isoformat() if payment.paid_at else None,
+            "receipt_email": payment.contact_email,
+        }
+        for payment, refunded in rows
+    ]
 
 
 async def refund_followup(db: AsyncSession, refund_id: UUID, message: str | None) -> None:

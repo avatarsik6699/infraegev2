@@ -6,8 +6,8 @@ from uuid import UUID
 
 from pydantic import Field
 
+from app.core.schemas import StrictModel
 from app.modules.billing.plans import PlanId
-from app.modules.practice.schemas import StrictModel
 
 
 class PlanView(StrictModel):

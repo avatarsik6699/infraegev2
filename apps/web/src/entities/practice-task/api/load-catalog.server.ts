@@ -5,7 +5,9 @@ import type { PracticeCatalogTypes } from "../practice-catalog.types";
 import { projectPracticeTask } from "./load-practice-tasks.server";
 import { practiceServerClient } from "./practice-server-client.server";
 
-export async function loadPracticeCatalog(search: PracticeCatalogTypes.Search) {
+export async function fetchPracticeCatalog(
+  search: PracticeCatalogTypes.Search,
+) {
   if (search.invalid)
     return { status: "invalid" as const, page: null, facets: null };
   try {
@@ -44,7 +46,7 @@ export async function loadPracticeCatalog(search: PracticeCatalogTypes.Search) {
 }
 
 /** Change 191 (F2): a few matching tasks and the total while the student types. */
-export async function loadPracticeSuggestions(
+export async function fetchPracticeSuggestions(
   search: PracticeCatalogTypes.Search,
 ) {
   const q = search.q?.trim();
@@ -73,7 +75,7 @@ export async function loadPracticeSuggestions(
   }
 }
 
-export async function loadStandaloneTask(id: string) {
+export async function fetchStandaloneTask(id: string) {
   // Change 192: a paid task opens for a session with access, so the cookie goes too.
   const cookie = sessionCookie.header();
   // a page rendered for a session may carry a paid statement: never cache it shared

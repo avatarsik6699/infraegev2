@@ -23,6 +23,7 @@ from app.core.logging import configure_logging
 from app.modules.account.mail import MailUnavailable, send_account_mail
 from app.modules.account.models import AccountPassword
 from app.modules.billing import notices, provider, service
+from app.modules.billing.mail import mail_paid
 from app.modules.billing.models import AccessGrant, Payment, Refund
 from app.modules.billing.provider.port import PaymentProvider, ProviderError, Status
 
@@ -64,8 +65,6 @@ async def settle_open(db: AsyncSession, gateway: PaymentProvider) -> None:
         async with db.begin():
             settled = await service.apply_status(db, invoice_no, reported)
         if settled and settled.newly_paid:
-            from app.modules.billing.api import mail_paid
-
             await mail_paid(db, settled.payment_id)
 
 

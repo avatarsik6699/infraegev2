@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
-from collections.abc import AsyncIterator
 from datetime import timedelta
 from typing import Annotated, Literal, cast
 from urllib.parse import urlencode
@@ -12,16 +12,23 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 import structlog
-from asyncpg import PostgresError
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response, status
+from fastapi import APIRouter, Header, HTTPException, Query, Request, Response, status
 from fastapi.responses import RedirectResponse
 from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.core.database import async_session, request_engine
 from app.modules.account import fake_provider, service
+from app.modules.account.deps import (
+    AccountDb,
+    account_db,
+    active_session,
+    cookie_name,
+    raw_session_token,
+    require_csrf,
+    require_origin,
+)
 from app.modules.account.device import Device, device_of, set_device_cookie
 from app.modules.account.mail import MailUnavailable, send_account_mail
 from app.modules.account.models import (
@@ -57,12 +64,13 @@ from app.modules.account.schemas import (
     TokenRequest,
 )
 from app.modules.account.security import (
-    csrf_matches,
     csrf_token,
+    hash_password,
     new_token,
     safe_return_path,
     token_hash,
     token_matches,
+    verify_password,
 )
 
 router = APIRouter(prefix="/auth", tags=["account"])
@@ -82,10 +90,6 @@ class CallbackFailed(Exception):
     def __init__(self, code: CallbackFailure, flow: str | None = None, return_path: str = "/"):
         super().__init__(code)
         self.code, self.flow, self.return_path = code, flow, return_path
-
-
-def cookie_name() -> str:
-    return "__Host-kodumka_session" if settings.is_production else "kodumka_session"
 
 
 def provider_cookie_name() -> str:
@@ -132,53 +136,17 @@ def clear_session_cookie(response: Response) -> None:
     )
 
 
-def require_origin(request: Request) -> None:
-    origin = request.headers.get("origin")
-    if origin != settings.public_origin:
-        raise HTTPException(403, "origin not allowed")
-
-
-async def account_db(request: Request, response: Response) -> AsyncIterator[AsyncSession]:
-    response.headers["Cache-Control"] = "no-store"
-    try:
-        # Change 242: DB connection/lock/statement limits live on the engine (`pool_timeout=5`,
-        # `connect timeout=2`, `lock_timeout=2s`, `statement_timeout=30s`), not around the full
-        # HTTP handler lifetime, so 10s Robokassa or 5s SMTP calls outside DB transactions are not
-        # cancelled into HTTP 503.
-        async with (
-            request_engine(request, settings.account_database_url, role="infraege_app") as engine,
-            async_session(engine) as db,
-        ):
-            yield db
-    except (OSError, TimeoutError, SQLAlchemyError, PostgresError, ValueError) as exc:
-        origin = getattr(exc, "orig", exc)
-        logger.error(
-            "account.database_unavailable",
-            error_type=type(exc).__name__,
-            sqlstate=getattr(origin, "sqlstate", None),
-        )
-        raise HTTPException(503, "account service unavailable") from exc
-
-
-AccountDb = Annotated[AsyncSession, Depends(account_db)]
-
-
-def raw_session_token(request: Request) -> str | None:
-    return request.cookies.get(cookie_name())
-
-
-async def active_session(request: Request, db: AsyncSession) -> AccountSession:
-    current = await service.current_session(db, raw_session_token(request))
-    if current is None:
-        raise HTTPException(401, "sign in required")
-    return current
-
-
-def require_csrf(request: Request, submitted: str | None) -> None:
-    raw = raw_session_token(request)
-    secret = settings.auth_csrf_secret.get_secret_value()
-    if not raw or not submitted or not csrf_matches(raw, secret, submitted):
-        raise HTTPException(403, "invalid CSRF token")
+# Re-exported for callers importing from account.api directly.
+__all__ = [
+    "AccountDb",
+    "account_db",
+    "active_session",
+    "cookie_name",
+    "raw_session_token",
+    "require_csrf",
+    "require_origin",
+    "router",
+]
 
 
 def provider_settings() -> ProviderSettings:
@@ -648,15 +616,18 @@ async def deliver_pending_mail(
 
 @router.get("/session", response_model=SessionView)
 async def get_session(request: Request, db: AccountDb) -> SessionView:
-    current = await service.current_session(db, raw_session_token(request))
+    raw = raw_session_token(request)
+    current = await service.current_session(db, raw)
     if current is None:
         return SessionView(account=None)
-    raw = raw_session_token(request)
     assert raw is not None
-    device, _ = device_of(request)
-    await service.touch_session(db, current, device)
+    touched = False
+    if service.needs_touch(current):
+        device, _ = device_of(request)
+        touched = await service.touch_session(db, current, device)
     view = await _view(db, current)
-    await db.commit()
+    if touched:
+        await db.commit()
     return SessionView(
         account=view,
         csrf_token=csrf_token(raw, settings.auth_csrf_secret.get_secret_value()),
@@ -718,10 +689,22 @@ async def register(request: Request, body: RegisterRequest, db: AccountDb) -> di
     require_origin(request)
     if not settings.smtp_host or not settings.mail_from:
         raise HTTPException(503, "account mail unavailable")
+    email_str = str(body.email)
+    existing = await db.scalar(
+        select(AccountPassword.user_id).where(
+            AccountPassword.email_normalized == email_str.casefold()
+        )
+    )
+    await db.rollback()
+    encoded = await asyncio.to_thread(hash_password, body.password) if existing is None else None
     try:
         async with db.begin():
             pending = await service.register(
-                db, str(body.email), body.password, body.privacy_consent_version
+                db,
+                email_str,
+                body.password,
+                body.privacy_consent_version,
+                password_hash=encoded,
             )
     except IntegrityError:
         pending = None
@@ -775,17 +758,17 @@ async def login(
 ) -> SessionView:
     require_origin(request)
     device, fresh_device = device_of(request)
-    try:
-        async with db.begin():
-            sign_in = await service.login(
-                db, str(body.email), body.password, raw_session_token(request), device
-            )
-            current = await service.current_session(db, sign_in.opaque)
-            assert current is not None
-            user_id = current.user_id
-            view = await _view(db, current)
-    except service.InvalidCredentials as exc:
-        raise HTTPException(401, "invalid credentials") from exc
+    cred = await service.credential_for_login(db, str(body.email))
+    await db.rollback()
+    valid = await asyncio.to_thread(verify_password, cred[1] if cred else None, body.password)
+    if cred is None or not valid or cred[2] is None:
+        raise HTTPException(401, "invalid credentials")
+    user_id = cred[0]
+    async with db.begin():
+        sign_in = await service.create_session(db, user_id, raw_session_token(request), device)
+        current = await service.current_session(db, sign_in.opaque)
+        assert current is not None
+        view = await _view(db, current)
     if sign_in.new_device:
         await notify_new_device(db, user_id, device)
     set_session_cookie(response, sign_in.opaque)
@@ -808,11 +791,19 @@ async def reauthenticate(
     require_origin(request)
     require_csrf(request, x_csrf_token)
     current = await active_session(request, db)
+    session_id = current.id
+    credential = await db.get(AccountPassword, current.user_id)
+    stored_hash = credential.password_hash if credential else None
+    verified = credential is not None and credential.email_verified_at is not None
+    await db.rollback()
+    valid = await asyncio.to_thread(verify_password, stored_hash, body.password)
+    if stored_hash is None or not valid or not verified:
+        raise HTTPException(403, "invalid password")
     try:
-        await service.reauthenticate(db, current, body.password)
-        await db.commit()
+        async with db.begin():
+            await service.mark_reauthenticated(db, session_id)
     except service.InvalidCredentials as exc:
-        raise HTTPException(403, "invalid password") from exc
+        raise HTTPException(401, "sign in required") from exc
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
@@ -854,9 +845,13 @@ async def request_reset(request: Request, body: RecoveryRequest, db: AccountDb) 
 @router.post("/password-reset/confirm", status_code=status.HTTP_204_NO_CONTENT)
 async def confirm_reset(request: Request, body: ResetPasswordRequest, db: AccountDb) -> None:
     require_origin(request)
+    if not await service.valid_token_exists(db, body.token, "password_reset"):
+        raise HTTPException(400, "invalid or expired token")
+    await db.rollback()
+    encoded = await asyncio.to_thread(hash_password, body.password)
     try:
         async with db.begin():
-            await service.reset_password(db, body.token, body.password)
+            await service.reset_password(db, body.token, body.password, password_hash=encoded)
     except service.InvalidCredentials as exc:
         raise HTTPException(400, str(exc)) from exc
 
@@ -881,20 +876,30 @@ async def add_email_method(
         raise HTTPException(403, "recent authentication required")
     if not settings.smtp_host or not settings.mail_from:
         raise HTTPException(503, "account mail unavailable")
+    user_id = current.user_id
+    email_str = str(body.email)
     try:
-        pending = await service.add_email_method(
-            db, current.user_id, str(body.email), body.password
-        )
-        await db.commit()
+        await service.check_add_email_method(db, user_id, email_str)
     except service.EmailMethodConflict:
         await db.rollback()
+        return {"status": "if eligible, verification mail was sent"}
+    except service.InvalidCredentials as exc:
+        await db.rollback()
+        raise HTTPException(401, "sign in required") from exc
+    await db.rollback()
+    encoded = await asyncio.to_thread(hash_password, body.password)
+    try:
+        async with db.begin():
+            pending = await service.add_email_method(
+                db, user_id, email_str, body.password, password_hash=encoded
+            )
+    except service.EmailMethodConflict:
         return {"status": "if eligible, verification mail was sent"}
     except service.MailRateLimited as exc:
         raise HTTPException(429, "account mail limit reached") from exc
     except service.InvalidCredentials as exc:
         raise HTTPException(401, "sign in required") from exc
     except IntegrityError:
-        await db.rollback()
         return {"status": "if eligible, verification mail was sent"}
     email, token = pending
     delivered = await deliver_pending_mail(
@@ -923,9 +928,23 @@ async def delete_account(
     if body.confirmation != "DELETE":
         raise HTTPException(400, "confirmation required")
     current = await active_session(request, db)
+    credential = await db.get(AccountPassword, current.user_id)
+    stored_hash = credential.password_hash if credential else None
+    verified = credential is not None and credential.email_verified_at is not None
+    await db.rollback()
+    password_verified = False
+    if verified and stored_hash is not None:
+        if not body.password or not await asyncio.to_thread(
+            verify_password, stored_hash, body.password
+        ):
+            raise HTTPException(403, "invalid password")
+        password_verified = True
     try:
-        await service.delete_account(db, current, body.password)
-        await db.commit()
+        async with db.begin():
+            reloaded = await active_session(request, db)
+            await service.delete_account(
+                db, reloaded, body.password, password_verified=password_verified
+            )
     except service.InvalidCredentials as exc:
         raise HTTPException(403, str(exc)) from exc
     clear_session_cookie(response)

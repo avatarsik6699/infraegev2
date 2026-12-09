@@ -5,6 +5,7 @@ import asyncio
 from datetime import timedelta
 from uuid import UUID
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -26,7 +27,6 @@ from tests.test_billing import (  # noqa: F401
     paid_site,
     pay,
 )
-from tests.test_minimal_bank import database  # noqa: F401
 
 ORIGIN = {"Origin": "http://testserver"}
 PASSWORD = "correct horse battery"
@@ -55,6 +55,7 @@ def run_db(database, scenario):  # noqa: F811
     return asyncio.run(wrapped())
 
 
+@pytest.mark.pure
 def test_device_labels_are_coarse():
     assert label_of(CHROME) == "Chrome · Windows"
     assert label_of("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Version/17.0 Safari/604.1") == (

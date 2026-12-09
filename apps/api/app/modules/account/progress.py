@@ -9,10 +9,10 @@ from sqlalchemy import and_, delete, exists, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.schemas import StrictModel
 from app.modules.account.models import AccountSession, ProgressResult
-from app.modules.account.schemas import StrictModel
 from app.modules.practice import readers
-from app.modules.practice.models import LessonTask, TaskRecord
+from app.modules.practice.models import LessonTask, TaskChecker, TaskRecord
 from app.modules.practice.schemas import AnswerInput, Block
 
 ContextKind = Literal["topic_lesson", "course_lesson", "standalone"]
@@ -75,12 +75,44 @@ async def valid_context(
     return row is not None
 
 
+async def valid_context_for_row(
+    db: AsyncSession, row: TaskRecord, context_kind: ContextKind, context_id: str
+) -> bool:
+    if row.archived:
+        return False
+    if context_kind == "standalone":
+        return context_id == STANDALONE_CONTEXT and row.catalog_visible
+    kind = "topic" if context_kind == "topic_lesson" else "course"
+    found = await db.scalar(
+        select(LessonTask.task_id).where(
+            LessonTask.task_id == row.id,
+            LessonTask.material_id == context_id,
+            LessonTask.kind == kind,
+            LessonTask.published.is_(True),
+        )
+    )
+    return found is not None
+
+
 async def check_and_save(
-    db: AsyncSession, session: AccountSession, task_id: str, body: CheckAndSaveRequest
+    db: AsyncSession,
+    session: AccountSession,
+    task_id: str,
+    body: CheckAndSaveRequest,
+    *,
+    loaded: tuple[TaskRecord, TaskChecker] | None = None,
 ) -> CheckAndSaveResponse:
-    if not await valid_context(db, task_id, body.context_kind, body.context_id):
-        raise readers.Unavailable("task is not in this published context")
-    checked = await readers.check(db, task_id, body.solution_revision, body.answer, body.answers)
+    if loaded is not None:
+        row, checker = loaded
+        if not await valid_context_for_row(db, row, body.context_kind, body.context_id):
+            raise readers.Unavailable("task is not in this published context")
+        checked = readers.check_row(row, checker, body.solution_revision, body.answer, body.answers)
+    else:
+        if not await valid_context(db, task_id, body.context_kind, body.context_id):
+            raise readers.Unavailable("task is not in this published context")
+        checked = await readers.check(
+            db, task_id, body.solution_revision, body.answer, body.answers
+        )
     if checked.correct:
         statement = (
             insert(ProgressResult)

@@ -3,7 +3,6 @@ and the owner's payments. Provider calls happen outside database transactions.""
 
 from __future__ import annotations
 
-import asyncio
 import html
 from typing import Annotated
 from urllib.parse import parse_qsl, urlencode
@@ -18,10 +17,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.modules.account import restrictions
-from app.modules.account.api import AccountDb, active_session, require_csrf, require_origin
-from app.modules.account.mail import MailUnavailable, send_account_mail
-from app.modules.billing import notices, provider, service
+from app.modules.account.deps import AccountDb, active_session, require_csrf, require_origin
+from app.modules.billing import provider, service
 from app.modules.billing.documents import current_offer
+from app.modules.billing.mail import mail_paid
 from app.modules.billing.models import AccessGrant, Payment, ProviderEvent
 from app.modules.billing.plans import plans, receipt_item
 from app.modules.billing.provider.port import (
@@ -126,36 +125,6 @@ async def post_checkout(
             )
         ),
     )
-
-
-# Notices sent after a request has answered; kept here so the loop does not drop them.
-_mail_tasks: set[asyncio.Task[None]] = set()
-
-
-async def _deliver_paid(payment_id: UUID, recipient: str, subject: str, text: str) -> None:
-    try:
-        await send_account_mail(recipient, subject, text)
-    except MailUnavailable:
-        logger.warning("billing.mail_unavailable", payment_id=str(payment_id), notice="paid")
-
-
-async def mail_paid(db: AsyncSession, payment_id: UUID, *, detach: bool = False) -> None:
-    """Best effort: the purchase stands even if the relay is down. In a request the SMTP
-    exchange runs detached (`detach`), outside the request's database time limit, so a slow
-    relay never turns a recorded payment into an error for the provider or the buyer."""
-    async with db.begin():
-        payment = await db.get(Payment, payment_id)
-        grant = await db.scalar(select(AccessGrant).where(AccessGrant.payment_id == payment_id))
-        if payment is None or grant is None or not payment.contact_email:
-            return
-        recipient = payment.contact_email
-        subject, text = notices.paid(payment.amount_kopecks, grant.ends_at, payment.receipt_url)
-    if not detach:
-        await _deliver_paid(payment_id, recipient, subject, text)
-        return
-    task = asyncio.create_task(_deliver_paid(payment_id, recipient, subject, text))
-    _mail_tasks.add(task)
-    task.add_done_callback(_mail_tasks.discard)
 
 
 async def settle(db: AsyncSession, invoice_no: int, status: Status) -> None:

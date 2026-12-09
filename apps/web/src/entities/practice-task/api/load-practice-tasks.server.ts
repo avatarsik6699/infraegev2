@@ -431,7 +431,7 @@ export function projectLockedTask(
 
 /** Change 198: the solution of a paid task, asked for by «Решение» (SPEC §4).
  * The task supplies the file deliveries its solution blocks may refer to. */
-export async function loadTaskSolution(
+export async function fetchTaskSolution(
   taskId: string,
 ): Promise<readonly PracticeTaskTypes.ContentBlock[]> {
   const cookie = sessionCookie.header();
@@ -455,7 +455,7 @@ export async function loadTaskSolution(
   ).solution;
 }
 
-export async function loadLessonPractice(
+export async function fetchLessonPractice(
   kind: "topic" | "course",
   materialId: string,
 ) {
@@ -493,7 +493,7 @@ export async function loadLessonPractice(
   }
 }
 
-export async function loadCoursePracticeSummary(courseId: string) {
+export async function fetchCoursePracticeSummary(courseId: string) {
   try {
     const result = await practiceServerClient.GET(
       "/api/courses/{course_id}/practice-summary",
@@ -524,7 +524,7 @@ export async function loadCoursePracticeSummary(courseId: string) {
   }
 }
 
-export async function loadTopicPracticeSummary() {
+export async function fetchTopicPracticeSummary() {
   try {
     const result = await practiceServerClient.GET(
       "/api/topics/practice-summary",

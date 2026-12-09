@@ -5,12 +5,9 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import EmailStr, Field
 
-
-class StrictModel(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+from app.core.schemas import StrictModel
 
 # The current edition of the consent page (SPEC §8.2); earlier consents stay valid.
 ConsentVersion = Literal["2026-10-25"]

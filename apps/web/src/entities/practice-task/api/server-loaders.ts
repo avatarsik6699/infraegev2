@@ -6,30 +6,30 @@ import * as discovery from "./load-discovery.server";
 
 export const loadLessonPractice = createServerOnlyFn(
   (kind: "topic" | "course", id: string) =>
-    lessons.loadLessonPractice(kind, id),
+    lessons.fetchLessonPractice(kind, id),
 );
 export const loadCoursePracticeSummary = createServerOnlyFn((id: string) =>
-  lessons.loadCoursePracticeSummary(id),
+  lessons.fetchCoursePracticeSummary(id),
 );
 export const loadTopicPracticeSummary = createServerOnlyFn(() =>
-  lessons.loadTopicPracticeSummary(),
+  lessons.fetchTopicPracticeSummary(),
 );
 export const loadPracticeCatalog = createServerOnlyFn(
-  (search: PracticeCatalogTypes.Search) => catalog.loadPracticeCatalog(search),
+  (search: PracticeCatalogTypes.Search) => catalog.fetchPracticeCatalog(search),
 );
 export const loadPracticeSuggestions = createServerOnlyFn(
   (search: PracticeCatalogTypes.Search) =>
-    catalog.loadPracticeSuggestions(search),
+    catalog.fetchPracticeSuggestions(search),
 );
 export const loadStandaloneTask = createServerOnlyFn((id: string) =>
-  catalog.loadStandaloneTask(id),
+  catalog.fetchStandaloneTask(id),
 );
 export const loadTaskSitemapIndex = createServerOnlyFn(() =>
-  discovery.loadTaskSitemapIndex(),
+  discovery.fetchTaskSitemapIndex(),
 );
 export const loadTaskSitemapPage = createServerOnlyFn((page: number) =>
-  discovery.loadTaskSitemapPage(page),
+  discovery.fetchTaskSitemapPage(page),
 );
 export const loadTaskSolution = createServerOnlyFn((id: string) =>
-  lessons.loadTaskSolution(id),
+  lessons.fetchTaskSolution(id),
 );

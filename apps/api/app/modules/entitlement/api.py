@@ -6,8 +6,8 @@ from typing import Annotated, Any, Literal, cast
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from app.core.config import settings
+from app.core.schemas import StrictModel
 from app.modules.entitlement.service import AccessUnavailable, Viewer, queue_paid_chunk
-from app.modules.practice.schemas import StrictModel
 
 router = APIRouter(prefix="/access", tags=["access"])
 

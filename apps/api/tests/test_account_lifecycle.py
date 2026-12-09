@@ -22,7 +22,9 @@ from app.modules.account import service as account_service
 from app.modules.billing import admin
 from app.modules.billing.models import AccessGrant, Payment, Refund
 from tests.test_billing import ORIGIN, checkout, invoice_of, member, paid_site, pay  # noqa: F401
-from tests.test_minimal_bank import consent_step, database  # noqa: F401
+from tests.test_minimal_bank import consent_step
+
+pytestmark = pytest.mark.db
 
 PASSWORD = "correct horse battery"
 
@@ -96,12 +98,12 @@ def unlink(client: TestClient, provider: str) -> int:
     return client.delete(f"/api/auth/providers/{provider}", headers=headers_of(client)).status_code
 
 
-def test_stand_in_provider_is_local_only(site):
+def test_stand_in_provider_is_local_only(site, monkeypatch):
     with TestClient(create_app()) as client:
         page = client.get("/api/auth/fake-provider/vk", params={"state": "s" * 43})
         assert page.status_code == 200
         assert 'action="/api/auth/providers/vk/callback"' in page.text
-        settings.auth_fake_providers = False
+        monkeypatch.setattr(settings, "auth_fake_providers", False)
         assert client.get("/api/auth/fake-provider/vk", params={"state": "s" * 43}).status_code == (
             404
         )

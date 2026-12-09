@@ -219,11 +219,16 @@ async def create_session(
     return SignIn(opaque, new_device)
 
 
-async def touch_session(db: AsyncSession, session: AccountSession, device: Device) -> None:
+def needs_touch(session: AccountSession, moment: datetime | None = None) -> bool:
+    timestamp = moment or now()
+    return session.last_seen_at is None or session.last_seen_at <= timestamp - TOUCH_INTERVAL
+
+
+async def touch_session(db: AsyncSession, session: AccountSession, device: Device) -> bool:
     """Remember the last activity of a session, at most once per TOUCH_INTERVAL."""
     timestamp = now()
-    if session.last_seen_at is not None and session.last_seen_at > timestamp - TOUCH_INTERVAL:
-        return
+    if not needs_touch(session, timestamp):
+        return False
     session.last_seen_at = timestamp
     if device.ip:
         session.last_ip = device.ip
@@ -240,6 +245,7 @@ async def touch_session(db: AsyncSession, session: AccountSession, device: Devic
         )
     await note_city(db, session.user_id, device.city)
     await db.flush()
+    return True
 
 
 async def active_sessions(db: AsyncSession, user_id: UUID) -> list[AccountSession]:
@@ -282,7 +288,12 @@ async def revoke_sessions(
 
 
 async def register(
-    db: AsyncSession, email: str, password: str, privacy_consent_version: str
+    db: AsyncSession,
+    email: str,
+    password: str,
+    privacy_consent_version: str,
+    *,
+    password_hash: str | None = None,
 ) -> tuple[str, str] | None:
     normalized = email.casefold()
     existing = await db.scalar(
@@ -306,7 +317,11 @@ async def register(
     )
     db.add(user)
     await db.flush()
-    encoded = await asyncio.to_thread(hash_password, password)
+    encoded = (
+        password_hash
+        if password_hash is not None
+        else await asyncio.to_thread(hash_password, password)
+    )
     credential = AccountPassword(
         user_id=user.id, email_normalized=normalized, password_hash=encoded
     )
@@ -376,8 +391,34 @@ async def retract_token(db: AsyncSession, opaque: str) -> None:
     await db.execute(delete(AccountToken).where(AccountToken.token_hash == digest))
 
 
+async def check_add_email_method(db: AsyncSession, user_id: UUID, email: str) -> None:
+    """Read-only pre-check before Argon2id hashing so we reject conflicts without holding locks."""
+    user = await db.get(AccountUser, user_id)
+    if user is None or user.deleted_at is not None:
+        raise InvalidCredentials("account unavailable")
+    identity = await db.scalar(
+        select(AccountIdentity.id).where(AccountIdentity.user_id == user_id).limit(1)
+    )
+    if identity is None:
+        raise EmailMethodConflict("provider method required")
+    credential = await db.get(AccountPassword, user_id)
+    if credential is not None and credential.email_verified_at is not None:
+        raise EmailMethodConflict("email method already enabled")
+    normalized = email.casefold()
+    owner = await db.scalar(
+        select(AccountPassword.user_id).where(AccountPassword.email_normalized == normalized)
+    )
+    if owner is not None and owner != user_id:
+        raise EmailMethodConflict("email unavailable")
+
+
 async def add_email_method(
-    db: AsyncSession, user_id: UUID, email: str, password: str
+    db: AsyncSession,
+    user_id: UUID,
+    email: str,
+    password: str,
+    *,
+    password_hash: str | None = None,
 ) -> tuple[str, str]:
     """Stage a password method on the current account, never merging by email."""
     user = await db.scalar(select(AccountUser).where(AccountUser.id == user_id).with_for_update())
@@ -399,7 +440,11 @@ async def add_email_method(
     )
     if owner is not None and owner != user_id:
         raise EmailMethodConflict("email unavailable")
-    encoded = await asyncio.to_thread(hash_password, password)
+    encoded = (
+        password_hash
+        if password_hash is not None
+        else await asyncio.to_thread(hash_password, password)
+    )
     if credential is None:
         credential = AccountPassword(
             user_id=user_id, email_normalized=normalized, password_hash=encoded
@@ -422,6 +467,25 @@ async def add_email_method(
     if pending is None:
         raise MailRateLimited("email request limit reached")
     return pending
+
+
+async def valid_token_exists(db: AsyncSession, opaque: str, purpose: str) -> bool:
+    """Read-only check so password reset does not hash passwords for bogus tokens."""
+    try:
+        digest = token_hash(opaque)
+    except UnicodeEncodeError:
+        return False
+    found = await db.scalar(
+        select(AccountToken.id)
+        .where(
+            AccountToken.token_hash == digest,
+            AccountToken.purpose == purpose,
+            AccountToken.consumed_at.is_(None),
+            AccountToken.expires_at > now(),
+        )
+        .limit(1)
+    )
+    return found is not None
 
 
 async def consume_token(db: AsyncSession, opaque: str, purpose: str) -> AccountToken:
@@ -474,6 +538,23 @@ async def verify_email(db: AsyncSession, opaque: str) -> None:
     await db.flush()
 
 
+async def credential_for_login(
+    db: AsyncSession, email: str
+) -> tuple[UUID, str, datetime | None] | None:
+    row = (
+        await db.execute(
+            select(
+                AccountPassword.user_id,
+                AccountPassword.password_hash,
+                AccountPassword.email_verified_at,
+            ).where(AccountPassword.email_normalized == email.casefold())
+        )
+    ).one_or_none()
+    if row is None:
+        return None
+    return row[0], row[1], row[2]
+
+
 async def login(
     db: AsyncSession, email: str, password: str, old_token: str | None, device: Device | None
 ) -> SignIn:
@@ -488,6 +569,21 @@ async def login(
     return await create_session(db, credential.user_id, old_token, device)
 
 
+async def mark_reauthenticated(db: AsyncSession, session_id: UUID) -> None:
+    """Update a still-active session after off-connection password verification."""
+    session = await db.scalar(
+        select(AccountSession).where(
+            AccountSession.id == session_id,
+            AccountSession.revoked_at.is_(None),
+            AccountSession.expires_at > now(),
+        )
+    )
+    if session is None:
+        raise InvalidCredentials("session unavailable")
+    session.authenticated_at = now()
+    await db.flush()
+
+
 async def reauthenticate(db: AsyncSession, session: AccountSession, password: str) -> None:
     """Change 227: a confirmed password restarts this session's recent-authentication window."""
     credential = await db.get(AccountPassword, session.user_id)
@@ -500,12 +596,18 @@ async def reauthenticate(db: AsyncSession, session: AccountSession, password: st
     await db.flush()
 
 
-async def reset_password(db: AsyncSession, opaque: str, password: str) -> None:
+async def reset_password(
+    db: AsyncSession, opaque: str, password: str, *, password_hash: str | None = None
+) -> None:
     token = await consume_token(db, opaque, "password_reset")
     credential = await db.get(AccountPassword, token.user_id)
     if credential is None:
         raise InvalidCredentials("invalid or expired token")
-    credential.password_hash = await asyncio.to_thread(hash_password, password)
+    credential.password_hash = (
+        password_hash
+        if password_hash is not None
+        else await asyncio.to_thread(hash_password, password)
+    )
     await db.execute(
         update(AccountSession)
         .where(AccountSession.user_id == token.user_id, AccountSession.revoked_at.is_(None))
@@ -535,14 +637,21 @@ async def revoke_session(db: AsyncSession, session: AccountSession) -> None:
     invalidate_access_cache(session.user_id)
 
 
-async def delete_account(db: AsyncSession, session: AccountSession, password: str | None) -> None:
+async def delete_account(
+    db: AsyncSession,
+    session: AccountSession,
+    password: str | None,
+    *,
+    password_verified: bool = False,
+) -> None:
     user = await db.get(AccountUser, session.user_id)
     if user is None:
         raise InvalidCredentials("account unavailable")
     credential = await db.get(AccountPassword, session.user_id)
     if credential is not None and credential.email_verified_at is not None:
-        if not password or not await asyncio.to_thread(
-            verify_password, credential.password_hash, password
+        if not password_verified and (
+            not password
+            or not await asyncio.to_thread(verify_password, credential.password_hash, password)
         ):
             raise InvalidCredentials("invalid password")
     elif session.authenticated_at < now() - RECENT_AUTH:

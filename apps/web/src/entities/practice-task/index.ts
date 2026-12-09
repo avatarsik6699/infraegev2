@@ -9,6 +9,7 @@ export {
   loadTaskSitemapPage,
   loadTaskSolution,
 } from "./api/server-loaders";
+export { getCoursePracticeSummary } from "./api/get-course-practice-summary";
 export { getTaskSolution } from "./api/get-task-solution";
 export type { PracticeTaskTypes } from "./practice-task.types";
 export { masteryTasks } from "./mastery-tasks";

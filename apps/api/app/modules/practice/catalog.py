@@ -1,18 +1,27 @@
 """Small numbered catalog; predicates and next-task order are shared."""
 
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, TypeAdapter, field_validator, model_validator
 from sqlalchemy import ColumnElement, and_, exists, func, or_, select, tuple_
+from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.schemas import StrictModel
 from app.modules.practice.models import LessonTask, TaskRecord
 from app.modules.practice.readers import Unavailable
-from app.modules.practice.schemas import Source, StrictModel, TheoryLink
+from app.modules.practice.schemas import Source, TheoryLink
 
 SITEMAP_SIZE = 1000
+FACETS_CACHE_TTL_SECONDS = 30.0
+_facets_cache: dict[str, tuple[float, "CatalogFacets"]] = {}
+
+
+def clear_facets_cache() -> None:
+    _facets_cache.clear()
 
 
 class TopicDefinition(StrictModel):
@@ -153,12 +162,18 @@ def filters(query: CatalogFilters):
     return result
 
 
-async def memberships(session: AsyncSession, ids: list[str] | None = None) -> dict[str, set[str]]:
+async def memberships(
+    session: AsyncSession, ids: list[str] | None = None, *, visible_only: bool = False
+) -> dict[str, set[str]]:
     """Published lesson materials per task, for lesson-defined catalog topics."""
     materials = {m for topic in TOPICS if topic.exam_number is None for m in topic.material_ids}
+    if ids is not None and not ids:
+        return {}
     statement = select(LessonTask.task_id, LessonTask.material_id).where(
         LessonTask.published.is_(True), LessonTask.material_id.in_(materials)
     )
+    if visible_only:
+        statement = statement.join(TaskRecord, TaskRecord.id == LessonTask.task_id).where(visible())
     if ids is not None:
         statement = statement.where(LessonTask.task_id.in_(ids))
     result: dict[str, set[str]] = {}
@@ -192,15 +207,34 @@ async def page(session: AsyncSession, query: CatalogQuery) -> CatalogPage:
         "theory_links",
     )
     # Order and cut on small generated columns first; read `content` only for the page itself.
+    predicates = filters(query)
     ids = list(
         await session.scalars(
             select(TaskRecord.id)
-            .where(*filters(query))
+            .where(*predicates)
             .order_by(*ordering(query))
             .offset((query.page - 1) * query.limit)
             .limit(query.limit)
         )
     )
+    if not ids:
+        total = (
+            0
+            if query.page == 1
+            else (
+                await session.scalar(
+                    select(func.count()).select_from(TaskRecord).where(*predicates)
+                )
+                or 0
+            )
+        )
+        return CatalogPage(
+            tasks=[],
+            page=query.page,
+            next_page=None,
+            limit=query.limit,
+            total=total,
+        )
     rows = {
         row["id"]: row
         for row in (
@@ -216,10 +250,13 @@ async def page(session: AsyncSession, query: CatalogQuery) -> CatalogPage:
         .mappings()
         .all()
     }
-    total = (
-        await session.scalar(select(func.count()).select_from(TaskRecord).where(*filters(query)))
-        or 0
-    )
+    if query.page == 1 and len(ids) < query.limit:
+        total = len(ids)
+    else:
+        total = (
+            await session.scalar(select(func.count()).select_from(TaskRecord).where(*predicates))
+            or 0
+        )
     materials = await memberships(session, ids)
     tasks = []
     for task_id in ids:
@@ -335,18 +372,21 @@ def excerpt(text: str, term: str, before: int = 50, after: int = 110):
 
 
 async def suggest(session: AsyncSession, query: SuggestQuery) -> SuggestPage:
+    predicates = filters(query)
     ids = list(
         await session.scalars(
-            select(TaskRecord.id)
-            .where(*filters(query))
-            .order_by(*ordering(query))
-            .limit(SUGGEST_LIMIT)
+            select(TaskRecord.id).where(*predicates).order_by(*ordering(query)).limit(SUGGEST_LIMIT)
         )
     )
-    total = (
-        await session.scalar(select(func.count()).select_from(TaskRecord).where(*filters(query)))
-        or 0
-    )
+    if not ids:
+        return SuggestPage(tasks=[], total=0)
+    if len(ids) < SUGGEST_LIMIT:
+        total = len(ids)
+    else:
+        total = (
+            await session.scalar(select(func.count()).select_from(TaskRecord).where(*predicates))
+            or 0
+        )
     rows = {
         row.id: row
         for row in await session.execute(
@@ -433,6 +473,13 @@ class NextTask(StrictModel):
 
 
 async def facets(session: AsyncSession) -> CatalogFacets:
+    bind = session.get_bind()
+    engine = bind.engine if isinstance(bind, Connection) else bind
+    cache_key = engine.url.render_as_string(hide_password=True)
+    clock = time.monotonic()
+    cached = _facets_cache.get(cache_key)
+    if cached is not None and cached[0] > clock:
+        return cached[1]
     numbers = {
         int(number): count
         for number, count in await session.execute(
@@ -449,12 +496,7 @@ async def facets(session: AsyncSession) -> CatalogFacets:
     skills = await session.scalars(
         select(func.unnest(TaskRecord.skills)).where(visible()).distinct()
     )
-    visible_ids = set(await session.scalars(select(TaskRecord.id).where(visible())))
-    materials = {
-        task_id: found
-        for task_id, found in (await memberships(session)).items()
-        if task_id in visible_ids
-    }
+    materials = await memberships(session, visible_only=True)
     exam_topics = [topic for topic in TOPICS if topic.exam_numbers]
     exam_counts = (
         await session.execute(
@@ -472,7 +514,7 @@ async def facets(session: AsyncSession) -> CatalogFacets:
             counts[topic.id] = sum(
                 not found.isdisjoint(topic.material_ids) for found in materials.values()
             )
-    return CatalogFacets(
+    result = CatalogFacets(
         topics=[TopicOption(**topic.model_dump(), count=counts[topic.id]) for topic in TOPICS],
         total=total or 0,
         exam_numbers=sorted(numbers),
@@ -481,19 +523,22 @@ async def facets(session: AsyncSession) -> CatalogFacets:
             SkillOption(value=s, label=SKILL_LABELS.get(s, s)) for s in sorted(map(str, skills))
         ],
     )
+    _facets_cache[cache_key] = (clock + FACETS_CACHE_TTL_SECONDS, result)
+    return result
 
 
 async def next_task(session: AsyncSession, task_id: str, query: CatalogFilters) -> NextTask:
-    if (
-        await session.scalar(select(TaskRecord.id).where(TaskRecord.id == task_id, *filters(query)))
-        is None
-    ):
-        raise Unavailable("current task is not in this selection")
-    current_exam, current_difficulty = (
+    predicates = filters(query)
+    current = (
         await session.execute(
-            select(TaskRecord.exam_order, TaskRecord.difficulty).where(TaskRecord.id == task_id)
+            select(TaskRecord.exam_order, TaskRecord.difficulty).where(
+                TaskRecord.id == task_id, *predicates
+            )
         )
-    ).one()
+    ).one_or_none()
+    if current is None:
+        raise Unavailable("current task is not in this selection")
+    current_exam, current_difficulty = current[0], current[1]
     difficulty = TaskRecord.difficulty
     after = tuple_(TaskRecord.exam_order, difficulty, TaskRecord.id) > (
         current_exam,
@@ -508,6 +553,6 @@ async def next_task(session: AsyncSession, task_id: str, query: CatalogFilters) 
         )
         after = or_(comparison, and_(difficulty == current_difficulty, TaskRecord.id > task_id))
     next_id = await session.scalar(
-        select(TaskRecord.id).where(after, *filters(query)).order_by(*ordering(query)).limit(1)
+        select(TaskRecord.id).where(after, *predicates).order_by(*ordering(query)).limit(1)
     )
     return NextTask(task_id=next_id)

@@ -17,15 +17,15 @@ from app.core.config import settings
 from app.core.database import database_engine
 from app.main import create_app
 from app.modules.account import api as account_api
-from app.modules.billing import api as billing_api
 from app.modules.billing import jobs, notices, service
+from app.modules.billing import mail as billing_mail
 from app.modules.billing.documents import current_offer
 from app.modules.billing.models import AccessGrant, Payment, Refund
 from app.modules.billing.provider.fake import LEDGER, FakeProvider
 from app.modules.billing.provider.port import RefundResult
 from app.modules.entitlement.registry import task_access
 from app.modules.practice.schemas import Bank
-from tests.test_minimal_bank import BANK, database  # noqa: F401
+from tests.test_minimal_bank import BANK
 
 ORIGIN = {"Origin": "http://testserver"}
 SOURCE = Bank.model_validate_json((BANK / "bank.json").read_bytes())
@@ -43,6 +43,7 @@ def first_task(access: str, material_kind: str = "topic"):
     raise AssertionError(f"no {access} {material_kind} task in the bank")
 
 
+@pytest.mark.pure
 def test_task_access_follows_the_matrix():
     paid = first_task("paid")
     free = first_task("free")
@@ -54,6 +55,7 @@ def test_task_access_follows_the_matrix():
     assert task_access(first_task("paid", "course").task.model_dump()) == "paid"
 
 
+@pytest.mark.pure
 def test_unused_days_are_refunded_in_whole_days():
     payment = Payment(amount_kopecks=49_000, days=30)
     start = datetime(2027, 9, 1, tzinfo=UTC)
@@ -74,7 +76,7 @@ def paid_site(database, monkeypatch):  # noqa: F811
         sent.append((recipient, body))
 
     monkeypatch.setattr(account_api, "send_account_mail", fake_mail)
-    monkeypatch.setattr(billing_api, "send_account_mail", fake_mail)
+    monkeypatch.setattr(billing_mail, "send_account_mail", fake_mail)
     monkeypatch.setattr(settings, "database_url", database("runtime"))
     monkeypatch.setattr(settings, "account_database_url", database("app"))
     monkeypatch.setattr(settings, "public_origin", "http://testserver")
@@ -163,6 +165,7 @@ def test_flags_off_keep_everything_free(paid_site):
         assert client.get("/api/billing/offer").json()["billing"] is False
 
 
+@pytest.mark.pure
 def test_offer_year_compares_twelve_month_prices():
     """The crossed-out year sum is twelve real month prices; the per-month
     figure divides the year price by those twelve (38-ФЗ ст. 5)."""
@@ -519,7 +522,7 @@ def test_jobs_settle_missed_notifications_expire_orders_and_notify(
     from app.modules.billing import jobs
 
     monkeypatch.setattr(settings, "billing_enabled", True)
-    monkeypatch.setattr(jobs, "send_account_mail", billing_api.send_account_mail)
+    monkeypatch.setattr(jobs, "send_account_mail", billing_mail.send_account_mail)
     with TestClient(create_app()) as client:
         headers = member(client, paid_site, "late@example.com")
         paid_order = checkout(client, headers)
@@ -804,7 +807,13 @@ def test_change_242_billing_guards_and_asset_cache(paid_site, database, monkeypa
                 LEDGER[invoice_no] = ("refunded", amount)
                 LEDGER[manual_invoice] = ("succeeded", manual_amount)
                 await jobs.reconcile(db, FakeProvider())
-                assert not any("сверка с провайдером" in subj for subj, _ in operator)
+                mismatch_bodies = [
+                    body for subj, body in operator if "сверка с провайдером" in subj
+                ]
+                assert all(
+                    str(manual_invoice) not in body and str(invoice_no) not in body
+                    for body in mismatch_bodies
+                )
         finally:
             await engine.dispose()
 

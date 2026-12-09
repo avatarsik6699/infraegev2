@@ -4,10 +4,8 @@ import {
   findCoursePublicationByRouteSlug,
   getCourseLessons,
 } from "~/entities/course";
-import {
-  CourseOverviewPage,
-  getCoursePracticeSummary,
-} from "~/pages/course-overview";
+import { getCoursePracticeSummary } from "~/entities/practice-task";
+import { CourseOverviewPage } from "~/pages/course-overview";
 import { pageHead } from "~/shared/lib/seo";
 
 export const Route = createFileRoute("/courses/$courseSlug")({

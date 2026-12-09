@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { loadCoursePracticeSummary } from "~/entities/practice-task";
+import { loadCoursePracticeSummary } from "./server-loaders";
 
 export const getCoursePracticeSummary = createServerFn({ method: "GET" })
   .validator((courseId: string) => courseId)

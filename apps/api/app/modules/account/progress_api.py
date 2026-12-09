@@ -7,8 +7,10 @@ from typing import Annotated
 from fastapi import APIRouter, Header, HTTPException, Request, status
 from sqlalchemy import select
 
+from app.core.config import settings
+from app.core.schemas import StrictModel
 from app.modules.account import service
-from app.modules.account.api import AccountDb, active_session, require_csrf, require_origin
+from app.modules.account.deps import AccountDb, active_session, require_csrf, require_origin
 from app.modules.account.progress import (
     CheckAndSaveRequest,
     CheckAndSaveResponse,
@@ -17,10 +19,11 @@ from app.modules.account.progress import (
     read_progress,
     reset_lesson,
 )
-from app.modules.entitlement.service import SUBSCRIPTION_REQUIRED, access_until, task_is_paid
-from app.modules.practice.models import TaskRecord
+from app.modules.entitlement.registry import task_access
+from app.modules.entitlement.service import SUBSCRIPTION_REQUIRED, access_until
+from app.modules.practice.models import TaskChecker, TaskRecord
 from app.modules.practice.readers import InvalidAnswer, Unavailable, availability
-from app.modules.practice.schemas import Block, StrictModel
+from app.modules.practice.schemas import Block
 from app.modules.practice.service import Conflict
 
 router = APIRouter(tags=["progress"])
@@ -35,13 +38,17 @@ async def get_solution(task_id: str, request: Request, db: AccountDb) -> Solutio
     """The solution of a paid task, sent only when asked for (SPEC §4). Change 199: no
     daily limit; the count is an informational number for the operator."""
     current = await active_session(request, db)
-    if await task_is_paid(db, task_id) and await access_until(db, current.user_id) is None:
-        raise HTTPException(403, SUBSCRIPTION_REQUIRED)
     content = await db.scalar(
         select(TaskRecord.content).where(TaskRecord.id == task_id, availability())
     )
     if content is None:
         raise HTTPException(404, "task unavailable")
+    if (
+        settings.paywall_enabled
+        and task_access(content) == "paid"
+        and await access_until(db, current.user_id) is None
+    ):
+        raise HTTPException(403, SUBSCRIPTION_REQUIRED)
     await service.count_today(db, current.user_id, "solutions")
     await db.commit()
     return SolutionView(explanation=content["explanation"])
@@ -62,11 +69,23 @@ async def submit_answer(
     require_origin(request)
     require_csrf(request, x_csrf_token)
     current = await active_session(request, db)
+    pair = (
+        await db.execute(
+            select(TaskRecord, TaskChecker).join(TaskChecker).where(TaskRecord.id == task_id)
+        )
+    ).one_or_none()
+    if pair is None:
+        raise HTTPException(404, "task or context unavailable")
+    task_record, checker = pair[0], pair[1]
     # Change 192: a paid task needs an active grant of this very account.
-    if await task_is_paid(db, task_id) and await access_until(db, current.user_id) is None:
+    if (
+        settings.paywall_enabled
+        and task_access(task_record.content) == "paid"
+        and await access_until(db, current.user_id) is None
+    ):
         raise HTTPException(403, SUBSCRIPTION_REQUIRED)
     try:
-        result = await check_and_save(db, current, task_id, body)
+        result = await check_and_save(db, current, task_id, body, loaded=(task_record, checker))
         await db.commit()
         return result
     except Unavailable as exc:

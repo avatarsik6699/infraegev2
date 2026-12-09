@@ -19,7 +19,7 @@ from app.core.config import settings
 from app.core.database import EnginePool, async_session, database_engine, request_engine
 from app.modules.account import restrictions
 from app.modules.account import service as account_service
-from app.modules.account.api import raw_session_token
+from app.modules.account.deps import raw_session_token
 from app.modules.account.models import AccountRestriction
 from app.modules.account.security import token_hash
 from app.modules.billing.models import AccessGrant

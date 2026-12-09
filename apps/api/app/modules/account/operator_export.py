@@ -20,6 +20,7 @@ from app.modules.account.models import (
     AccountIdentity,
     AccountPassword,
     AccountRestriction,
+    AccountSession,
     AccountUser,
 )
 from app.modules.billing.models import AccessGrant, Payment, Refund
@@ -39,19 +40,20 @@ async def email_of(db: AsyncSession, user_id: UUID) -> str | None:
     return credential.email_normalized if credential else None
 
 
+def session_view(row: AccountSession) -> dict[str, Any]:
+    return {
+        "id": str(row.id),
+        "label": row.device_label or "Браузер",
+        "city": row.city,
+        "ip": row.last_ip or row.ip,
+        "first_ip": row.ip,
+        "signed_in_at": iso(row.authenticated_at),
+        "last_seen_at": iso(row.last_seen_at or row.authenticated_at),
+    }
+
+
 async def active_sessions(db: AsyncSession, user_id: UUID) -> list[dict[str, Any]]:
-    return [
-        {
-            "id": str(row.id),
-            "label": row.device_label or "Браузер",
-            "city": row.city,
-            "ip": row.last_ip or row.ip,
-            "first_ip": row.ip,
-            "signed_in_at": iso(row.authenticated_at),
-            "last_seen_at": iso(row.last_seen_at or row.authenticated_at),
-        }
-        for row in await service.active_sessions(db, user_id)
-    ]
+    return [session_view(row) for row in await service.active_sessions(db, user_id)]
 
 
 def restriction_view(row: AccountRestriction) -> dict[str, Any]:
@@ -68,58 +70,92 @@ def restriction_view(row: AccountRestriction) -> dict[str, Any]:
 async def operator_document(db: AsyncSession) -> dict[str, Any]:
     """`kodumka.operator/1`: accounts above a sharing threshold, running measures and refunds
     that still need the operator."""
-    signals = []
-    for row in await restrictions.signals(db, SIGNAL_DAYS):
-        user_id = UUID(row["user"])
-        signals.append(
-            {
-                "user_id": row["user"],
-                "email": await email_of(db, user_id),
-                "flags": row["signals"],
-                "counters": {
-                    "max_cities_per_day": row["max_cities_per_day"],
-                    "evictions": row["evictions"],
-                    "new_devices": row["new_devices"],
-                    "max_paid_chunks_per_day": row["max_paid_chunks_per_day"],
-                    "max_solutions_per_day": row["max_solutions_per_day"],
-                },
-                "sessions": await active_sessions(db, user_id),
-                "restriction": row["restriction"],
-            }
+    raw_signals = await restrictions.signals(db, SIGNAL_DAYS)
+    running_rows = list(
+        await db.scalars(
+            select(AccountRestriction)
+            .where(*restrictions.current())
+            .order_by(AccountRestriction.created_at.desc())
         )
-    running = []
-    for row in await db.scalars(
-        select(AccountRestriction)
-        .where(*restrictions.current())
-        .order_by(AccountRestriction.created_at.desc())
-    ):
-        running.append(
-            {
-                **restriction_view(row),
-                "user_id": str(row.user_id),
-                "email": await email_of(db, row.user_id),
-            }
-        )
-    refunds = []
-    rows = await db.execute(
-        select(Refund, Payment)
-        .join(Payment, Payment.id == Refund.payment_id)
-        .where(Refund.status.in_(("requested", "pending", "failed")))
-        .order_by(Refund.created_at)
     )
-    for refund, payment in rows.all():
-        refunds.append(
-            {
-                "id": str(refund.id),
-                "invoice": payment.invoice_no,
-                "user_id": str(payment.user_id) if payment.user_id else None,
-                "email": await email_of(db, payment.user_id) if payment.user_id else None,
-                "amount_kopecks": refund.amount_kopecks,
-                "reason": refund.reason,
-                "status": refund.status,
-                "created_at": iso(refund.created_at),
-            }
+    refund_rows = (
+        await db.execute(
+            select(Refund, Payment)
+            .join(Payment, Payment.id == Refund.payment_id)
+            .where(Refund.status.in_(("requested", "pending", "failed")))
+            .order_by(Refund.created_at)
         )
+    ).all()
+    signal_user_ids = [UUID(row["user"]) for row in raw_signals]
+    all_user_ids = (
+        set(signal_user_ids)
+        | {row.user_id for row in running_rows}
+        | {payment.user_id for _, payment in refund_rows if payment.user_id is not None}
+    )
+    emails_by_user: dict[UUID, str] = (
+        {
+            uid: email
+            for uid, email in (
+                await db.execute(
+                    select(AccountPassword.user_id, AccountPassword.email_normalized).where(
+                        AccountPassword.user_id.in_(all_user_ids)
+                    )
+                )
+            ).all()
+        }
+        if all_user_ids
+        else {}
+    )
+    sessions_by_user: dict[UUID, list[dict[str, Any]]] = {}
+    if signal_user_ids:
+        for session_row in await db.scalars(
+            select(AccountSession)
+            .where(
+                AccountSession.user_id.in_(signal_user_ids),
+                AccountSession.revoked_at.is_(None),
+                AccountSession.expires_at > service.now(),
+            )
+            .order_by(service.last_used().desc(), AccountSession.id)
+        ):
+            sessions_by_user.setdefault(session_row.user_id, []).append(session_view(session_row))
+    signals = [
+        {
+            "user_id": row["user"],
+            "email": emails_by_user.get(user_id),
+            "flags": row["signals"],
+            "counters": {
+                "max_cities_per_day": row["max_cities_per_day"],
+                "evictions": row["evictions"],
+                "new_devices": row["new_devices"],
+                "max_paid_chunks_per_day": row["max_paid_chunks_per_day"],
+                "max_solutions_per_day": row["max_solutions_per_day"],
+            },
+            "sessions": sessions_by_user.get(user_id, []),
+            "restriction": row["restriction"],
+        }
+        for row, user_id in zip(raw_signals, signal_user_ids, strict=True)
+    ]
+    running = [
+        {
+            **restriction_view(row),
+            "user_id": str(row.user_id),
+            "email": emails_by_user.get(row.user_id),
+        }
+        for row in running_rows
+    ]
+    refunds = [
+        {
+            "id": str(refund.id),
+            "invoice": payment.invoice_no,
+            "user_id": str(payment.user_id) if payment.user_id else None,
+            "email": emails_by_user.get(payment.user_id) if payment.user_id else None,
+            "amount_kopecks": refund.amount_kopecks,
+            "reason": refund.reason,
+            "status": refund.status,
+            "created_at": iso(refund.created_at),
+        }
+        for refund, payment in refund_rows
+    ]
     return {
         "schema": "kodumka.operator/1",
         "generated_at": iso(service.now()),

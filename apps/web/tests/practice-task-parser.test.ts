@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   parseContentBlock,
-  loadLessonPractice,
+  fetchLessonPractice as loadLessonPractice,
   projectPracticeTask,
 } from "~/entities/practice-task/api/load-practice-tasks.server";
 

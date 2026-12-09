@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import bankJson from "../../../../content/practice-bank/bank.json" with { type: "json" };
+import { readPracticeBank } from "../support/practice-bank";
 import {
   courseLessonPublications,
   coursePublications,
@@ -54,24 +54,8 @@ function topicSubtopicRoute(routeSlug: string): string {
   return `/ege/${routeSlug}/${firstSlug}`;
 }
 
-/** The fields of the practice bank these checks read. The file has grown past the size
- * up to which TypeScript infers a JSON module's type, so the import is typed here. */
-const bank = bankJson as unknown as {
-  tasks: {
-    task: {
-      id: string;
-      title: string;
-      hint: unknown[];
-      explanation: unknown[];
-      catalog_visible: boolean;
-      archived: boolean;
-      exam_numbers: number[];
-      difficulty: number;
-      sources: { kind: string; is_public: boolean }[];
-      checker: { answer_variants: string[] };
-    };
-  }[];
-};
+/** Loaded at runtime via fs.readFileSync so tsc / ESLint never type-check the full JSON file. */
+const bank = readPracticeBank();
 
 // F46: the catalog's default order — exam number (none last), difficulty, id.
 const catalogRank = ({ task }: (typeof bank.tasks)[number]) =>

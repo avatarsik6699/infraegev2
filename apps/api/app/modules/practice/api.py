@@ -5,7 +5,7 @@ import os
 import re
 from collections.abc import AsyncIterator
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 from urllib.parse import quote
 
 from asyncpg import PostgresError
@@ -46,6 +46,16 @@ async def session(request: Request, response: Response) -> AsyncIterator[AsyncSe
 
 
 Session = Annotated[AsyncSession, Depends(session)]
+
+
+async def ensure_readable_content(content: dict[str, Any], request: Request) -> None:
+    """Change 192: a paid task needs access; 403 tells the site to show its paywall."""
+    if (
+        settings.paywall_enabled
+        and task_access(content) == "paid"
+        and not await Viewer(request).may_read_paid()
+    ):
+        raise HTTPException(403, SUBSCRIPTION_REQUIRED)
 
 
 async def require_readable(connection: AsyncSession, request: Request, task_id: str) -> None:
@@ -94,8 +104,9 @@ async def get_next_task(
 
 @router.get("/tasks/{task_id}", response_model=PublicTask)
 async def get_task(task_id: str, request: Request, connection: Session) -> PublicTask:
-    await require_readable(connection, request, task_id)
-    return await readers.task(connection, task_id, paid_solution())
+    row = await readers.task_row(connection, task_id)
+    await ensure_readable_content(row.content, request)
+    return await readers.task_from_row(connection, row, paid_solution())
 
 
 def paid_solution() -> readers.Deferred:
@@ -111,11 +122,23 @@ def paid_solution() -> readers.Deferred:
 async def get_lesson(
     kind: str, material_id: str, request: Request, connection: Session
 ) -> readers.LessonPractice:
-    if settings.paywall_enabled and not await Viewer(request).may_read_paid():
-        return await readers.lesson(
-            connection, kind, material_id, lambda content: task_access(content) == "paid"
+    rows = await readers.lesson_rows(connection, kind, material_id)
+    has_paid = settings.paywall_enabled and any(task_access(row.content) == "paid" for row in rows)
+    if has_paid and not await Viewer(request).may_read_paid():
+        return await readers.lesson_from_rows(
+            connection,
+            kind,
+            material_id,
+            rows,
+            closed=lambda content: task_access(content) == "paid",
         )
-    return await readers.lesson(connection, kind, material_id, deferred=paid_solution())
+    return await readers.lesson_from_rows(
+        connection,
+        kind,
+        material_id,
+        rows,
+        deferred=paid_solution() if has_paid else None,
+    )
 
 
 @router.get("/topics/practice-summary", response_model=readers.TopicSummary)
@@ -130,8 +153,9 @@ async def get_course(course_id: str, connection: Session) -> readers.CourseSumma
 
 @router.get("/tasks/{task_id}/files/{usage_id}", response_class=Response)
 async def get_file(task_id: str, usage_id: str, request: Request, connection: Session) -> Response:
-    await require_readable(connection, request, task_id)
-    usage, object_file = await readers.file(connection, task_id, usage_id)
+    row = await readers.task_row(connection, task_id)
+    await ensure_readable_content(row.content, request)
+    usage, object_file = await readers.file(connection, task_id, usage_id, row=row)
     if (
         not re.fullmatch(r"[a-f0-9]{64}", object_file.storage_key)
         or object_file.storage_key != object_file.checksum

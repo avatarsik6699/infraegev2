@@ -362,7 +362,7 @@ the route-only `only-throw-error` exemption for `notFound()`. Regenerate `contra
 ```
 main.py      create_app() factory.
 api/         router.py — aggregates every module's router under `/api` (not `/api/v1`; SPEC §4).
-core/        config (Settings), exceptions, logging (structlog), middleware, database engine and
+core/        config (Settings), schemas (StrictModel), logging (structlog), middleware, database engine and
              metadata. Modules may import core/; core/ never imports modules/.
 modules/     health/, tasks/, practice/, account/ (authentication, identities, progress) and
              content/ (shared content-block DTOs, no router). Each holds only api.py, service.py,

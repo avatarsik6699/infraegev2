@@ -210,7 +210,7 @@ async def signals(db: AsyncSession, days: int) -> list[dict]:
         .where(AccountActivityDay.day >= since)
         .group_by(AccountActivityDay.user_id)
     )
-    report = []
+    flagged = []
     for user_id, cities, evictions, new_devices, chunks, solutions in rows.all():
         reasons = [
             label
@@ -221,17 +221,35 @@ async def signals(db: AsyncSession, days: int) -> list[dict]:
             )
             if hit
         ]
-        if not reasons:
-            continue
-        sessions = list(
-            await db.scalars(
-                select(AccountSession.city).where(
-                    AccountSession.user_id == user_id,
-                    AccountSession.revoked_at.is_(None),
-                    AccountSession.expires_at > service.now(),
-                )
+        if reasons:
+            flagged.append((user_id, reasons, cities, evictions, new_devices, chunks, solutions))
+    if not flagged:
+        return []
+    flagged_ids = [item[0] for item in flagged]
+    moment = service.now()
+    sessions_by_user: dict[UUID, list[str | None]] = {}
+    for uid, city in (
+        await db.execute(
+            select(AccountSession.user_id, AccountSession.city).where(
+                AccountSession.user_id.in_(flagged_ids),
+                AccountSession.revoked_at.is_(None),
+                AccountSession.expires_at > moment,
             )
         )
+    ).all():
+        sessions_by_user.setdefault(uid, []).append(city)
+    restrictions_by_user: dict[UUID, list[AccountRestriction]] = {}
+    for measure in await db.scalars(
+        select(AccountRestriction)
+        .where(AccountRestriction.user_id.in_(flagged_ids), *current(moment))
+        .order_by(AccountRestriction.created_at.desc())
+    ):
+        restrictions_by_user.setdefault(measure.user_id, []).append(measure)
+    report = []
+    for user_id, reasons, cities, evictions, new_devices, chunks, solutions in flagged:
+        sessions = sessions_by_user.get(user_id, [])
+        measures = restrictions_by_user.get(user_id, [])
+        chosen = next((m for m in measures if m.kind in CLOSING), measures[0] if measures else None)
         report.append(
             {
                 "user": str(user_id),
@@ -243,7 +261,7 @@ async def signals(db: AsyncSession, days: int) -> list[dict]:
                 "max_solutions_per_day": solutions or 0,
                 "active_sessions": len(sessions),
                 "active_cities": sorted({city for city in sessions if city}),
-                "restriction": (row.kind if (row := await active(db, user_id)) else None),
+                "restriction": chosen.kind if chosen is not None else None,
             }
         )
     return report

@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getAccessState } from "~/entities/access";
 import { getOffer } from "~/entities/billing";
+import { getCoursePracticeSummary } from "~/entities/practice-task";
 import {
-  getAccountCourseSummary,
   getAccountTopicSummary,
   getProviderAvailability,
 } from "~/features/account";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/account")({
   loader: async () => {
     const [practiceSummary, topicSummary, enabledProviders, offer, access] =
       await Promise.all([
-        getAccountCourseSummary().catch(() => null),
+        getCoursePracticeSummary({ data: "python" }).catch(() => null),
         getAccountTopicSummary().catch(() => null),
         getProviderAvailability().catch(() => []),
         // Change 192: the «Доступ» tab exists while selling is on

@@ -5,7 +5,6 @@ import json
 import os
 import subprocess
 import sys
-import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -34,10 +33,6 @@ VISIBLE_ENTRIES = [
     for entry in BANK_ENTRIES
     if entry["task"]["catalog_visible"] and not entry["task"]["archived"]
 ]
-IMAGE = (
-    "postgres:18.6-alpine3.24@sha256:"
-    "d3e1620b530c944afa6e887d22eb899824da68e19c52024bf98f5220c88a65b2"
-)
 
 
 CONSENT = {"privacy_consent": True, "privacy_consent_version": "2026-10-25"}
@@ -50,101 +45,6 @@ def consent_step(client: TestClient, origin: dict[str, str]) -> dict:
     assert registered.status_code == 200, registered.text
     assert client.get("/api/auth/provider/pending").status_code == 404
     return registered.json()
-
-
-@pytest.fixture(scope="module")
-def database():
-    name = f"infraege-db-test-122-{os.getpid()}"
-    env = {
-        "POSTGRES_USER": "infraege",
-        "POSTGRES_DB": "infraege",
-        "POSTGRES_PASSWORD": "infraege-122-bootstrap",
-        "DB_RUNTIME_PASSWORD": "infraege-122-runtime",
-        "DB_APP_PASSWORD": "infraege-122-app",
-        "DB_IMPORT_PASSWORD": "infraege-122-import",
-        "DB_MIGRATION_PASSWORD": "infraege-122-migration",
-        "DB_BACKUP_PASSWORD": "infraege-122-backup",
-    }
-    command = [
-        "docker",
-        "run",
-        "-d",
-        "--name",
-        name,
-        "--label",
-        "com.infraege.db-purpose=test",
-        "-p",
-        "127.0.0.1::5432",
-        "-v",
-        f"{ROOT}/scripts/db-provision-roles.sh:/docker-entrypoint-initdb.d/roles.sh:ro",
-    ]
-    for key, value in env.items():
-        command.extend(["-e", f"{key}={value}"])
-    subprocess.run([*command, IMAGE], check=True, capture_output=True)
-    try:
-        for _ in range(60):
-            ready = subprocess.run(
-                [
-                    "docker",
-                    "exec",
-                    name,
-                    "psql",
-                    "-U",
-                    "infraege_migration",
-                    "-d",
-                    "infraege",
-                    "-tAc",
-                    "SELECT 1",
-                ],
-                capture_output=True,
-            )
-            if ready.returncode == 0 and ready.stdout.strip() == b"1":
-                break
-            time.sleep(1)
-        else:
-            raise RuntimeError("test migration role did not become ready")
-        port = (
-            subprocess.check_output(["docker", "port", name, "5432"], text=True)
-            .strip()
-            .split(":")[-1]
-        )
-
-        def url(role):
-            return f"postgresql://infraege_{role}:infraege-122-{role}@127.0.0.1:{port}/infraege"
-
-        migration = subprocess.run(
-            ["uv", "run", "alembic", "upgrade", "head"],
-            cwd=ROOT / "apps/api",
-            env={**os.environ, "MIGRATION_DATABASE_URL": url("migration")},
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        assert migration.returncode == 0, migration.stderr[-2000:]
-
-        async def seed():
-            engine = database_engine(url("import"))
-            try:
-                async with AsyncSession(engine) as session, session.begin():
-                    await import_bank(
-                        session,
-                        Bank.model_validate_json((BANK / "bank.json").read_bytes()),
-                        BANK / "files",
-                    )
-            finally:
-                await engine.dispose()
-
-        asyncio.run(seed())
-        subprocess.run(
-            ["uv", "run", "alembic", "check"],
-            cwd=ROOT / "apps/api",
-            env={**os.environ, "MIGRATION_DATABASE_URL": url("migration")},
-            check=True,
-            capture_output=True,
-        )
-        yield url
-    finally:
-        subprocess.run(["docker", "rm", "-fv", name], check=True, capture_output=True)
 
 
 def test_roundtrip_replay_and_atomic_failure(database):

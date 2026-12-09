@@ -93,6 +93,9 @@ async def import_bank(session: AsyncSession, bank: Bank, storage: Path) -> int:
                 )
             )
     await session.flush()
+    from app.modules.practice.catalog import clear_facets_cache
+
+    clear_facets_cache()
     return len(bank.tasks)
 
 

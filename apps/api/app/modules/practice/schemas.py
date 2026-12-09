@@ -3,8 +3,9 @@
 import math
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, Field, model_validator
 
+from app.core.schemas import StrictModel
 from app.modules.content.schemas import (
     CalloutBlock,
     CodeExampleBlock,
@@ -18,10 +19,6 @@ from app.modules.content.schemas import (
 Identifier = Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9_-]{0,119}$")]
 Checksum = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Nonempty = Annotated[str, Field(min_length=1, max_length=10000)]
-
-
-class StrictModel(BaseModel):
-    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
 
 class MediaData(StrictModel):

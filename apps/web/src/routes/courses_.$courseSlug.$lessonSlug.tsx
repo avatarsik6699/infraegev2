@@ -7,10 +7,10 @@ import {
   findCourseLessonPublicationByRouteSlugs,
   findCoursePublicationByRouteSlug,
 } from "~/entities/course";
+import { getCoursePracticeSummary } from "~/entities/practice-task";
 import {
   CourseLessonPage,
   getCourseLessonRouteData,
-  getCourseLessonSummary,
 } from "~/pages/course-lesson";
 import {
   accessState,
@@ -66,7 +66,7 @@ function courseLessonHead(
 
 /** The rail's mastered checks are optional: a failed summary marks nothing. */
 const getCourseLessonRouteSummary = (courseId: string) =>
-  getCourseLessonSummary({ data: courseId }).catch(() => null);
+  getCoursePracticeSummary({ data: courseId }).catch(() => null);
 
 export const Route = createFileRoute("/courses_/$courseSlug/$lessonSlug")({
   // Change 206: lessons of the first production release keep answering after the rebuild.

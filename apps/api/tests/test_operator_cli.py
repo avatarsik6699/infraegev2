@@ -17,7 +17,8 @@ from app.main import create_app
 from app.modules.account.models import AccountActivityDay
 from app.modules.billing import admin
 from tests.test_billing import checkout, invoice_of, member, paid_site, pay  # noqa: F401
-from tests.test_minimal_bank import database  # noqa: F401
+
+pytestmark = pytest.mark.db
 
 ORIGIN = {"Origin": "http://testserver"}
 
