@@ -9,14 +9,14 @@
 | Change | `253` |
 | Slug | `practice-hubs-related-nginx-cache` |
 | Title | Хабы практики /practice/ege-$number, похожие задачи и Nginx proxy_cache |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/253-practice-hubs-related-nginx-cache` |
 
 ---
 
 ## Goal
 
-Реализовать шаг 7.4 дорожной карты [SPEC §9](../SPEC.md#9-roadmap):
+Реализовать шаг 7.4 дорожной карты [SPEC §9](../../SPEC.md#9-roadmap):
 1. Открыть 25 чистых посадочных хабов практики `/practice/ege-$number` (`ege-1` .. `ege-18`,
    `ege-19-21`, `ege-22` .. `ege-27`, с 301-редиректом `ege-19`/`20`/`21` → `ege-19-21`), правилом
    порога `≥ 5` публичных задач для `index,follow` (иначе `noindex,follow`), семантическими
@@ -92,7 +92,7 @@ See `docs/SPEC.md` §5, §6.1, §7, §9 (step 7.4), `docs/FRONTEND.md`, `DESIGN.
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Дополнительно к `python3 scripts/gate.py affected`:
