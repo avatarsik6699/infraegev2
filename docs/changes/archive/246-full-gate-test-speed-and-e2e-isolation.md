@@ -9,7 +9,7 @@
 | Change | `246` |
 | Slug | `full-gate-test-speed-and-e2e-isolation` |
 | Title | Full Gate test speed, deterministic E2E isolation, and cached Bank/Prettier |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/246-full-gate-test-speed-and-e2e-isolation` |
 
 ---
@@ -80,7 +80,7 @@ All production runtime behavior, HTML output (including `<script src="https://sr
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Full Gate + Release Gate before pushing `main` to `origin/main`.
