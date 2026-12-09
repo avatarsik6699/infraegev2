@@ -9,14 +9,14 @@
 | Change | `254` |
 | Slug | `og-cards-share-indexnow` |
 | Title | Персональные OG-карточки, кнопки «Поделиться» и IndexNow |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/254-og-cards-share-indexnow` |
 
 ---
 
 ## Goal
 
-Реализовать шаг 7.5 дорожной карты [SPEC §9](../SPEC.md#9-roadmap):
+Реализовать шаг 7.5 дорожной карты [SPEC §9](../../SPEC.md#9-roadmap):
 1. Build-time генерация 27 персональных OG-карточек (1200×630 PNG) в `apps/web/public/og/` для всех
    25 тем ЕГЭ-2027 и 2 курсов (Python и Excel) в визуальной системе `DESIGN.md`, и подключение их в
    `og:image`, `twitter:image` и JSON-LD на страницах тем, курсов, хабов и задач практики.
@@ -94,7 +94,7 @@ See `docs/SPEC.md` §5, §9 (step 7.5), `docs/FRONTEND.md`, `DESIGN.md` and the 
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Дополнительно к `python3 scripts/gate.py affected`:
