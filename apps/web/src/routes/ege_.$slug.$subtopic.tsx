@@ -9,7 +9,11 @@ import {
   getTopicLessonRouteData,
   TopicSubtopicPage,
 } from "~/pages/topic-lesson";
-import { accessState, getAccessState } from "~/entities/access";
+import {
+  accessState,
+  getAccessState,
+  type AccessTypes,
+} from "~/entities/access";
 import { getOffer } from "~/entities/billing";
 import { lazyValue } from "~/shared/lib/lazy-value";
 import { paidContent } from "~/shared/lib/paid-content";
@@ -53,7 +57,7 @@ export const Route = createFileRoute("/ege_/$slug/$subtopic")({
     loaderData,
   }: {
     params: { slug: string; subtopic: string };
-    loaderData?: { access?: { status: string; paywall?: boolean } };
+    loaderData?: { access?: AccessTypes.State };
   }) => {
     const publication = lessonPublications.find(
       (item) => item.routeSlug === params.slug,
@@ -76,8 +80,8 @@ export const Route = createFileRoute("/ege_/$slug/$subtopic")({
       type: "article",
       noIndex: publication.status !== "published",
     });
-    // Change 192: a paid subtopic says so while the paywall is on
-    return subtopic.paid && loaderData?.access?.paywall
+    // Change 192 / 249: emit paid-article JSON-LD only when the paywall gate is rendered
+    return subtopic.paid && accessState.locks(loaderData?.access)
       ? pageHead.withPaidArticle(head, meta)
       : head;
   },

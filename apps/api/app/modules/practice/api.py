@@ -72,15 +72,21 @@ async def get_catalog(
 
 
 @router.get("/task-sitemap-index", response_model=catalog.SitemapIndex)
-async def get_sitemap_index(connection: Session) -> catalog.SitemapIndex:
-    return await catalog.sitemap_index(connection)
+async def get_sitemap_index(connection: Session, response: Response) -> catalog.SitemapIndex:
+    result = await catalog.sitemap_index(connection)
+    response.headers["Cache-Control"] = "public, max-age=3600"
+    return result
 
 
 @router.get("/task-sitemap", response_model=catalog.SitemapPage)
 async def get_sitemap(
-    connection: Session, page: Annotated[int, Query(ge=1, le=49999)] = 1
+    connection: Session,
+    response: Response,
+    page: Annotated[int, Query(ge=1, le=49999)] = 1,
 ) -> catalog.SitemapPage:
-    return await catalog.sitemap_page(connection, page)
+    result = await catalog.sitemap_page(connection, page)
+    response.headers["Cache-Control"] = "public, max-age=3600"
+    return result
 
 
 @router.get("/tasks/suggest", response_model=catalog.SuggestPage)
@@ -169,14 +175,15 @@ async def get_file(task_id: str, usage_id: str, request: Request, connection: Se
     ):
         raise ValueError("file unavailable")
     disposition = "inline" if usage.purpose == "image" else "attachment"
-    return Response(
-        headers={
-            "X-Accel-Redirect": f"/_task-files/{object_file.storage_key}",
-            "Content-Type": object_file.mime_type,
-            "Content-Disposition": (
-                f"{disposition}; filename*=UTF-8''{quote(usage.filename, safe='')}"
-            ),
-            "X-Content-Type-Options": "nosniff",
-            "Cache-Control": "no-store",
-        }
-    )
+    headers = {
+        "X-Accel-Redirect": f"/_task-files/{object_file.storage_key}",
+        "Content-Type": object_file.mime_type,
+        "Content-Disposition": (
+            f"{disposition}; filename*=UTF-8''{quote(usage.filename, safe='')}"
+        ),
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-store",
+    }
+    if usage.purpose != "image":
+        headers["X-Robots-Tag"] = "noindex"
+    return Response(headers=headers)

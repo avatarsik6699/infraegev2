@@ -89,6 +89,7 @@ export const PaywallGate: React.FC<Props> = (props) => {
             className={styles.cta}
             to="/register"
             search={{ returnTo: from }}
+            rel="nofollow"
           >
             Создать аккаунт
           </ActionLink>
@@ -97,10 +98,16 @@ export const PaywallGate: React.FC<Props> = (props) => {
             hierarchy="secondary"
             to="/sign-in"
             search={{ returnTo: from }}
+            rel="nofollow"
           >
             Войти
           </ActionLink>
-          <ActionLink hierarchy="text" to="/pricing" search={{ from }}>
+          <ActionLink
+            hierarchy="text"
+            to="/pricing"
+            search={{ from }}
+            rel="nofollow"
+          >
             Что входит в доступ
           </ActionLink>
         </div>
@@ -182,6 +189,7 @@ export const PaywallGate: React.FC<Props> = (props) => {
           className={styles.cta}
           to="/pricing"
           search={{ from }}
+          rel="nofollow"
         >
           Получить полный доступ
         </ActionLink>

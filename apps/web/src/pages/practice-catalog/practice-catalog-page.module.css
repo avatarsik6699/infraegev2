@@ -287,9 +287,17 @@
 }
 .titleLine {
   display: grid;
-  grid-template-columns: minmax(0, max-content) 1.25rem;
+  grid-template-columns: minmax(0, max-content) 1.25rem auto;
   gap: var(--space-1);
   align-items: start;
+}
+.rowPermalink[data-presentation="reference"] {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  height: var(--row-line);
+  align-self: start;
+  white-space: nowrap;
 }
 .rowHeading[data-order] {
   font-family: var(--font-display);

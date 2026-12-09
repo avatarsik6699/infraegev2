@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { BookOpen, Code2, ListChecks } from "lucide-react";
 import { courseCatalog, type CourseCatalogTypes } from "~/entities/course";
 import { topicCatalog } from "~/entities/topic-catalog";
@@ -46,7 +47,7 @@ export const FoundationPage: React.FC = () => (
           программы до заданий ЕГЭ по информатике.
         </Typography.Text>
         <div className={styles.heroActions}>
-          <ActionLink presentation="button" hierarchy="primary" to="/ege/">
+          <ActionLink presentation="button" hierarchy="primary" to="/ege">
             Выбрать тему
           </ActionLink>
           <ActionLink presentation="action" hierarchy="text" to="/practice">
@@ -91,7 +92,7 @@ export const FoundationPage: React.FC = () => (
                 <ActionLink
                   className={styles.stretchedLink}
                   hierarchy="text"
-                  to="/ege/"
+                  to="/ege"
                 >
                   Выбрать тему
                 </ActionLink>
@@ -167,7 +168,9 @@ export const FoundationPage: React.FC = () => (
             Темы ЕГЭ
           </Typography.Title>
           <Typography.Text className={styles.sectionLead}>
-            {`Опубликовано ${String(foundation.publishedTopics.length)} из ${String(foundation.plannedTopicCount)} тем и ${russianCount.of(foundation.courses.length, ["мини-курс", "мини-курса", "мини-курсов"])}. Остальные темы появятся позже.`}
+            {foundation.publishedTopics.length >= foundation.plannedTopicCount
+              ? `Все ${String(foundation.publishedTopics.length)} тем ЕГЭ (задания 1–27) и ${russianCount.of(foundation.courses.length, ["мини-курс", "мини-курса", "мини-курсов"])} уже открыты.`
+              : `Опубликовано ${String(foundation.publishedTopics.length)} из ${String(foundation.plannedTopicCount)} тем и ${russianCount.of(foundation.courses.length, ["мини-курс", "мини-курса", "мини-курсов"])}. Остальные темы появятся позже.`}
           </Typography.Text>
           {/* F57 (Д2): seven narrow columns, rows of different step — a course
               on three, two topics on two each; the second row mirrored. */}
@@ -225,6 +228,40 @@ export const FoundationPage: React.FC = () => (
               <FoundationCourseCard key={course.id} course={course} />
             ))}
           </ul>
+          <div className={styles.allTopicsBlock}>
+            <div className={styles.allTopicsHead}>
+              <Typography.Title order={3} className={styles.allTopicsTitle}>
+                Все темы по номерам ЕГЭ
+              </Typography.Title>
+              <ActionLink hierarchy="text" to="/ege">
+                Полный каталог тем
+              </ActionLink>
+            </div>
+            <ul
+              className={styles.allTopics}
+              aria-label="Все темы ЕГЭ по номерам"
+            >
+              {foundation.publishedTopics.map((topic) => (
+                <li key={topic.id} className={styles.allTopicItem}>
+                  <Link
+                    className={styles.allTopicLink}
+                    to="/ege/$slug/$subtopic"
+                    params={{
+                      slug: topic.routeSlug,
+                      subtopic: topic.firstSubtopic,
+                    }}
+                  >
+                    <span className={styles.allTopicNumber}>
+                      {topic.taskNumbers.length > 1
+                        ? `${String(topic.taskNumbers[0])}–${String(topic.taskNumbers.at(-1))}`
+                        : String(topic.taskNumbers[0]).padStart(2, "0")}
+                    </span>
+                    <span className={styles.allTopicName}>{topic.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className={styles.try} aria-labelledby="try-title">

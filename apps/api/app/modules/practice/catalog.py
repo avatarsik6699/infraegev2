@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, TypeAdapter, field_validator, model_validator
-from sqlalchemy import ColumnElement, and_, exists, func, or_, select, tuple_
+from sqlalchemy import ColumnElement, and_, case, exists, func, or_, select, tuple_
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -103,6 +103,7 @@ class CatalogPage(StrictModel):
 
 class SitemapIndex(StrictModel):
     pages: int
+    last_modified: datetime | None = None
 
 
 class SitemapEntry(StrictModel):
@@ -116,6 +117,22 @@ class SitemapPage(StrictModel):
 
 def visible():
     return TaskRecord.catalog_visible.is_(True) & TaskRecord.archived.is_(False)
+
+
+def _nonempty_json_array(field: str):
+    raw = TaskRecord.content[field]
+    return (
+        case(
+            (func.jsonb_typeof(raw) == "array", func.jsonb_array_length(raw)),
+            else_=0,
+        )
+        > 0
+    )
+
+
+def indexable():
+    """Change 249 (SPEC §8.2): only tasks with authored hint or explanation enter search."""
+    return visible() & (_nonempty_json_array("hint") | _nonempty_json_array("explanation"))
 
 
 def topic_predicate(topic: TopicDefinition):
@@ -425,14 +442,24 @@ async def suggest(session: AsyncSession, query: SuggestQuery) -> SuggestPage:
 
 
 async def sitemap_index(session: AsyncSession) -> SitemapIndex:
-    count = await session.scalar(select(func.count()).select_from(TaskRecord).where(visible())) or 0
-    return SitemapIndex(pages=(count + SITEMAP_SIZE - 1) // SITEMAP_SIZE)
+    row = (
+        await session.execute(
+            select(func.count(), func.max(TaskRecord.updated_at))
+            .select_from(TaskRecord)
+            .where(indexable())
+        )
+    ).one()
+    count = int(row[0] or 0)
+    return SitemapIndex(
+        pages=(count + SITEMAP_SIZE - 1) // SITEMAP_SIZE,
+        last_modified=row[1],
+    )
 
 
 async def sitemap_page(session: AsyncSession, page: int) -> SitemapPage:
     rows = await session.execute(
         select(TaskRecord.id, TaskRecord.updated_at)
-        .where(visible())
+        .where(indexable())
         .order_by(TaskRecord.id)
         .offset((page - 1) * SITEMAP_SIZE)
         .limit(SITEMAP_SIZE)
@@ -447,6 +474,9 @@ SKILL_LABELS = {
     "binary-algorithm": "Двоичная запись числа",
     "digit-algorithm": "Алгоритмы с цифрами",
     "string-algorithm": "Преобразование строк",
+    "file-processing": "Обработка файлов",
+    "sorting": "Сортировка",
+    "selection": "Отбор и фильтрация",
     "python": "Алгоритмы на Python",
 }
 

@@ -10,16 +10,24 @@ export const Route = createFileRoute("/practice/")({
   loaderDeps: ({ search }) => search,
   loader: ({ deps }) => getPracticeCatalog({ data: deps }),
   staleTime: 0,
-  head: ({ loaderData, match }) =>
-    pageHead.create({
+  head: ({ loaderData, match }) => {
+    const hasSearch = Object.values(match.search).some((v) => v !== undefined);
+    const unavailable = loaderData?.status !== "ready";
+    let robots: "index,follow" | "noindex,follow" | "noindex,nofollow" =
+      "index,follow";
+    if (unavailable) robots = "noindex,nofollow";
+    else if (hasSearch) robots = "noindex,follow";
+    return pageHead.create({
       title: "Практика — Кодумка",
       description:
         "Самостоятельные задачи по информатике: выбирайте навык, номер ЕГЭ и сложность, решайте с подсказками и разбором.",
-      path: "/practice",
-      noIndex:
-        loaderData?.status !== "ready" ||
-        Object.values(match.search).some((v) => v !== undefined),
-    }),
+      path:
+        !unavailable && hasSearch
+          ? practiceCatalog.href(match.search)
+          : "/practice",
+      robots,
+    });
+  },
   component: PracticeCatalogRoute,
 });
 function PracticeCatalogRoute() {

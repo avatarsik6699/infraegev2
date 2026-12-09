@@ -1,11 +1,14 @@
 import { siteConfig } from "~/shared/config/site";
 
+type PageHeadRobots = "index,follow" | "noindex,follow" | "noindex,nofollow";
+
 type PageHeadOptions = {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
   noIndex?: boolean;
+  robots?: PageHeadRobots;
 };
 
 function create(options: PageHeadOptions) {
@@ -14,7 +17,8 @@ function create(options: PageHeadOptions) {
     siteConfig.socialImagePath,
     siteConfig.origin,
   ).toString();
-  const robots = options.noIndex ? "noindex,nofollow" : "index,follow";
+  const robots =
+    options.robots ?? (options.noIndex ? "noindex,nofollow" : "index,follow");
 
   return {
     meta: [

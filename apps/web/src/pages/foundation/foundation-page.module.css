@@ -511,6 +511,80 @@
   font-weight: 500;
 }
 
+/* Change 249: compact Clean Textbook index linking all 25 EGE topics directly from home. */
+.allTopicsBlock {
+  display: grid;
+  gap: var(--space-1-5);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+}
+
+.allTopicsHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.allTopicsTitle[data-order] {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.allTopics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-0-5) var(--space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.allTopicItem {
+  min-width: 0;
+}
+
+.allTopicLink {
+  display: flex;
+  gap: var(--space-1);
+  align-items: baseline;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-1-5);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    background-color var(--motion-duration) var(--motion-easing),
+    color var(--motion-duration) var(--motion-easing);
+}
+
+.allTopicLink:hover {
+  background: var(--color-surface-side);
+  color: var(--color-link);
+}
+
+.allTopicLink:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.allTopicNumber {
+  flex: none;
+  min-width: 2.5rem;
+  color: var(--color-muted);
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.allTopicName {
+  min-width: 0;
+}
+
 /* Under 60rem: two columns — a course across both, topics in pairs. */
 @media (max-width: 60rem) {
   .topics {

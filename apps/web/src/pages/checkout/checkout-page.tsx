@@ -85,6 +85,7 @@ export const CheckoutPage: React.FC<CheckoutPageTypes.Props> = (props) => {
             hierarchy="primary"
             to="/sign-in"
             search={{ returnTo: here }}
+            rel="nofollow"
           >
             Войти
           </ActionLink>
@@ -93,6 +94,7 @@ export const CheckoutPage: React.FC<CheckoutPageTypes.Props> = (props) => {
             hierarchy="secondary"
             to="/register"
             search={{ returnTo: here }}
+            rel="nofollow"
           >
             Создать аккаунт
           </ActionLink>

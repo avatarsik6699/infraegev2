@@ -1,5 +1,6 @@
 import { Lock } from "lucide-react";
 import {
+  practiceCatalog,
   PracticeDifficulty,
   type PracticeTaskTypes,
 } from "~/entities/practice-task";
@@ -39,7 +40,7 @@ export const LockedTasks: React.FC<Props> = (props) => {
             {task.skills.length ? (
               <ul className={styles.skills} aria-label="Навыки">
                 {task.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
+                  <li key={skill}>{practiceCatalog.skillLabel(skill)}</li>
                 ))}
               </ul>
             ) : null}
@@ -50,6 +51,7 @@ export const LockedTasks: React.FC<Props> = (props) => {
                 hierarchy="secondary"
                 to="/pricing"
                 search={{ from }}
+                rel="nofollow"
               >
                 Открыть доступ
               </ActionLink>

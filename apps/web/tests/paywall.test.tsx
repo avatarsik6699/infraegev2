@@ -20,8 +20,12 @@ vi.mock("~/shared/components/action-link", () => ({
     children?: React.ReactNode;
     to: string;
     search?: Record<string, string>;
+    rel?: string;
   }) => (
-    <a href={`${props.to}?${new URLSearchParams(props.search).toString()}`}>
+    <a
+      href={`${props.to}?${new URLSearchParams(props.search).toString()}`}
+      rel={props.rel}
+    >
       {props.children}
     </a>
   ),
@@ -88,11 +92,13 @@ describe("paywall (Change 192)", () => {
       name: "Создайте аккаунт, чтобы продолжить",
     });
     expect(gate.classList).toContain("paywall");
-    expect(
-      within(gate)
-        .getByRole("link", { name: "Создать аккаунт" })
-        .getAttribute("href"),
-    ).toBe("/register?returnTo=%2Fege%2F25%2Fmaski");
+    const registerLink = within(gate).getByRole("link", {
+      name: "Создать аккаунт",
+    });
+    expect(registerLink.getAttribute("href")).toBe(
+      "/register?returnTo=%2Fege%2F25%2Fmaski",
+    );
+    expect(registerLink.getAttribute("rel")).toBe("nofollow");
     expect(within(gate).queryByText(/₽/u)).toBeNull();
   });
 
@@ -172,7 +178,7 @@ describe("paywall (Change 192)", () => {
             title: "Минимальное число после границы",
             difficulty: 3,
             difficultyLabel: "Трудная",
-            skills: ["маски чисел"],
+            skills: ["recursion", "file-processing"],
             examNumbers: [25],
             theoryLinks: [],
             countsTowardMastery: true,
@@ -184,7 +190,15 @@ describe("paywall (Change 192)", () => {
     const card = list.querySelector("[data-locked-task='t1']");
     if (!card) throw new Error("locked task card missing");
     expect(card.textContent).toContain("Задача 4");
+    expect(card.textContent).toContain("Рекуррентные соотношения");
+    expect(card.textContent).toContain("Обработка файлов");
+    expect(card.textContent).not.toContain("recursion");
     expect(card.textContent).toContain("Условие и проверка ответа");
+    expect(
+      within(card as HTMLElement)
+        .getByRole("link", { name: "Открыть доступ" })
+        .getAttribute("rel"),
+    ).toBe("nofollow");
   });
 });
 

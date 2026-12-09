@@ -36,6 +36,7 @@ export const ProviderLinks: React.FC<ProviderLinksTypes.Props> = (props) => (
           to="/api/auth/providers/$provider/start"
           params={{ provider }}
           search={{ return_to: props.returnTo }}
+          rel="nofollow"
           reloadDocument
           data-provider={provider}
         >

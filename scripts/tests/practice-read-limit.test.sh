@@ -49,28 +49,47 @@ import urllib.request
 # Disposable self-signed fixture only; production config and certificate paths are unchanged.
 base = sys.argv[1]
 context = ssl._create_unverified_context()
-opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=context))
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
-def status(path):
+opener = urllib.request.build_opener(
+    urllib.request.ProxyHandler({}),
+    urllib.request.HTTPSHandler(context=context),
+    NoRedirect(),
+)
+
+def response_info(path):
     request = urllib.request.Request(base + path, headers={"Host": "kodumka.ru"})
     try:
         with opener.open(request, timeout=5) as response:
-            return response.status
+            return response.status, response.headers.get("Location")
     except urllib.error.HTTPError as error:
-        return error.code
+        return error.code, error.headers.get("Location")
+
+def status(path):
+    return response_info(path)[0]
+
+# Change 249: trailing slashes on non-root public HTML paths consolidate in one 301 hop.
+code, location = response_info("/courses/?ref=nav")
+assert code == 301 and location and location.endswith("/courses?ref=nav"), (code, location)
+code, location = response_info("/ege/16-rekursiya/")
+assert code == 301 and location and location.endswith("/ege/16-rekursiya"), (code, location)
 
 assert status("/practice?limit=100") == 204
 with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:
     assert set(pool.map(status, [f"/_serverFn/task?id={i}" for i in range(100)])) == {204}
-# The same budget is consumed regardless of the page/function/API path or query string.
-paths = ["/practice?q=x", "/_serverFn/task?id=x", "/api/tasks", "/api/tasks/facets",
+# API reads and server functions share the tighter practice_reads budget.
+paths = ["/_serverFn/task?id=x", "/api/tasks", "/api/tasks/facets",
          "/api/topics/practice-summary", "/api/learning-materials/topic/x/practice"]
 for path in paths:
     with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:
         codes = list(pool.map(status, [path] * 20))
     assert 429 in codes, (path, codes)
-# Change 194: crawl paths keep their own wider budget, untouched by an exhausted read budget.
-crawl = ["/ege/topic", "/courses/python", "/sitemap.xml", "/sitemap-static.xml", "/sitemap-practice/1"]
+# Change 194 / 249: public HTML crawl paths (including /practice and /practice/$taskId) keep
+# their wider page_reads budget, untouched by an exhausted API read budget.
+crawl = ["/ege/topic", "/courses/python", "/practice", "/practice/task-1",
+         "/sitemap.xml", "/sitemap-static.xml", "/sitemap-practice/1.xml"]
 with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:
     assert set(pool.map(status, [crawl[i % len(crawl)] for i in range(150)])) == {204}
 with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:

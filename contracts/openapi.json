@@ -2528,6 +2528,18 @@
       "SitemapIndex": {
         "additionalProperties": false,
         "properties": {
+          "last_modified": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Modified"
+          },
           "pages": {
             "title": "Pages",
             "type": "integer"

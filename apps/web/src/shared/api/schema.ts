@@ -1585,6 +1585,8 @@ export interface components {
         };
         /** SitemapIndex */
         SitemapIndex: {
+            /** Last Modified */
+            last_modified?: string | null;
             /** Pages */
             pages: number;
         };

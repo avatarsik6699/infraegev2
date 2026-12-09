@@ -81,7 +81,7 @@ export const PracticeCatalogRow: React.FC<{
               ) : (
                 <ActionLink
                   presentation="navigation"
-                  to={practiceCatalog.taskHref(props.task.id, props.search)}
+                  to={practiceCatalog.canonicalTaskHref(props.task.id)}
                   hierarchy="text"
                   className={styles.trigger}
                 >
@@ -107,6 +107,14 @@ export const PracticeCatalogRow: React.FC<{
                 ) : null}
               </span>
             )}
+            <ActionLink
+              presentation="reference"
+              to={practiceCatalog.canonicalTaskHref(props.task.id)}
+              className={styles.rowPermalink}
+              ariaLabel={`Открыть задачу «${props.task.title}» на отдельной странице`}
+            >
+              {`#${props.task.id.slice(0, 8)}`}
+            </ActionLink>
           </div>
           {props.task.short_description && (
             <Typography.Text className={styles.preview}>

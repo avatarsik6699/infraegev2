@@ -18,12 +18,23 @@ const ActionLinkRoot = forwardRef<HTMLAnchorElement, ActionLinkTypes.RootProps>(
     },
     ref,
   ) {
+    const rel =
+      linkProps.target === "_blank"
+        ? Array.from(
+            new Set([
+              ...(linkProps.rel ? linkProps.rel.split(/\s+/) : []),
+              "noopener",
+              "noreferrer",
+            ]),
+          )
+            .filter(Boolean)
+            .join(" ")
+        : linkProps.rel;
+
     return (
       <a
         {...linkProps}
-        rel={
-          linkProps.target === "_blank" ? "noopener noreferrer" : linkProps.rel
-        }
+        rel={rel}
         ref={ref}
         aria-label={ariaLabel}
         data-hierarchy={hierarchy}

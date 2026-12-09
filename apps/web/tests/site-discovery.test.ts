@@ -1,0 +1,76 @@
+import { describe, expect, it, vi } from "vitest";
+import { siteConfig } from "~/shared/config/site";
+
+const discoveryMocks = vi.hoisted(() => ({
+  getOffer: vi.fn(),
+  loadTaskSitemapIndex: vi.fn(),
+  loadTaskSitemapPage: vi.fn(),
+}));
+
+vi.mock("~/entities/billing", () => ({
+  getOffer: discoveryMocks.getOffer,
+}));
+
+vi.mock("~/entities/practice-task", () => ({
+  loadTaskSitemapIndex: discoveryMocks.loadTaskSitemapIndex,
+  loadTaskSitemapPage: discoveryMocks.loadTaskSitemapPage,
+}));
+
+import { sitemaps } from "~/pages/site-discovery/api/sitemaps.server";
+
+describe("site discovery sitemaps (Change 249)", () => {
+  it("emits cacheable sitemapindex with .xml practice partitions and lastmod", async () => {
+    discoveryMocks.loadTaskSitemapIndex.mockResolvedValueOnce({
+      pages: 2,
+      last_modified: "2026-12-08T10:00:00Z",
+    });
+
+    const response = await sitemaps.index();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("public, max-age=3600");
+    const body = await response.text();
+    expect(body).toContain(
+      `<loc>${siteConfig.origin}/sitemap-static.xml</loc><lastmod>${siteConfig.staticContentUpdatedAt}</lastmod>`,
+    );
+    expect(body).toContain(
+      `<loc>${siteConfig.origin}/sitemap-practice/1.xml</loc><lastmod>2026-12-08T10:00:00Z</lastmod>`,
+    );
+    expect(body).toContain(
+      `<loc>${siteConfig.origin}/sitemap-practice/2.xml</loc><lastmod>2026-12-08T10:00:00Z</lastmod>`,
+    );
+  });
+
+  it("emits cacheable static sitemap with lastmod and billing-conditional legal URLs", async () => {
+    discoveryMocks.getOffer.mockResolvedValueOnce({ billing: true });
+
+    const response = await sitemaps.static();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("public, max-age=3600");
+    const body = await response.text();
+    expect(body).toContain(
+      `<loc>${siteConfig.origin}/</loc><lastmod>${siteConfig.staticContentUpdatedAt}</lastmod>`,
+    );
+    expect(body).toContain(`${siteConfig.origin}/pricing</loc>`);
+    expect(body).toContain(`${siteConfig.origin}/oferta</loc>`);
+  });
+
+  it("redirects legacy numeric practice sitemap paths 301 to .xml and serves .xml partitions", async () => {
+    const redirectResponse = await sitemaps.tasks("1");
+    expect(redirectResponse.status).toBe(301);
+    expect(redirectResponse.headers.get("location")).toBe(
+      `${siteConfig.origin}/sitemap-practice/1.xml`,
+    );
+
+    discoveryMocks.loadTaskSitemapPage.mockResolvedValueOnce({
+      tasks: [{ id: "task-1", updated_at: "2026-12-08T10:00:00Z" }],
+    });
+    const xmlResponse = await sitemaps.tasks("1.xml");
+    expect(xmlResponse.status).toBe(200);
+    expect(xmlResponse.headers.get("cache-control")).toBe(
+      "public, max-age=3600",
+    );
+    expect(await xmlResponse.text()).toContain(
+      `<loc>${siteConfig.origin}/practice/task-1</loc><lastmod>2026-12-08T10:00:00Z</lastmod>`,
+    );
+  });
+});

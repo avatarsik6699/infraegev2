@@ -6,15 +6,17 @@ export const Route = createFileRoute("/robots.txt")({
     handlers: {
       GET: () =>
         new Response(
-          // Change 194: account and sign-in pages carry `noindex`, so robots must still
-          // reach them; only machine endpoints are closed. Yandex drops the service
-          // parameters that make one page look like many.
+          // Change 194 / 249: account and sign-in pages carry `noindex`, so robots must still
+          // reach them; task statement images/files stay readable under /api/tasks/*/files/
+          // (non-images emit X-Robots-Tag: noindex), while machine APIs stay closed.
+          // Yandex drops service, UTM and practice filter parameters via Clean-param.
           [
             "User-agent: *",
             "Allow: /",
+            "Allow: /api/tasks/*/files/",
             "Disallow: /api/",
             "Disallow: /_serverFn/",
-            "Clean-param: returnTo&from&plan",
+            "Clean-param: returnTo&from&plan&utm_source&utm_medium&utm_campaign&utm_content&utm_term&q&topics&sort&limit&skill&exam_number&difficulty&page",
             "",
             `Sitemap: ${siteConfig.origin}/sitemap.xml`,
             "",

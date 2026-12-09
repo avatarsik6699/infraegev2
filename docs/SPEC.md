@@ -9,8 +9,8 @@
 
 | Field | Value |
 |-------|-------|
-| Document Version | `v2.37` |
-| Date | `2026-10-29` |
+| Document Version | `v2.38` |
+| Date | `2026-12-09` |
 | Architect / Owner | `v.godlevskiy` |
 | Stack | See [docs/STACK.md](./STACK.md) |
 | Brand / public origin | «Кодумка», `https://kodumka.ru` (с Change 193; `infraege` — внутреннее кодовое имя) |
@@ -706,7 +706,7 @@ per-context progress on an isolated target. Guest browser progress is never migr
 | Performance budget | Lighthouse-аудит раз в неделю или по запросу сохраняет median LCP ≤4.0s на мобильном 4G-профиле; продуктовая цель остаётся LCP ≤2.8s. CLS < 0.1, INP < 200ms. Server response (Change 191): on the full local bank `/practice` TTFB ≤300 ms, catalog/facet API ≤100 ms, search and suggestions ≤150 ms. Измеряются `/`, `/ege`, `/courses`, `/courses/python` и `/ege/16-rekursiya`; cold-load font/layout shifts проверяются отдельно. Lighthouse не является обязательным шагом каждого релиза или изменения CSS; подозрение на регрессию требует целевого измерения, а не автоматического Full Gate. Порог не ослабляется ради ускорения |
 | Observability | Health, structured server logs, an external availability/TLS probe (failure → Telegram to the operator, Change 194) and the cookieless `smotryashchiy` beacon allowlisted in CSP (§7.3): no cookies, no persistent visitor id, no consent UI, never account/auth paths. No dashboards or monitoring stack in this repo. Payment conversion is read from billing rows (`admin funnel`), not tracker events. Host jobs write aggregate documents for the monitoring agent: business summary (counts and sums only, Change 195), backups (Change 196), operator export (Change 199) — [production runbook](runbooks/production.md) |
 | Backup / restore | Application DB, files, roles and protected environment in encrypted Restic: 7 daily + 4 weekly + 3 monthly, monthly isolated restore that covers billing, device and restriction tables and grants. Every backup is copied off-site to versioned Yandex Object Storage in Russia; the host key cannot delete versions. A failed copy or check fails its unit; an hourly summary feeds the monitoring BACKUPS ledger. Off-site storage is a prerequisite for paid access (Change 196) — [backup runbook](runbooks/backup-restore.md) |
-| SEO | `/`, `/privacy`, published topics, courses и CourseLesson имеют canonical, уникальные metadata, SSR content, общий crawlable social preview и входят в sitemap (prerender только `/` и `/ege`, остальное SSR); root document публикует browser-only manifest, SVG/PNG/ICO favicon и Apple touch icon из production-знака, а `/` — правдивый `WebSite` JSON-LD без выдуманной Organization; черновые маршруты остаются unlisted, `noindex,nofollow` и исключены из public discovery; платные страницы (Change 192) остаются в sitemap, робот получает ровно то, что гость (превью и блок оплаты, без клоакинга), с JSON-LD `isAccessibleForFree: false` и `hasPart` на закрытую часть; `/subscribe` и страница возврата с оплаты — `noindex`; страницы входа, регистрации, восстановления, подтверждения почты и `/account` — `noindex` и закрыты в robots.txt вместе с `/api/` и `/_serverFn/`, robots.txt даёт Яндексу `Clean-param` для служебных параметров (Change 194); задачи практики, включая банк КЕГЭ, индексируются с собственными title и description из условия (решение архитектора 2026-10-19); sitemap содержит только отвечающие 200 адреса, crawl-пути не делят лимит чтения практики; Lighthouse SEO для публичных маршрутов проходит без ошибок |
+| SEO | `/`, `/privacy`, published topics, courses и CourseLesson имеют canonical, уникальные metadata, SSR content, общий crawlable social preview и входят в sitemap (prerender только `/` и `/ege`, остальное SSR); root document публикует browser-only manifest, SVG/PNG/ICO favicon и Apple touch icon из production-знака, а `/` — правдивый `WebSite` JSON-LD без выдуманной Organization; черновые маршруты остаются unlisted, `noindex,nofollow` и исключены из public discovery; платные страницы (Change 192) остаются в sitemap, робот получает ровно то, что гость (превью и блок оплаты, без клоакинга), с JSON-LD `isAccessibleForFree: false` и `hasPart` на закрытую часть только когда paywall реально скрывает контент; `/subscribe` и страница возврата с оплаты — `noindex`; страницы входа, регистрации, восстановления, подтверждения почты и `/account` — `noindex`, при этом остаются открытыми для чтения `noindex` роботами (Change 194), а ссылки на них с `returnTo`/`from` и OAuth не передают краул-вес (`rel="nofollow"`); в `robots.txt` закрыты `/api/` и `/_serverFn/`, с явным `Allow: /api/tasks/*/files/` для изображений условий задач (не-изображения отдают `X-Robots-Tag: noindex`) и расширенным `Clean-param` для Яндекса (`returnTo`, `from`, `plan`, `utm_*`, фильтры и пагинация практики); в `sitemap-practice` и `index,follow` попадают только публичные задачи с авторской подсказкой или разбором (решение 2026-12-09, Change 249), а задачи без подсказки и разбора остаются доступными и решаемыми для учеников с `noindex,follow` и автоматически входят в индекс по мере добавления разборов; пагинация `/practice?page=N` использует `noindex,follow` с self-canonical; публичные HTML-маршруты `/practice` и `/practice/$taskId` делят краулерный бюджет `page_reads` (600/мин), а не `practice_reads` (120/мин); не-корневые trailing slash нормализуются 301; sitemap содержит только отвечающие 200 адреса с `<lastmod>` и кешируется `public, max-age=3600` при 200; аналитика остаётся cookieless (`smotryashchiy` без Яндекс.Метрики, решение 2026-12-09) с IndexNow для ускорения обхода; Lighthouse SEO для публичных маршрутов проходит без ошибок |
 | Mobile / no-JS readability | TopicLesson, Course overview и CourseLesson сохраняют текст, программу, подписи, решения и section anchors в SSR HTML (платные части — для зрителя с доступом; остальным SSR отдаёт превью и блок оплаты, Change 192); интерактивная проверка и персональный progress остаются progressive enhancement |
 | Client resilience / API drift | Route failures восстанавливаемы без белого экрана; loading/empty/error/not-found состояния доступны с клавиатуры и скринридера; OpenAPI schema/types drift ломает gate до merge; runtime HTTP имеет timeout/abort и не делает скрытый retry мутаций |
 | Account security | Passwords use a current password-hashing scheme; verification/reset tokens expire and are single-use; sessions are server-revocable, HttpOnly/Secure/SameSite and protected from CSRF. Auth endpoints have targeted abuse limits, generic recovery responses and no sensitive URL/query/access-log leakage. Authentication does not grant editorial, operator or paid access. At most three active devices per account, a new-device email, owner-visible device list and sign-out (§6.2). Paid chunks get their own anti-bot budget of the practice-read size (120/min, burst 110); no limit a reader can feel. |
@@ -777,21 +777,40 @@ and receipts for the rest).
    2026-10-25, registration takes 1–30 days.
 6. **Hints and solutions for the 5,187 imported KEGE tasks in `/practice`**, in several iterations.
    The architect deferred it on 2026-10-25.
-7. **Growth: search, conversion and texts.** The architect approved the plan on 2026-10-29 and
-   deferred it behind a higher-priority task. Separate changes in this order:
-   - A. SEO audit of kodumka.ru (`seo-audit` skill) with demand research by task number
-     (Wordstat). Its queries feed the topic openings and meta descriptions. Two or three weeks
-     after the domain move, check how many KEGE bank pages Yandex Webmaster excludes as
-     low-value (relates to step 6).
-   - B. Site pages: conversion (`cro`) and copy (`copy-editing`) for the home page, `/pricing`,
-     the paywall block, catalogs and topic meta descriptions, within [DESIGN](../DESIGN.md).
-   - C. Pilot on one EGE topic: `humanizer` is the main tool, `copy-editing` only for readability
-     (long sentences, repetition, officialese), never for meaning, terms or precision. The
-     architect compares the result; the agreed rules become a style section of
-     [lesson-review](runbooks/lesson-review.md) before any wave.
-   - D and later. Waves under those rules, topic by topic with the architect's review and checks
-     once per change: EGE topics (4–5 per change, search entry points first), then Python by
-     module (8), then Excel by module (6).
+7. **Growth: search, conversion and texts.** Аудит 2026-12-09 по живым данным Google Search Console,
+   Яндекс Вебмастера и кодовой базы уточнил порядок работ (решение архитектора 2026-12-09).
+   Аналитика остаётся cookieless (`smotryashchiy`, без Яндекс.Метрики ради 152-ФЗ, скорости и
+   отсутствия cookie-баннера; быстрый обход закрывается IndexNow). Отдельные changes по порядку:
+   - **7.1 (Change 249 — Crawlability, index hygiene & sitemap quality):** фильтрация `sitemap-practice`
+     и `index,follow` только для задач с подсказкой/разбором (`noindex,follow` для остальных);
+     перенос `/practice` и `/practice/$taskId` в `page_reads` (600/мин); `Allow: /api/tasks/*/files/`
+     и `X-Robots-Tag: noindex` на не-изображения; расширенный `Clean-param`; 301-нормализация
+     trailing slash и выравнивание ссылок `/ege`, `/courses`; сохранение `<a href>` в
+     `PracticeCatalogRow` после гидрации и `noindex,follow` на пагинации; `rel="nofollow"` на
+     auth/paywall-ссылках с параметрами; кеширование и `<lastmod>` в sitemap; русские навыки в
+     `LockedTasks`, точный guard paywall JSON-LD, ссылки на все 25 тем и свежая копия на `/`.
+   - **7.2 (Отдельный change — сверка и выравнивание с утверждённой демоверсией ФИПИ ЕГЭ-2027):**
+     проверка утверждённой спецификации на `fipi.ru` и приведение номеров/состава тем 10, 13, 23
+     (и формата ответа 27, если изменился) в соответствие с финальным ФИПИ-2027 с 301-редиректами
+     со старых slug — строго до семантической оптимизации заголовков.
+   - **7.3 (Change 250 — Семантические заголовки, метаданные, JSON-LD и AI-поиск):** пересборка
+     `<title>` и `<meta description>` всех 25 тем ЕГЭ (145 подтем + 25 `/praktika`), `/courses`,
+     `/practice` и `/practice/$taskId` с номерами заданий ЕГЭ и поисковым спросом; JSON-LD
+     (`BreadcrumbList`, `Course`, `LearningResource`/`Article` с полными полями, `SearchAction`,
+     `Offer`); `/llms.txt`; мета-анонс состава на закрытых `/praktika`.
+   - **7.4 (Change 251 — Хабы практики по номерам ЕГЭ, перелинковка и быстрый TTFB):** 25 чистых
+     индексируемых посадочных `/practice/ege-$number` (порог `≥ 5` публичных задач для
+     `index,follow`, иначе `noindex,follow`), блок «Похожие задачи» на `/practice/$taskId` и
+     безопасный Nginx `proxy_cache` для анонимного HTML без session cookie.
+   - **7.5 (Change 252 — Виральность, персональные OG-карточки и IndexNow):** build-time генерация
+     OG-карточек (1200×630 PNG) для 25 тем и 2 курсов, кнопки «Скопировать ссылку / Поделиться»
+     на задачах, уроках и подборках практики, ключ и CLI-скрипт IndexNow.
+   - **7.6 (Конверсия и тексты сайта):** conversion (`cro`) и copy (`copy-editing`) для главной,
+     `/pricing`, paywall-блока, каталогов в рамках [DESIGN](../DESIGN.md).
+   - **7.7 (Пилот и волны редактуры уроков):** пилот на одной теме ЕГЭ (`humanizer` + `copy-editing`
+     только для читаемости без искажения смысла/терминов), закрепление правил в
+     [lesson-review](runbooks/lesson-review.md), затем волны: темы ЕГЭ (по 4–5 за change), Python
+     по модулям (8), Excel по модулям (6).
 
    Outside the text pass: bank task statements, code and its output, legal documents. Traffic
    analysis (UTM tags, goals in `smotryashchiy`) is deferred until the architect is ready to read

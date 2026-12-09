@@ -5,6 +5,7 @@ import {
   coursePublications,
 } from "~/entities/course";
 import { lessonPublications } from "~/entities/lesson";
+import { practiceCatalog } from "~/entities/practice-task";
 import { topicCatalog } from "~/entities/topic-catalog";
 import { siteConfig } from "~/shared/config/site";
 import { pageHead } from "~/shared/lib/seo";
@@ -397,5 +398,30 @@ describe("public release metadata", () => {
       description: siteConfig.description,
       inLanguage: "ru",
     });
+  });
+
+  it("supports explicit noindex,follow robots directives and clean task links", () => {
+    const paginated = pageHead.create({
+      title: "Практика — Кодумка",
+      description: "Задачи.",
+      path: "/practice?page=2",
+      robots: "noindex,follow",
+    });
+    expect(paginated.meta).toContainEqual({
+      name: "robots",
+      content: "noindex,follow",
+    });
+    expect(paginated.links).toContainEqual({
+      rel: "canonical",
+      href: `${siteConfig.origin}/practice?page=2`,
+    });
+    expect(practiceCatalog.canonicalTaskHref("abc-123")).toBe(
+      "/practice/abc-123",
+    );
+    expect(practiceCatalog.skillLabel("recursion")).toBe(
+      "Рекуррентные соотношения",
+    );
+    expect(practiceCatalog.skillLabel("sorting")).toBe("Сортировка");
+    expect(siteConfig.staticContentUpdatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
   });
 });

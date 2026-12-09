@@ -105,9 +105,30 @@ function taskSearch(
   return parsed;
 }
 
+const skillLabels: Record<string, string> = {
+  recursion: "Рекуррентные соотношения",
+  "mutual-recursion": "Взаимная рекурсия",
+  "recursive-procedure": "Рекурсивные процедуры",
+  "binary-algorithm": "Двоичная запись числа",
+  "digit-algorithm": "Алгоритмы с цифрами",
+  "string-algorithm": "Преобразование строк",
+  "file-processing": "Обработка файлов",
+  sorting: "Сортировка",
+  selection: "Отбор и фильтрация",
+  python: "Алгоритмы на Python",
+};
+
+function skillLabel(slug: string) {
+  return skillLabels[slug] ?? slug;
+}
+
+function canonicalTaskHref(id: string) {
+  return `/practice/${encodeURIComponent(id)}`;
+}
+
 function taskHref(id: string, value: PracticeCatalogTypes.TaskSearch = {}) {
   const params = new URLSearchParams(href(value).split("?")[1]);
-  return `/practice/${encodeURIComponent(id)}${params.size ? `?${params.toString()}` : ""}`;
+  return `${canonicalTaskHref(id)}${params.size ? `?${params.toString()}` : ""}`;
 }
 
 function returnHref(value: PracticeCatalogTypes.TaskSearch) {
@@ -139,9 +160,11 @@ export const practiceCatalog = {
   countLabel,
   numberLabel,
   topicLabel,
+  skillLabel,
   search,
   href,
   taskSearch,
+  canonicalTaskHref,
   taskHref,
   returnHref,
   difficultyLabel,

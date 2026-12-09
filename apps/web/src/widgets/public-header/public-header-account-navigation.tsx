@@ -48,6 +48,7 @@ const PublicHeaderAccountNavigation: React.FC = () => {
         icon="login"
         presentation="navigation"
         to="/sign-in"
+        rel="nofollow"
       >
         Войти
       </ActionLink>

@@ -102,6 +102,13 @@ describe("inline solving", () => {
     // F46: «Тема» is the number and the /ege topic; the format column left.
     expect(screen.getAllByText("№ 16")).toHaveLength(2);
     expect(screen.queryByText("Целое число")).toBeNull();
+    // Change 249: hydrated rows keep a clean canonical <a href="/practice/{id}"> link.
+    expect(
+      row(0).getByRole("link", { name: "#first" }).getAttribute("href"),
+    ).toBe("/practice/first");
+    expect(
+      row(1).getByRole("link", { name: "#second" }).getAttribute("href"),
+    ).toBe("/practice/second");
     expect(mocks.load).not.toHaveBeenCalled();
     await open();
     await open("second");

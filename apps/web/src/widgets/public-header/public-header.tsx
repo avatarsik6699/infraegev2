@@ -22,7 +22,7 @@ const PublicNavigation: React.FC<{
         className={styles.sectionLink}
         data-current={activeSection === "topics" || undefined}
         hierarchy="text"
-        to="/ege/"
+        to="/ege"
       >
         Темы
       </ActionLink>
@@ -31,7 +31,7 @@ const PublicNavigation: React.FC<{
         className={styles.sectionLink}
         data-current={activeSection === "courses" || undefined}
         hierarchy="text"
-        to="/courses/"
+        to="/courses"
       >
         Мини-курсы
       </ActionLink>

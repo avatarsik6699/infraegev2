@@ -1820,3 +1820,49 @@ def test_imported_tasks_without_help_and_original_file_formats(database, monkeyp
             assert file.headers["content-disposition"].startswith(disposition + ";")
             assert file.headers["x-content-type-options"] == "nosniff"
             assert file.headers["x-accel-redirect"].endswith(usage.checksum)
+            if disposition == "attachment":
+                assert file.headers.get("x-robots-tag") == "noindex"
+            else:
+                assert "x-robots-tag" not in file.headers
+
+
+def test_sitemap_includes_only_tasks_with_study_help_and_caches(database, monkeypatch):
+    """Change 249: only catalog tasks with hints or explanations enter sitemap-practice."""
+    monkeypatch.setattr(settings, "database_url", database("runtime"))
+    bank = canonical_bank_copy()
+    expected_ids = {
+        entry.task.id
+        for entry in bank.tasks
+        if entry.task.catalog_visible
+        and not entry.task.archived
+        and (entry.task.hint or entry.task.explanation)
+    }
+    unexplained = next(
+        entry.task.id
+        for entry in bank.tasks
+        if entry.task.catalog_visible
+        and not entry.task.archived
+        and not entry.task.hint
+        and not entry.task.explanation
+    )
+    assert expected_ids
+    with TestClient(create_app()) as client:
+        index = client.get("/api/task-sitemap-index")
+        assert index.status_code == 200
+        assert index.headers["cache-control"] == "public, max-age=3600"
+        index_body = index.json()
+        assert (
+            index_body["pages"]
+            == (len(expected_ids) + catalog.SITEMAP_SIZE - 1) // catalog.SITEMAP_SIZE
+        )
+        assert index_body["last_modified"] is not None
+
+        seen: set[str] = set()
+        for page_num in range(1, index_body["pages"] + 1):
+            page = client.get(f"/api/task-sitemap?page={page_num}")
+            assert page.status_code == 200
+            assert page.headers["cache-control"] == "public, max-age=3600"
+            for item in page.json()["tasks"]:
+                seen.add(item["id"])
+        assert seen == expected_ids
+        assert unexplained not in seen

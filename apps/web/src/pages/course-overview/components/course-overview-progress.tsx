@@ -80,6 +80,7 @@ export const CourseOverviewProgress: React.FC<Props> = (props) => {
             icon="none"
             to="/sign-in"
             search={{ returnTo }}
+            rel="nofollow"
             data-guest-progress-login
           >
             Войдите, чтобы сохранять прогресс

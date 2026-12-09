@@ -11,6 +11,8 @@ export const siteConfig = Object.freeze({
     inn: "190302795145",
   }),
   telegramChannelUrl: "https://t.me/kodumka",
+  /** Last editorial/catalog update date for static sitemap `<lastmod>` entries (Change 249). */
+  staticContentUpdatedAt: "2026-12-09",
   description:
     "Понятные материалы для подготовки к ЕГЭ по информатике: теория, разборы и практика с объяснениями.",
 });

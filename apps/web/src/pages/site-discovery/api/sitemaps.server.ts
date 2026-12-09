@@ -23,7 +23,7 @@ function xml(body: string) {
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n${body}\n`, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "no-store",
+      "Cache-Control": "public, max-age=3600",
     },
   });
 }
@@ -41,25 +41,44 @@ function unavailable() {
 async function index() {
   try {
     const data = await loadTaskSitemapIndex();
-    const paths = [
-      "/sitemap-static.xml",
-      ...Array.from(
-        { length: data.pages },
-        (_, index) => `/sitemap-practice/${index + 1}`,
-      ),
+    const practiceLastMod = data.last_modified ?? undefined;
+    const entries: { path: string; updated?: string }[] = [
+      {
+        path: "/sitemap-static.xml",
+        updated: siteConfig.staticContentUpdatedAt,
+      },
+      ...Array.from({ length: data.pages }, (_, index) => ({
+        path: `/sitemap-practice/${index + 1}.xml`,
+        updated: practiceLastMod,
+      })),
     ];
     return xml(
-      `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((path) => `<sitemap><loc>${escape(siteConfig.origin + path)}</loc></sitemap>`).join("")}</sitemapindex>`,
+      `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries.map((entry) => `<sitemap><loc>${escape(siteConfig.origin + entry.path)}</loc>${entry.updated ? `<lastmod>${escape(entry.updated)}</lastmod>` : ""}</sitemap>`).join("")}</sitemapindex>`,
     );
   } catch {
     return unavailable();
   }
 }
-async function tasks(page: string) {
-  if (!/^[1-9]\d{0,4}$/.test(page) || Number(page) > 49999)
-    return new Response("Not found", { status: 404 });
+async function tasks(rawPage: string) {
+  // Change 249: legacy numeric paths (/sitemap-practice/1) redirect 301 to .xml.
+  if (/^[1-9]\d{0,4}$/.test(rawPage) && Number(rawPage) <= 49999) {
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: `${siteConfig.origin}/sitemap-practice/${rawPage}.xml`,
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
+  const match = /^([1-9]\d{0,4})\.xml$/.exec(rawPage);
+  if (!match || Number(match[1]) > 49999)
+    return new Response("Not found", {
+      status: 404,
+      headers: { "Cache-Control": "no-store" },
+    });
+  const pageNumber = Number(match[1]);
   try {
-    const data = await loadTaskSitemapPage(Number(page));
+    const data = await loadTaskSitemapPage(pageNumber);
     if (data.tasks.length === 0)
       return new Response("Not found", {
         status: 404,
@@ -84,6 +103,11 @@ export const sitemaps = {
     const paths = billing
       ? [...publicPaths, "/pricing", "/oferta", "/vozvrat"]
       : publicPaths;
-    return urlset(paths.map((path) => ({ path })));
+    return urlset(
+      paths.map((path) => ({
+        path,
+        updated: siteConfig.staticContentUpdatedAt,
+      })),
+    );
   },
 };

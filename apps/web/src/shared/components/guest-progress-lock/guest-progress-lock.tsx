@@ -23,6 +23,7 @@ export const GuestProgressLock: React.FC<GuestProgressLockTypes.Props> = (
         presentation="navigation"
         to="/sign-in"
         search={{ returnTo: props.returnTo }}
+        rel="nofollow"
       >
         <LockKeyhole aria-hidden="true" size={24} strokeWidth={1.75} />
         <span>Войти, чтобы сохранять прогресс</span>

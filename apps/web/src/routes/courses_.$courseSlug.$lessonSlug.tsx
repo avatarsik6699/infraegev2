@@ -55,11 +55,9 @@ function courseLessonHead(
       (status) => status !== "published",
     ),
   });
-  // Change 192: a paid lesson says so while the paywall is on
-  const access = loaderData.access;
+  // Change 192 / 249: emit paid-article JSON-LD only when the paywall gate is rendered
   return findCourseLessonOutline(course.routeSlug, lesson.routeSlug)?.paid &&
-    access?.status === "ready" &&
-    access.paywall
+    accessState.locks(loaderData.access)
     ? pageHead.withPaidArticle(head, meta)
     : head;
 }

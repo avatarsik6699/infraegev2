@@ -288,6 +288,7 @@ export const AccountAuthFlow: React.FC<AccountAuthFlowProps> = (props) => {
                 icon="none"
                 to="/register"
                 search={{ returnTo: destination }}
+                rel="nofollow"
               >
                 Создать аккаунт
               </ActionLink>
@@ -296,6 +297,7 @@ export const AccountAuthFlow: React.FC<AccountAuthFlowProps> = (props) => {
                 icon="none"
                 to="/password-reset"
                 search={{ token: undefined, returnTo: destination }}
+                rel="nofollow"
               >
                 Не помню пароль
               </ActionLink>

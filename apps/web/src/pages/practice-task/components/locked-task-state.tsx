@@ -30,6 +30,7 @@ export const LockedTaskState: React.FC = () => {
             hierarchy="primary"
             to="/pricing"
             search={{ from: here }}
+            rel="nofollow"
           >
             Открыть доступ
           </ActionLink>
@@ -39,6 +40,7 @@ export const LockedTaskState: React.FC = () => {
             hierarchy="primary"
             to="/sign-in"
             search={{ returnTo: here }}
+            rel="nofollow"
           >
             Войти
           </ActionLink>

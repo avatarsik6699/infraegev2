@@ -133,12 +133,15 @@ describe("PublicHeader", () => {
     expect(screen.getByLabelText("Кодумка — ЕГЭ информатика")).not.toBeNull();
     expect(
       screen.getAllByRole("link", { name: "Темы" })[0].getAttribute("href"),
-    ).toBe("/ege/");
+    ).toBe("/ege");
     expect(
       screen
         .getAllByRole("link", { name: "Мини-курсы" })[0]
         .getAttribute("href"),
-    ).toBe("/courses/");
+    ).toBe("/courses");
+    expect(
+      screen.getByRole("link", { name: "Войти" }).getAttribute("rel"),
+    ).toBe("nofollow");
     expect(
       screen
         .getAllByRole("link", { name: "Мини-курсы" })[0]
