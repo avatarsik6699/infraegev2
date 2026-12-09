@@ -30,6 +30,7 @@ function detail(id: string, revision = 1): PracticeTaskWidgetTypes.Result {
   return {
     status: "ready",
     links: [{ href: "/ege/16-rekursiya", label: "Теория рекурсии" }],
+    relatedTasks: [],
     detail: {
       task: {
         id,
@@ -289,7 +290,12 @@ describe("inline solving", () => {
     fireEvent.click(trigger);
     expect(mocks.load).toHaveBeenCalledTimes(1);
     await act(async () => {
-      resolve({ status: "unavailable", detail: null, links: [] });
+      resolve({
+        status: "unavailable",
+        detail: null,
+        links: [],
+        relatedTasks: [],
+      });
     });
     fireEvent.click(
       screen.getByRole("button", { name: "Повторить загрузку задачи" }),
@@ -299,6 +305,7 @@ describe("inline solving", () => {
       status: "missing",
       detail: null,
       links: [],
+      relatedTasks: [],
     });
     fireEvent.click(screen.getByRole("button", { name: "second" }));
     await screen.findByText(/Задача больше недоступна/);

@@ -45,6 +45,55 @@ export async function fetchPracticeCatalog(
   }
 }
 
+/** Change 253: topic counts for indexable /practice/ege-$number hubs in sitemap. */
+export async function fetchPracticeFacets() {
+  try {
+    const facets = await practiceServerClient.GET("/api/tasks/facets", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!facets.response.ok || !facets.data) return null;
+    return facets.data;
+  } catch {
+    return null;
+  }
+}
+
+/** Change 253: up to 5 related catalog tasks of the same EGE topic for /practice/$taskId. */
+export async function fetchRelatedTasks(
+  topicId: string,
+  excludeId: string,
+  limit = 5,
+) {
+  try {
+    const result = await practiceServerClient.GET("/api/tasks", {
+      params: {
+        query: {
+          topics: [topicId],
+          sort: "default",
+          limit: 10,
+          page: 1,
+        },
+      },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!result.response.ok || !result.data) return [];
+    return result.data.tasks
+      .filter((item) => item.id !== excludeId)
+      .slice(0, limit)
+      .map((item) => ({
+        id: item.id,
+        title: item.title,
+        excerpt: item.short_description ?? "",
+        difficulty: item.difficulty,
+        examNumbers: item.exam_numbers,
+      }));
+  } catch {
+    return [];
+  }
+}
+
 /** Change 191 (F2): a few matching tasks and the total while the student types. */
 export async function fetchPracticeSuggestions(
   search: PracticeCatalogTypes.Search,

@@ -804,16 +804,17 @@ and receipts for the rest).
      [10_text_search.md](artifacts/lessons/10_text_search.md), 4 основные подтемы + 1 дополнительная
      + `praktika`, 5 оригинальных файлов `.txt`/`.docx`/`.odt` со сносками, 36 задач урока и 8
      публичных задач каталога `/practice`, SVG-схемы и независимые тесты. Все 25 тем ЕГЭ (1–27) открыты.
-   - **7.3 (Change 252 — Семантические заголовки, метаданные, JSON-LD и AI-поиск):** пересборка
+   - **7.3 (Change 252 — shipped locally 2026-12-09 — Семантические заголовки, метаданные, JSON-LD и AI-поиск):** пересборка
      `<title>` и `<meta description>` всех 25 тем ЕГЭ (подтемы + `/praktika`), `/`, `/ege`,
      `/courses`, страниц курсов и уроков, `/practice`, `/practice/$taskId` и `/pricing` с номерами
      заданий ЕГЭ и поисковым спросом; JSON-LD (`WebSite` + `SearchAction`, `BreadcrumbList`,
      `CollectionPage`, `Course`, `LearningResource`/`Article` с полными полями и корректным
      paywall-сигналом, `Product`/`Offer`); `/llms.txt`; публичный мета-анонс состава на закрытых `/praktika`.
    - **7.4 (Change 253 — Хабы практики по номерам ЕГЭ, перелинковка и быстрый TTFB):** 25 чистых
-     индексируемых посадочных `/practice/ege-$number` (порог `≥ 5` публичных задач для
-     `index,follow`, иначе `noindex,follow`), блок «Похожие задачи» на `/practice/$taskId` и
-     безопасный Nginx `proxy_cache` для анонимного HTML без session cookie.
+     посадочных `/practice/ege-$number` (с 301-алиасами `ege-19`/`20`/`21` → `ege-19-21`, порогом
+     `≥ 5` публичных задач для `index,follow` и включением индексируемых хабов в `sitemap-static.xml`),
+     блок «Похожие задачи» и ссылка на хаб номера на `/practice/$taskId` и безопасный Nginx
+     `proxy_cache` для анонимного публичного HTML без session cookie.
    - **7.5 (Change 254 — Виральность, персональные OG-карточки и IndexNow):** build-time генерация
      OG-карточек (1200×630 PNG) для 25 тем и 2 курсов, кнопки «Скопировать ссылку / Поделиться»
      на задачах, уроках и подборках практики, ключ и CLI-скрипт IndexNow.

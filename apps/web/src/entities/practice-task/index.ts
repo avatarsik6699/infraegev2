@@ -3,6 +3,8 @@ export {
   loadCoursePracticeSummary,
   loadTopicPracticeSummary,
   loadPracticeCatalog,
+  loadPracticeFacets,
+  loadRelatedPracticeTasks,
   loadPracticeSuggestions,
   loadStandaloneTask,
   loadTaskSitemapIndex,
@@ -13,6 +15,11 @@ export { getTaskSolution } from "./api/get-task-solution";
 export type { PracticeTaskTypes } from "./practice-task.types";
 export { masteryTasks } from "./mastery-tasks";
 export { practiceCatalog } from "./practice-catalog";
+export {
+  practiceHubs,
+  type PracticeHub,
+  type PracticeHubResolution,
+} from "./practice-hubs";
 export { practiceAnswerFormat } from "./practice-answer-format";
 export { practiceSource } from "./practice-source";
 export type { PracticeSourceValue } from "./practice-source";

@@ -3,7 +3,12 @@ import {
   setResponseHeader,
   setResponseStatus,
 } from "@tanstack/react-start/server";
-import { loadStandaloneTask } from "~/entities/practice-task";
+import {
+  loadRelatedPracticeTasks,
+  loadStandaloneTask,
+  practiceHubs,
+} from "~/entities/practice-task";
+import { sessionCookie } from "~/shared/api/session-cookie.server";
 import {
   findOutlineSubtopicBySection,
   findTopicOutline,
@@ -22,19 +27,35 @@ export const getPracticeTask = createServerFn({ method: "GET" })
     return id;
   })
   .handler(async ({ data }) => {
-    setResponseHeader("Cache-Control", "no-store");
+    const hasSession = Boolean(sessionCookie.header());
     if (!data) {
+      setResponseHeader("Cache-Control", "no-store");
       setResponseStatus(404);
-      return { status: "missing" as const, detail: null, links: [] };
+      return {
+        status: "missing" as const,
+        detail: null,
+        links: [],
+        relatedTasks: [],
+      };
     }
     const result = await loadStandaloneTask(data);
     if (result.status !== "ready") {
+      setResponseHeader("Cache-Control", "no-store");
       const errorStatus = { missing: 404, locked: 403, unavailable: 503 }[
         result.status
       ];
       setResponseStatus(errorStatus);
-      return { ...result, links: [] };
+      return { ...result, links: [], relatedTasks: [] };
     }
+    if (hasSession || !result.detail.catalogVisible) {
+      setResponseHeader("Cache-Control", "private, no-store");
+    }
+    const hub = result.detail.catalogVisible
+      ? practiceHubs.forExamNumbers(result.detail.examNumbers)
+      : undefined;
+    const relatedTasks = hub
+      ? await loadRelatedPracticeTasks(hub.topicId, result.detail.task.id, 5)
+      : [];
     // Change 245: resolve topic subtopics and section labels synchronously from
     // generated outlines without dynamically importing `.lesson.tsx` React trees.
     const links = (result.detail.theoryLinks ?? []).flatMap((link) => {
@@ -85,5 +106,5 @@ export const getPracticeTask = createServerFn({ method: "GET" })
         },
       ];
     });
-    return { ...result, links };
+    return { ...result, links, relatedTasks };
   });

@@ -17,6 +17,13 @@ export const loadTopicPracticeSummary = createServerOnlyFn(() =>
 export const loadPracticeCatalog = createServerOnlyFn(
   (search: PracticeCatalogTypes.Search) => catalog.fetchPracticeCatalog(search),
 );
+export const loadPracticeFacets = createServerOnlyFn(() =>
+  catalog.fetchPracticeFacets(),
+);
+export const loadRelatedPracticeTasks = createServerOnlyFn(
+  (topicId: string, excludeId: string, limit?: number) =>
+    catalog.fetchRelatedTasks(topicId, excludeId, limit),
+);
 export const loadPracticeSuggestions = createServerOnlyFn(
   (search: PracticeCatalogTypes.Search) =>
     catalog.fetchPracticeSuggestions(search),

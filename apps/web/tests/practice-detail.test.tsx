@@ -52,9 +52,10 @@ vi.mock("~/shared/components/action-link", () => ({
   ),
 }));
 
-const result: PracticeTaskWidgetTypes.Result = {
+const result: Extract<PracticeTaskWidgetTypes.Result, { status: "ready" }> = {
   status: "ready",
   links: [{ href: "/ege/16-rekursiya", label: "Рекурсия" }],
+  relatedTasks: [],
   detail: {
     task: {
       id: "detail-task",
@@ -124,7 +125,7 @@ it("renders the detail layout and one context-preserving return link in SSR", ()
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Вычисление функции",
   );
-  expect(screen.getByText("ЕГЭ 16 · Рекуррентные выражения").tagName).toBe("P");
+  expect(screen.getByText("ЕГЭ 16 · Рекуррентные выражения").tagName).toBe("A");
   expect(screen.getByText("Средняя")).not.toBeNull();
   expect(screen.getByText("Целое число", { exact: true })).not.toBeNull();
   const back = screen.getByRole("link", { name: "К списку задач" });

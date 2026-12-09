@@ -1,7 +1,9 @@
 import { getOffer } from "~/entities/billing";
 import {
+  loadPracticeFacets,
   loadTaskSitemapIndex,
   loadTaskSitemapPage,
+  practiceHubs,
 } from "~/entities/practice-task";
 import { siteConfig } from "~/shared/config/site";
 import { publicPaths } from "../public-paths";
@@ -97,12 +99,28 @@ async function tasks(rawPage: string) {
 export const sitemaps = {
   index,
   tasks,
-  // Change 194: plans and their terms are public pages only while selling is on.
+  // Change 194 / 253: plans and their terms are public pages only while selling is on;
+  // /practice/ege-$number hubs join sitemap-static once they reach the ≥ 5 task threshold.
   static: async () => {
-    const billing = Boolean((await getOffer().catch(() => undefined))?.billing);
-    const paths = billing
-      ? [...publicPaths, "/pricing", "/oferta", "/vozvrat"]
-      : publicPaths;
+    const [offer, facets] = await Promise.all([
+      getOffer().catch(() => undefined),
+      loadPracticeFacets().catch(() => null),
+    ]);
+    const billing = Boolean(offer?.billing);
+    const topicCounts = new Map(
+      (facets?.topics ?? []).map((topic) => [topic.id, topic.count]),
+    );
+    const hubPaths = practiceHubs
+      .all()
+      .filter((hub) =>
+        practiceHubs.isIndexable(topicCounts.get(hub.topicId) ?? 0),
+      )
+      .map((hub) => hub.path);
+    const paths = [
+      ...publicPaths,
+      ...hubPaths,
+      ...(billing ? ["/pricing", "/oferta", "/vozvrat"] : []),
+    ];
     return urlset(
       paths.map((path) => ({
         path,

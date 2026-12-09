@@ -3,6 +3,7 @@ import { siteConfig } from "~/shared/config/site";
 
 const discoveryMocks = vi.hoisted(() => ({
   getOffer: vi.fn(),
+  loadPracticeFacets: vi.fn(),
   loadTaskSitemapIndex: vi.fn(),
   loadTaskSitemapPage: vi.fn(),
 }));
@@ -11,10 +12,16 @@ vi.mock("~/entities/billing", () => ({
   getOffer: discoveryMocks.getOffer,
 }));
 
-vi.mock("~/entities/practice-task", () => ({
-  loadTaskSitemapIndex: discoveryMocks.loadTaskSitemapIndex,
-  loadTaskSitemapPage: discoveryMocks.loadTaskSitemapPage,
-}));
+vi.mock("~/entities/practice-task", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("~/entities/practice-task")>();
+  return {
+    ...actual,
+    loadPracticeFacets: discoveryMocks.loadPracticeFacets,
+    loadTaskSitemapIndex: discoveryMocks.loadTaskSitemapIndex,
+    loadTaskSitemapPage: discoveryMocks.loadTaskSitemapPage,
+  };
+});
 
 import { llmsTxt, sitemaps } from "~/pages/site-discovery";
 
@@ -40,8 +47,15 @@ describe("site discovery sitemaps (Change 249)", () => {
     );
   });
 
-  it("emits cacheable static sitemap with lastmod and billing-conditional legal URLs", async () => {
+  it("emits cacheable static sitemap with lastmod, indexable hubs (≥5) and billing-conditional legal URLs", async () => {
     discoveryMocks.getOffer.mockResolvedValueOnce({ billing: true });
+    discoveryMocks.loadPracticeFacets.mockResolvedValueOnce({
+      topics: [
+        { id: "ege-10", count: 8 },
+        { id: "ege-19-21", count: 232 },
+        { id: "ege-27", count: 1 },
+      ],
+    });
 
     const response = await sitemaps.static();
     expect(response.status).toBe(200);
@@ -61,6 +75,9 @@ describe("site discovery sitemaps (Change 249)", () => {
     expect(body).toContain(
       `${siteConfig.origin}/ege/23-analiz-hoda-ispolneniya-algoritma/komandy-i-derevo</loc>`,
     );
+    expect(body).toContain(`${siteConfig.origin}/practice/ege-10</loc>`);
+    expect(body).toContain(`${siteConfig.origin}/practice/ege-19-21</loc>`);
+    expect(body).not.toContain("/practice/ege-27</loc>");
     expect(body).not.toContain("/ege/23-analiz-grafov");
     expect(body).not.toContain("/ege/10-ip-adresa-i-maski");
   });

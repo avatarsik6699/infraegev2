@@ -1,5 +1,6 @@
 import {
   practiceCatalog,
+  practiceHubs,
   type PracticeCatalogTypes,
 } from "~/entities/practice-task";
 import { examPlan, topicCatalog } from "~/entities/topic-catalog";
@@ -35,6 +36,7 @@ export const PracticeTopicGroup: React.FC<Props> = (props) => {
     item.taskNumbers.includes(props.number),
   );
   const numbers = entry?.taskNumbers ?? [props.number];
+  const hub = practiceHubs.forExamNumbers(numbers);
   // Change 191 (F6): 19–21 is one topic; its parts have different FIPI levels.
   const level = numbers.length === 1 ? examPlan.level(props.number) : null;
   const label = topicCatalog.formatTaskNumbers(numbers).replace(/^\S+ /u, "");
@@ -77,6 +79,14 @@ export const PracticeTopicGroup: React.FC<Props> = (props) => {
               params={{ slug: entry.routeSlug, subtopic: entry.firstSubtopic }}
             >
               Теория
+            </ActionLink>
+          ) : null}
+          {hub ? (
+            <ActionLink
+              to="/practice/ege-{$number}"
+              params={{ number: hub.param }}
+            >
+              Подборка № {label}
             </ActionLink>
           ) : null}
         </span>

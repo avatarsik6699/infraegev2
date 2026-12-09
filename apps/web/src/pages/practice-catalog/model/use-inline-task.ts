@@ -25,6 +25,7 @@ export function useInlineTask(id: string, active: boolean) {
         status: "unavailable" as const,
         detail: null,
         links: [],
+        relatedTasks: [],
       }))
       .then((next) => {
         if (alive.current) {

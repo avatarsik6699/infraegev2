@@ -32,6 +32,7 @@ import { Route as EgeSlugRouteImport } from './routes/ege.$slug'
 import { Route as OfertaVersionRouteImport } from './routes/oferta_.$version'
 import { Route as PracticeIndexRouteImport } from './routes/practice.index'
 import { Route as PracticeTaskIdRouteImport } from './routes/practice.$taskId'
+import { Route as PracticeEgeChar123numberChar125RouteImport } from './routes/practice.ege-{$number}'
 import { Route as RegisterProviderRouteImport } from './routes/register_.provider'
 import { Route as SitemapPracticePageRouteImport } from './routes/sitemap-practice.$page'
 import { Route as SubscribeReturnRouteImport } from './routes/subscribe_.return'
@@ -154,6 +155,12 @@ const PracticeTaskIdRoute = PracticeTaskIdRouteImport.update({
   path: '/practice/$taskId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PracticeEgeChar123numberChar125Route =
+  PracticeEgeChar123numberChar125RouteImport.update({
+    id: '/practice/ege-{$number}',
+    path: '/practice/ege-{$number}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const RegisterProviderRoute = RegisterProviderRouteImport.update({
   id: '/register_/provider',
   path: '/register/provider',
@@ -207,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/ege/$slug': typeof EgeSlugRoute
   '/oferta/$version': typeof OfertaVersionRoute
   '/practice/$taskId': typeof PracticeTaskIdRoute
+  '/practice/ege-{$number}': typeof PracticeEgeChar123numberChar125Route
   '/register/provider': typeof RegisterProviderRoute
   '/sitemap-practice/$page': typeof SitemapPracticePageRoute
   '/subscribe/return': typeof SubscribeReturnRoute
@@ -238,6 +246,7 @@ export interface FileRoutesByTo {
   '/ege/$slug': typeof EgeSlugRoute
   '/oferta/$version': typeof OfertaVersionRoute
   '/practice/$taskId': typeof PracticeTaskIdRoute
+  '/practice/ege-{$number}': typeof PracticeEgeChar123numberChar125Route
   '/register/provider': typeof RegisterProviderRoute
   '/sitemap-practice/$page': typeof SitemapPracticePageRoute
   '/subscribe/return': typeof SubscribeReturnRoute
@@ -270,6 +279,7 @@ export interface FileRoutesById {
   '/ege/$slug': typeof EgeSlugRoute
   '/oferta_/$version': typeof OfertaVersionRoute
   '/practice/$taskId': typeof PracticeTaskIdRoute
+  '/practice/ege-{$number}': typeof PracticeEgeChar123numberChar125Route
   '/register_/provider': typeof RegisterProviderRoute
   '/sitemap-practice/$page': typeof SitemapPracticePageRoute
   '/subscribe_/return': typeof SubscribeReturnRoute
@@ -303,6 +313,7 @@ export interface FileRouteTypes {
     | '/ege/$slug'
     | '/oferta/$version'
     | '/practice/$taskId'
+    | '/practice/ege-{$number}'
     | '/register/provider'
     | '/sitemap-practice/$page'
     | '/subscribe/return'
@@ -334,6 +345,7 @@ export interface FileRouteTypes {
     | '/ege/$slug'
     | '/oferta/$version'
     | '/practice/$taskId'
+    | '/practice/ege-{$number}'
     | '/register/provider'
     | '/sitemap-practice/$page'
     | '/subscribe/return'
@@ -365,6 +377,7 @@ export interface FileRouteTypes {
     | '/ege/$slug'
     | '/oferta_/$version'
     | '/practice/$taskId'
+    | '/practice/ege-{$number}'
     | '/register_/provider'
     | '/sitemap-practice/$page'
     | '/subscribe_/return'
@@ -397,6 +410,7 @@ export interface RootRouteChildren {
   EgeSlugRoute: typeof EgeSlugRoute
   OfertaVersionRoute: typeof OfertaVersionRoute
   PracticeTaskIdRoute: typeof PracticeTaskIdRoute
+  PracticeEgeChar123numberChar125Route: typeof PracticeEgeChar123numberChar125Route
   RegisterProviderRoute: typeof RegisterProviderRoute
   SitemapPracticePageRoute: typeof SitemapPracticePageRoute
   SubscribeReturnRoute: typeof SubscribeReturnRoute
@@ -571,6 +585,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PracticeTaskIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/practice/ege-{$number}': {
+      id: '/practice/ege-{$number}'
+      path: '/practice/ege-{$number}'
+      fullPath: '/practice/ege-{$number}'
+      preLoaderRoute: typeof PracticeEgeChar123numberChar125RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register_/provider': {
       id: '/register_/provider'
       path: '/register/provider'
@@ -637,6 +658,7 @@ const rootRouteChildren: RootRouteChildren = {
   EgeSlugRoute: EgeSlugRoute,
   OfertaVersionRoute: OfertaVersionRoute,
   PracticeTaskIdRoute: PracticeTaskIdRoute,
+  PracticeEgeChar123numberChar125Route: PracticeEgeChar123numberChar125Route,
   RegisterProviderRoute: RegisterProviderRoute,
   SitemapPracticePageRoute: SitemapPracticePageRoute,
   SubscribeReturnRoute: SubscribeReturnRoute,
