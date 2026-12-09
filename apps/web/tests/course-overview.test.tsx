@@ -98,6 +98,7 @@ const lessons: CourseTypes.LessonOutline[] = ["first", "second", "third"].map(
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {},
     load: () => Promise.reject(new Error("not loaded in the overview")),
   }),
 );

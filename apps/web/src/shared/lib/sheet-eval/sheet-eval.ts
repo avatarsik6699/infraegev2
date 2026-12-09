@@ -10,7 +10,7 @@ export type Empty = { readonly empty: true };
 export type ErrValue = { readonly err: string };
 export type Value = number | string | boolean | Empty | ErrValue;
 
-export const EMPTY: Empty = Object.freeze({ empty: true });
+const EMPTY: Empty = Object.freeze({ empty: true });
 const err = (code: string): ErrValue => Object.freeze({ err: code });
 const DIV0 = err("#ДЕЛ/0!");
 const NA = err("#Н/Д");
@@ -29,7 +29,7 @@ class SheetError extends Error {
 }
 class FormulaError extends Error {}
 
-export const isErr = (v: unknown): v is ErrValue =>
+const isErr = (v: unknown): v is ErrValue =>
   v !== null && typeof v === "object" && "err" in v;
 const isNum = (v: unknown): v is number => typeof v === "number";
 const isEmpty = (v: unknown): v is Empty => v === EMPTY;
@@ -151,13 +151,6 @@ export function parseRef(source: string): Ref {
     c2: Math.max(a[1], b[1]),
     isRange: parts.length === 2,
   };
-}
-
-/** Every cell or range a formula reads, in order of appearance. */
-export function references(formula: string): Ref[] {
-  return tokenize(formula)
-    .filter((t) => t.kind === "ref")
-    .map((t) => parseRef(t.text));
 }
 
 // parser ---------------------------------------------------------------------
@@ -282,7 +275,7 @@ function serialParts(serial: number): {
 }
 
 /** A number typed as text: «12,5», «15%», «05.10.2026» (a date serial). */
-export function parseNumberText(text: string): number | null {
+function parseNumberText(text: string): number | null {
   let s = text.trim().replace(/\u00a0|\u202f/g, "");
   const percent = s.endsWith("%");
   if (percent) s = s.slice(0, -1);
@@ -303,7 +296,7 @@ export function parseNumberText(text: string): number | null {
 }
 
 /** What Excel stores when `text` is typed into a cell (not a formula). */
-export function typed(text: string): Value {
+function typed(text: string): Value {
   if (text === "") return EMPTY;
   if (text.startsWith("'")) return text.slice(1);
   const up = text.toUpperCase();
@@ -313,7 +306,7 @@ export function typed(text: string): Value {
 }
 
 /** General format: up to 15 significant digits, a decimal comma. */
-export function formatNumber(x: number): string {
+function formatNumber(x: number): string {
   if (x === 0) return "0";
   if (Number.isInteger(x) && Math.abs(x) < 1e15) return String(x);
   const [mant, exp] = x.toExponential(14).split("e");

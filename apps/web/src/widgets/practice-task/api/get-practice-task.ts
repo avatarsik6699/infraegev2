@@ -5,18 +5,15 @@ import {
 } from "@tanstack/react-start/server";
 import { loadStandaloneTask } from "~/entities/practice-task";
 import {
-  findSubtopicBySection,
+  findOutlineSubtopicBySection,
   findTopicOutline,
   lessonPublications,
-  lessonSections,
-  lessonSubtopics,
 } from "~/entities/lesson";
 import {
   courseLessonPublications,
   coursePublications,
   findCourseLessonOutline,
 } from "~/entities/course";
-import { theoryLinkLabel } from "~/shared/lib/theory-link-label";
 
 export const getPracticeTask = createServerFn({ method: "GET" })
   .validator((id: string) => {
@@ -38,58 +35,55 @@ export const getPracticeTask = createServerFn({ method: "GET" })
       setResponseStatus(errorStatus);
       return { ...result, links: [] };
     }
-    // Change 222: a link loads only the module of the topic or lesson it names.
-    const linkGroups = await Promise.all(
-      (result.detail.theoryLinks ?? []).map(async (link) => {
-        const hash = link.section ? `#${link.section}` : "";
-        const topic = lessonPublications.find(
-          (item) => item.id === link.material_id && item.status === "published",
-        );
-        if (topic) {
-          const outline = findTopicOutline(topic.routeSlug);
-          const lesson = outline ? await outline.load() : undefined;
-          const subtopic = lesson
-            ? (link.section && findSubtopicBySection(lesson, link.section)) ||
-              lessonSubtopics(lesson)[0]
-            : undefined;
-          return [
-            {
-              href: subtopic
-                ? `/ege/${topic.routeSlug}/${subtopic.slug}${hash}`
-                : `/ege/${topic.routeSlug}${hash}`,
-              label: theoryLinkLabel(
-                lesson ? lessonSections(lesson) : undefined,
-                link.section,
-              ),
-            },
-          ];
-        }
-        const lesson = courseLessonPublications.find(
-          (item) => item.id === link.material_id && item.status === "published",
-        );
-        const course = coursePublications.find(
-          (item) =>
-            item.status === "published" &&
-            item.modules.some((module) =>
-              module.lessonPlan.some((entry) => entry.id === link.material_id),
-            ),
-        );
-        if (!lesson || !course) return [];
-        const definition = await findCourseLessonOutline(
-          course.routeSlug,
-          lesson.routeSlug,
-        )?.load();
+    // Change 245: resolve topic subtopics and section labels synchronously from
+    // generated outlines without dynamically importing `.lesson.tsx` React trees.
+    const links = (result.detail.theoryLinks ?? []).flatMap((link) => {
+      const hash = link.section ? `#${link.section}` : "";
+      const topic = lessonPublications.find(
+        (item) => item.id === link.material_id && item.status === "published",
+      );
+      if (topic) {
+        const outline = findTopicOutline(topic.routeSlug);
+        const subtopic = outline
+          ? (link.section &&
+              findOutlineSubtopicBySection(outline, link.section)) ||
+            outline.subtopics[0]
+          : undefined;
+        const label =
+          (link.section && outline?.sectionLabels[link.section]) || "Теория";
         return [
           {
-            href: `/courses/${course.routeSlug}/${lesson.routeSlug}${hash}`,
-            label: theoryLinkLabel(
-              definition?.paid?.outline ?? definition?.theory,
-              link.section,
-            ),
+            href: subtopic
+              ? `/ege/${topic.routeSlug}/${subtopic.slug}${hash}`
+              : `/ege/${topic.routeSlug}${hash}`,
+            label,
           },
         ];
-      }),
-    );
-    const links = linkGroups.flat();
+      }
+      const lesson = courseLessonPublications.find(
+        (item) => item.id === link.material_id && item.status === "published",
+      );
+      const course = coursePublications.find(
+        (item) =>
+          item.status === "published" &&
+          item.modules.some((module) =>
+            module.lessonPlan.some((entry) => entry.id === link.material_id),
+          ),
+      );
+      if (!lesson || !course) return [];
+      const courseOutline = findCourseLessonOutline(
+        course.routeSlug,
+        lesson.routeSlug,
+      );
+      const label =
+        (link.section && courseOutline?.sectionLabels[link.section]) ||
+        "Теория";
+      return [
+        {
+          href: `/courses/${course.routeSlug}/${lesson.routeSlug}${hash}`,
+          label,
+        },
+      ];
+    });
     return { ...result, links };
   });

@@ -486,14 +486,6 @@ def prepare(md_text: str, prefix: str = "sheet") -> tuple[str, bool]:
     return BLOCK.sub(repl, md_text), count > 0
 
 
-def scripts() -> str:
-    """sheet_eval.js and sheetblock.js inlined into the page."""
-    ev = (HERE / "sheet_eval.js").read_text(encoding="utf-8")
-    ui = (HERE / "sheetblock.js").read_text(encoding="utf-8")
-    ev = re.sub(r"^export ", "", ev, flags=re.M)
-    return f"<script>\n(function () {{\n{ev}\n{ui}\n}})();\n</script>"
-
-
 # conformance cases ------------------------------------------------------------------
 
 

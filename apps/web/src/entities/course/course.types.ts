@@ -91,6 +91,8 @@ export namespace CourseTypes {
     paid?: { selfCheck: number };
     level?: Level;
     masteryThreshold?: number;
+    /** Change 245: theory section anchor -> navLabel, avoiding `.lesson.tsx` imports on task links. */
+    sectionLabels: Readonly<Record<string, string>>;
     load: () => Promise<LessonDefinition>;
   };
 

@@ -8,7 +8,7 @@
 export type FormulaLine = { start: number; end: number; indent: number };
 
 /** Longer formulas break; shorter ones stay on one line. */
-export const FORMULA_LINE = 44;
+const FORMULA_LINE = 44;
 
 // arguments before the «range; criterion» pairs
 const PAIRS: Record<string, number> = {

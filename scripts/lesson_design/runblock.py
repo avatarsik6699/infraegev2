@@ -15,7 +15,6 @@ import ast
 import html
 import json
 import re
-from pathlib import Path
 
 from tracer import trace_steps
 
@@ -99,8 +98,3 @@ def code_html(code: str, store: dict[str, list], highlight) -> str | None:
     )
     data = html.escape(json.dumps(store[key], ensure_ascii=False))
     return f'<pre class="code python" data-run="{data}"><code>{lines}</code></pre>'
-
-
-RUN_JS = (
-    "<script>\n" + (Path(__file__).with_suffix(".js")).read_text(encoding="utf-8") + "</script>"
-)

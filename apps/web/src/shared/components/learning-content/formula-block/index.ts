@@ -3,4 +3,4 @@ export {
   type FormulaBlockProps,
   type FormulaLine,
 } from "./formula-block";
-export { formulaParts, type FormulaPart } from "./formula-parts";
+export type { FormulaPart } from "./formula-parts";

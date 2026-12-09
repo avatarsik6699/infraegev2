@@ -1,5 +1,1 @@
-export {
-  FillSandbox,
-  describeShift,
-  type FillSandboxProps,
-} from "./fill-sandbox";
+export { FillSandbox, type FillSandboxProps } from "./fill-sandbox";

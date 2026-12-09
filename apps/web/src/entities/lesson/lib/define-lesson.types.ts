@@ -115,6 +115,8 @@ export namespace LessonContent {
     accessTier: AccessTier;
     paidPractice: boolean;
     subtopics: readonly SubtopicOutline[];
+    /** Change 245: theory section anchor -> navLabel, avoiding `.lesson.tsx` imports on task links. */
+    sectionLabels: Readonly<Record<string, string>>;
     load: () => Promise<Definition>;
   };
 

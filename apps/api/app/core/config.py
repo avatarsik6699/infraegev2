@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     database_url: str = ""
     account_database_url: str = ""
+    task_files_dir: str = "/var/lib/infraege/task-files"
     auth_csrf_secret: SecretStr = SecretStr("")
     public_origin: str = "http://localhost:8080"
     smtp_host: str = ""
@@ -63,6 +64,8 @@ class Settings(BaseSettings):
     def billing_consistent(self) -> Self:
         if self.auth_fake_providers and self.is_production:
             raise ValueError("the fake sign-in providers never run in production")
+        if self.is_production and len(self.auth_csrf_secret.get_secret_value()) < 32:
+            raise ValueError("production requires AUTH_CSRF_SECRET of at least 32 characters")
         if self.paywall_enabled and not self.billing_enabled:
             raise ValueError("PAYWALL_ENABLED requires BILLING_ENABLED: nobody could pay")
         if self.billing_enabled and self.is_production:

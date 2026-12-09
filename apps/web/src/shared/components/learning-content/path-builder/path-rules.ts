@@ -13,11 +13,7 @@ export type PathState = {
 };
 
 /** The weight of the edge u → v, or null when the graph has no such arrow. */
-export function weightOf(
-  graph: Graph,
-  from: Vertex,
-  to: Vertex,
-): string | null {
+function weightOf(graph: Graph, from: Vertex, to: Vertex): string | null {
   return (
     graph.edges.find((e) => e.from === from && e.to === to)?.weight ?? null
   );
@@ -42,7 +38,7 @@ export function decimalSum(weights: readonly string[]): string {
   return text.replace(/\.?0+$/, "");
 }
 
-export function pathWeights(graph: Graph, path: readonly Vertex[]): string[] {
+function pathWeights(graph: Graph, path: readonly Vertex[]): string[] {
   return path.slice(1).map((v, i) => weightOf(graph, path[i], v) ?? "0");
 }
 

@@ -7,7 +7,6 @@ export {
   loadStandaloneTask,
   loadTaskSitemapIndex,
   loadTaskSitemapPage,
-  loadTaskSolution,
 } from "./api/server-loaders";
 export { getCoursePracticeSummary } from "./api/get-course-practice-summary";
 export { getTaskSolution } from "./api/get-task-solution";

@@ -24,7 +24,7 @@ type Copy =
 const CELL = /^[A-Z]{1,3}[1-9]\d*$/;
 
 /** «Копия сдвинута на 2 строки вниз и на 2 столбца вправо.» */
-export function describeShift(drow: number, dcol: number): string {
+function describeShift(drow: number, dcol: number): string {
   const parts: string[] = [];
   if (drow)
     parts.push(

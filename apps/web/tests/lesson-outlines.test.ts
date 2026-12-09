@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { courseLessonOutlines } from "~/entities/course/content/course-lesson-outlines.gen";
-import { lessonSubtopics, topicOutlines } from "~/entities/lesson";
+import {
+  lessonSections,
+  lessonSubtopics,
+  topicOutlines,
+} from "~/entities/lesson";
 
 // Change 222: the outlines are generated from the lesson sources by text; the modules
 // themselves are the truth, so every generated field must match the loaded definition.
@@ -30,6 +34,11 @@ describe("generated lesson outlines", () => {
           ...subtopic,
         })),
       );
+      expect(outline.sectionLabels).toEqual(
+        Object.fromEntries(
+          lessonSections(lesson).map((block) => [block.id, block.navLabel]),
+        ),
+      );
     }
   });
 
@@ -46,6 +55,10 @@ describe("generated lesson outlines", () => {
       expect(
         lesson.paid ? { selfCheck: lesson.paid.selfCheck } : undefined,
       ).toEqual(outline.paid);
+      const sections = lesson.paid?.outline ?? lesson.theory ?? [];
+      expect(outline.sectionLabels).toEqual(
+        Object.fromEntries(sections.map((block) => [block.id, block.navLabel])),
+      );
     }
   });
 });

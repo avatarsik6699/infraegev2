@@ -43,3 +43,13 @@ async def mail_paid(db: AsyncSession, payment_id: UUID, *, detach: bool = False)
     task = asyncio.create_task(_deliver_paid(payment_id, recipient, subject, text))
     _mail_tasks.add(task)
     task.add_done_callback(_mail_tasks.discard)
+
+
+async def drain_mail_tasks(timeout: float = 5.0) -> None:
+    """Await in-flight detached paid-order notices during graceful shutdown."""
+    pending = tuple(_mail_tasks)
+    if not pending:
+        return
+    done, remaining = await asyncio.wait(pending, timeout=timeout)
+    if remaining:
+        logger.warning("billing.mail_shutdown_timeout", remaining=len(remaining), done=len(done))

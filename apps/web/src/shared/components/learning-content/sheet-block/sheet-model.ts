@@ -13,7 +13,7 @@ import type { LessonMediaTypes } from "../lesson-media/lesson-media.types";
 export const cellKey = (sheet: string, addr: string) => `${sheet}!${addr}`;
 
 /** Five frame colours, as Excel colours the references of a formula. */
-export const REF_COLORS = 5;
+const REF_COLORS = 5;
 
 export type CellView = {
   shown: string;

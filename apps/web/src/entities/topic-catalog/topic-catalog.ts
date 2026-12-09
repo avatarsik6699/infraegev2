@@ -1,43 +1,13 @@
 import { examTopicDefinitions } from "~/shared/config/exam-topics.mjs";
 import { lessonPublications } from "~/shared/config/lesson-publication.mjs";
+import { topicSubtopicFacts } from "~/shared/config/topic-subtopic-facts.gen";
 import type { TopicCatalogTypes } from "./topic-catalog.types";
 
 /**
- * Subtopics per published lesson and the first one's slug, kept here so the
- * prerendered home does not load lesson content; `tests/topic-catalog.test.tsx`
- * checks them against the lesson definitions. Links open the first subtopic
- * directly instead of the topic address that redirects to it (Change 194).
+ * Change 245: generated from lesson sources into `shared/config/topic-subtopic-facts.gen.ts`
+ * so the prerendered home never loads lesson content and respects strict FSD layer boundaries.
+ * Links open the first subtopic directly instead of the topic address that redirects (Change 194).
  */
-const subtopicFacts: Readonly<
-  Record<string, { count: number; first: string }>
-> = {
-  rekursiya: { count: 6, first: "funktsiya-cherez-sebya" },
-  "relational-databases": { count: 4, first: "tablicy-i-klyuchi" },
-  "coding-and-fano": { count: 4, first: "kod-i-uslovie-fano" },
-  "preobrazovanie-zapisey-chisel": { count: 5, first: "chislo-i-zapis" },
-  "media-coding": { count: 5, first: "bity-i-kody" },
-  "word-enumeration": { count: 6, first: "slova-i-umnozhenie" },
-  networks: { count: 6, first: "adres-i-maska" },
-  "information-amount": { count: 6, first: "parol-v-bajtah" },
-  "numeral-systems": { count: 6, first: "zapis-i-znachenie" },
-  spreadsheets: { count: 6, first: "stroka-i-uslovie" },
-  "number-sequences": { count: 7, first: "chisla-i-proverki" },
-  "spreadsheet-optimization": { count: 6, first: "luchshaya-summa-do-kletki" },
-  "winning-strategy": { count: 6, first: "igra-i-strategiya" },
-  "graph-analysis": { count: 6, first: "graf-i-put" },
-  "string-processing": { count: 7, first: "stroka-i-cepochka" },
-  "divisors-and-masks": { count: 6, first: "perebor-i-proverki" },
-  "array-processing": { count: 7, first: "zapisi-i-rejting" },
-  "data-analysis": { count: 6, first: "tochki-i-rasstoyaniya" },
-  "information-models": { count: 5, first: "graf-i-tablica" },
-  "truth-tables": { count: 4, first: "logicheskie-operacii" },
-  "simple-algorithms": { count: 6, first: "sostoyanie-i-komandy" },
-  executors: { count: 6, first: "lenta-i-komanda" },
-  "branching-and-enumeration": { count: 7, first: "komandy-i-derevo" },
-  "logic-transformations": { count: 6, first: "formula-i-parametr" },
-  "parallel-computing": { count: 6, first: "processy-i-raspisanie" },
-};
-
 const publicationById = new Map(
   lessonPublications.map(
     (publication) => [publication.id, publication] as const,
@@ -50,6 +20,7 @@ const entries: readonly TopicCatalogTypes.Entry[] = examTopicDefinitions.map(
     if (publication?.status !== "published") {
       return { ...definition, status: "planned" };
     }
+    const facts = topicSubtopicFacts[definition.id];
 
     return {
       ...definition,
@@ -58,8 +29,8 @@ const entries: readonly TopicCatalogTypes.Entry[] = examTopicDefinitions.map(
       summary: publication.summary,
       status: "published",
       routeSlug: publication.routeSlug,
-      subtopicCount: subtopicFacts[definition.id]?.count ?? 0,
-      firstSubtopic: subtopicFacts[definition.id]?.first ?? "",
+      subtopicCount: facts?.count ?? 0,
+      firstSubtopic: facts?.first ?? "",
     };
   },
 );

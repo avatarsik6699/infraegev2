@@ -9,7 +9,7 @@ export type MaskCheck =
   | { status: "accepted"; segments: readonly MaskSegment[] };
 
 /** Splits a mask into `?`, `*` and runs of required characters. */
-export function maskParts(mask: string): string[] {
+function maskParts(mask: string): string[] {
   const parts: string[] = [];
   let run = "";
   for (const char of mask) {

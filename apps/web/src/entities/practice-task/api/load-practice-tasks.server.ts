@@ -409,7 +409,7 @@ export function projectPracticeTask(
 }
 
 /** Change 192: a paid task the visitor cannot open, without its statement. */
-export function projectLockedTask(
+function projectLockedTask(
   source: components["schemas"]["LockedTask"],
   materialId: string,
 ): PracticeTaskTypes.LockedTask {

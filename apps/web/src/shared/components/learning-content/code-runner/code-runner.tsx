@@ -27,7 +27,7 @@ export type CodeRunnerProps = Omit<LessonMediaTypes.Run, "kind"> & {
 };
 
 /** Explanation of a step: `code` in backticks becomes inline code. */
-export const richText = (text: string): React.ReactNode[] =>
+const richText = (text: string): React.ReactNode[] =>
   text
     .split(/(`[^`]+`)/u)
     .map((part, index) =>

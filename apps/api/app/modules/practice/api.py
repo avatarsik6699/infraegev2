@@ -161,7 +161,7 @@ async def get_file(task_id: str, usage_id: str, request: Request, connection: Se
         or object_file.storage_key != object_file.checksum
     ):
         raise ValueError("file unavailable")
-    storage = Path(os.environ.get("TASK_FILES_DIR", "/var/lib/infraege/task-files"))
+    storage = Path(os.environ.get("TASK_FILES_DIR") or settings.task_files_dir)
     path = safe_path(storage, object_file.storage_key)
     if (
         path.stat().st_size != object_file.size_bytes

@@ -1,2 +1,2 @@
 export { MaskSandbox } from "./mask-sandbox";
-export { checkMask, maskParts, segmentByMask } from "./mask-segment";
+export { checkMask, segmentByMask } from "./mask-segment";

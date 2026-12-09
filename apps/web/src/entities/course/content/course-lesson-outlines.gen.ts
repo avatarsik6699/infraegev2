@@ -11,6 +11,16 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Программа и алгоритм",
+      s2: "Установка Python",
+      "s2-zapusk": "Первая программа",
+      s3: "Как работать с кодом",
+      s4: "Выражение и инструкция",
+      s5: "Три вида ошибок",
+      s6: "Как читать traceback",
+    },
     load: () =>
       import("./python-first-program.lesson").then(
         (module) => module.pythonFirstProgramLesson,
@@ -25,6 +35,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Число и текст",
+      s2: "Присваивание",
+      s3: "x = x + 1",
+      s4: "Тип у значения",
+      s5: "Хорошие имена",
+    },
     load: () =>
       import("./python-values.lesson").then(
         (module) => module.pythonValuesLesson,
@@ -39,6 +57,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Семь операций",
+      s2: "Округление вниз",
+      s3: "Порядок операций",
+      s4: "Точность чисел",
+      s5: "Готовые функции",
+      s6: "Делимость и цифры",
+    },
     load: () =>
       import("./python-numbers.lesson").then(
         (module) => module.pythonNumbersLesson,
@@ -53,6 +80,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Ввод с клавиатуры",
+      s2: "Преобразование",
+      s3: "Разделитель и конец вывода",
+      s4: "f-строки",
+      s5: "Стоимость покупки",
+    },
     load: () =>
       import("./python-input-output.lesson").then(
         (module) => module.pythonInputOutputLesson,
@@ -67,6 +102,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Сравнения",
+      s2: "and, or, not",
+      "s2-poryadok": "Порядок and, or, not",
+      s3: "Короткое вычисление",
+      s4: "Истинность значений",
+      s5: "Отрицание и импликация",
+    },
     load: () =>
       import("./python-logic.lesson").then(
         (module) => module.pythonLogicLesson,
@@ -81,6 +125,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "if и else",
+      s2: "Цепочка elif",
+      s3: "Отдельные if",
+      s4: "Значение на каждом пути",
+      s5: "Сквозная задача",
+      s6: "Начало — из данных",
+    },
     load: () =>
       import("./python-conditions.lesson").then(
         (module) => module.pythonConditionsLesson,
@@ -95,6 +148,16 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Цикл while",
+      s2: "Счётчик и накопитель",
+      s3: "Как цикл заканчивается",
+      s4: "Цифры числа",
+      s5: "break и continue",
+      s6: "Первая степень",
+      s7: "Сквозная задача",
+    },
     load: () =>
       import("./python-while.lesson").then(
         (module) => module.pythonWhileLesson,
@@ -109,6 +172,17 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Цикл for",
+      s2: "range",
+      s3: "Переменная цикла",
+      s4: "Вложенные циклы",
+      s5: "Первое подходящее",
+      s6: "Шаг range",
+      "s6-skvoznaya": "Сквозная задача",
+      s7: "Три способа порядка строк",
+    },
     load: () =>
       import("./python-for-range.lesson").then(
         (module) => module.pythonForRangeLesson,
@@ -123,6 +197,16 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Длина и индексы",
+      s2: "Срезы",
+      s3: "Неизменяемость",
+      "s3-perebor": "Перебор и сборка строки",
+      s4: "Методы строк",
+      s5: "count без перекрытий",
+      s6: "Спецсимволы и Unicode",
+    },
     load: () =>
       import("./python-strings.lesson").then(
         (module) => module.pythonStringsLesson,
@@ -137,6 +221,16 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Список",
+      s2: "Обход списка",
+      s3: "Два имени — один список",
+      s4: "Копия и вложенные списки",
+      s5: "split и join",
+      s6: "Новый список",
+      s7: "Сквозная задача",
+    },
     load: () =>
       import("./python-lists.lesson").then(
         (module) => module.pythonListsLesson,
@@ -151,6 +245,13 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Кортеж",
+      s2: "Распаковка",
+      s3: "Пары в for",
+      s4: "enumerate и zip",
+    },
     load: () =>
       import("./python-tuples.lesson").then(
         (module) => module.pythonTuplesLesson,
@@ -164,6 +265,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Словарь",
+      s2: "Какие бывают ключи",
+      s3: "Обход словаря",
+      s4: "Частотная таблица",
+      s5: "Самое частое значение",
+    },
     load: () =>
       import("./python-dictionaries.lesson").then(
         (module) => module.pythonDictionariesLesson,
@@ -178,6 +287,13 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Множество",
+      s2: "Операции над множествами",
+      s3: "Выбор структуры",
+      s4: "Общие элементы",
+    },
     load: () =>
       import("./python-sets.lesson").then((module) => module.pythonSetsLesson),
   },
@@ -190,6 +306,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Включение",
+      s2: "Фильтр и условное выражение",
+      s3: "Несколько for",
+      s4: "sum, min, max, all, any",
+      s5: "Числа из строки",
+      s6: "Модуль целиком",
+    },
     load: () =>
       import("./python-comprehensions.lesson").then(
         (module) => module.pythonComprehensionsLesson,
@@ -204,6 +329,13 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Функция",
+      s2: "return и print",
+      s3: "Локальные имена",
+      s4: "Параметр и объект",
+    },
     load: () =>
       import("./python-functions.lesson").then(
         (module) => module.pythonFunctionsLesson,
@@ -218,6 +350,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Значения по умолчанию",
+      s2: "Несколько результатов",
+      s3: "Функция как значение",
+      s4: "Договорённость функции",
+      s5: "return после цикла",
+      "s6-skvoznaya": "Сквозная задача",
+    },
     load: () =>
       import("./python-arguments.lesson").then(
         (module) => module.pythonArgumentsLesson,
@@ -232,6 +373,13 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Модули и import",
+      s2: "Свой модуль",
+      s3: "Сторонние пакеты",
+      s4: "Деление программы",
+    },
     load: () =>
       import("./python-program-parts.lesson").then(
         (module) => module.pythonProgramPartsLesson,
@@ -246,6 +394,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "sorted и sort",
+      s2: "Ключ сортировки",
+      s3: "Несколько критериев",
+      s4: "Устойчивость и max",
+      s5: "Жадный выбор",
+    },
     load: () =>
       import("./python-sorting-search.lesson").then(
         (module) => module.pythonSortingSearchLesson,
@@ -260,6 +416,13 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Рекурсия",
+      s2: "Стек вызовов",
+      s3: "Мемоизация",
+      s4: "Модель вызова",
+    },
     load: () =>
       import("./python-recursion.lesson").then(
         (module) => module.pythonRecursionLesson,
@@ -274,6 +437,16 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Открыть файл",
+      s2: "Целиком или построчно",
+      s3: "Заголовок файла",
+      s4: "Запись в файл",
+      s5: "pathlib",
+      s6: "CSV и JSON",
+      s7: "Нет подходящего элемента",
+    },
     load: () =>
       import("./python-files.lesson").then(
         (module) => module.pythonFilesLesson,
@@ -288,6 +461,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "try и except",
+      s2: "raise",
+      s3: "Отладка",
+      s4: "assert",
+      s5: "Проверочные примеры",
+    },
     load: () =>
       import("./python-exceptions.lesson").then(
         (module) => module.pythonExceptionsLesson,
@@ -302,6 +483,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Что выдаёт for",
+      s2: "Итератор",
+      s3: "map и filter",
+      s4: "Генераторное выражение",
+      s5: "yield",
+    },
     load: () =>
       import("./python-iterators-generators.lesson").then(
         (module) => module.pythonIteratorsGeneratorsLesson,
@@ -316,6 +505,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Обзор библиотеки",
+      s2: "Counter и defaultdict",
+      s3: "deque",
+      s4: "Fraction и Decimal",
+      s5: "product и перебор",
+      s6: "Перестановки и сочетания",
+    },
     load: () =>
       import("./python-standard-library.lesson").then(
         (module) => module.pythonStandardLibraryLesson,
@@ -330,6 +528,13 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Системы счисления",
+      s2: "Битовые операции",
+      s3: "Маски fnmatch",
+      s4: "Регулярные выражения",
+    },
     load: () =>
       import("./python-notation-patterns.lesson").then(
         (module) => module.pythonNotationPatternsLesson,
@@ -344,6 +549,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Временная сложность",
+      s2: "Подсчёт шагов",
+      s3: "Стоимость операций",
+      s4: "Память",
+      s5: "Измерение времени",
+    },
     load: () =>
       import("./python-cost.lesson").then((module) => module.pythonCostLesson),
   },
@@ -356,6 +569,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Договорённость",
+      s2: "Чтение файла",
+      s3: "Вычисление и запуск",
+      s4: "Проверка программы",
+      s5: "Развитие программы",
+    },
     load: () =>
       import("./python-independent-program.lesson").then(
         (module) => module.pythonIndependentProgramLesson,
@@ -370,6 +591,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Одна задача — весь курс",
+      s2: "Карта навыков",
+      s3: "Новая задача",
+      s4: "Частые ошибки",
+      s5: "Куда дальше",
+    },
     load: () =>
       import("./python-practice.lesson").then(
         (module) => module.pythonPracticeLesson,
@@ -385,6 +614,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "free",
     level: "advanced",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Класс и экземпляр",
+      s2: "self и атрибуты",
+      s3: "Атрибут класса",
+      s4: "Инкапсуляция и property",
+      s5: "Наследование и композиция",
+      s6: "Специальные методы и dataclass",
+    },
     load: () =>
       import("./python-classes.lesson").then(
         (module) => module.pythonClassesLesson,
@@ -400,6 +638,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "free",
     level: "advanced",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Замыкания",
+      s2: "Декораторы",
+      s3: "Контекстные менеджеры",
+      s4: "match",
+      s5: "Текст и байты",
+      s6: "Асинхронность",
+    },
     load: () =>
       import("./python-advanced-features.lesson").then(
         (module) => module.pythonAdvancedFeaturesLesson,
@@ -415,6 +662,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "free",
     level: "advanced",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Читаемость",
+      s2: "Аннотации типов",
+      s3: "Модульные тесты",
+      s4: "Медленный эталон",
+      s5: "Проверка свойств",
+    },
     load: () =>
       import("./python-testing.lesson").then(
         (module) => module.pythonTestingLesson,
@@ -429,6 +684,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      "s0-okno": "Программа и окно",
+      s1: "Книга, лист, ячейка",
+      s2: "Адрес ячейки",
+      s3: "Диапазон",
+      s4: "Запись и поле",
+      s5: "Таблица-поле",
+    },
     load: () =>
       import("./excel-sheet.lesson").then((module) => module.excelSheetLesson),
   },
@@ -441,6 +705,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Ввод и исправление",
+      s2: "Большой диапазон",
+      s3: "XLSX и CSV",
+      s4: "Разделитель и запятая",
+      s5: "Рабочая копия",
+    },
     load: () =>
       import("./excel-input-files.lesson").then(
         (module) => module.excelInputFilesLesson,
@@ -455,6 +727,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Число и текст",
+      s2: "Значение и формат",
+      s3: "Пустая ячейка и ноль",
+      s4: "Логическое значение и дата",
+      s5: "Точность",
+    },
     load: () =>
       import("./excel-cell-values.lesson").then(
         (module) => module.excelCellValuesLesson,
@@ -469,6 +749,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Формула и результат",
+      s2: "Знаки действий",
+      s3: "Порядок действий",
+      s4: "Ошибки в формуле",
+      s5: "Стоимость и итог",
+    },
     load: () =>
       import("./excel-first-formulas.lesson").then(
         (module) => module.excelFirstFormulasLesson,
@@ -483,6 +771,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Относительная ссылка",
+      s2: "Заполнение столбца",
+      s3: "Абсолютная ссылка",
+      s4: "Четыре вида ссылок",
+      s5: "Смешанные ссылки",
+      s6: "Два вопроса к ссылке",
+    },
     load: () =>
       import("./excel-references.lesson").then(
         (module) => module.excelReferencesLesson,
@@ -497,6 +794,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     status: "published",
     accessTier: "free",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Как записать функцию",
+      s2: "СУММ и счётчики",
+      s3: "СРЗНАЧ",
+      s4: "Среднее средних",
+      s5: "МАКС, МИН, НАИБОЛЬШИЙ",
+      s6: "Строка или столбец",
+    },
     load: () =>
       import("./excel-range-functions.lesson").then(
         (module) => module.excelRangeFunctionsLesson,
@@ -512,6 +818,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 5 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Знаки сравнения",
+      s2: "И, ИЛИ, НЕ",
+      s3: "ЕСЛИ и признак",
+      s4: "Условие по столбцам",
+      s5: "Защита деления",
+    },
     load: () =>
       import("./excel-conditions.lesson").then(
         (module) => module.excelConditionsLesson,
@@ -527,6 +841,13 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 5 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Проценты",
+      s2: "Округление",
+      s3: "Число коробок",
+      s4: "Остаток",
+    },
     load: () =>
       import("./excel-numbers.lesson").then(
         (module) => module.excelNumbersLesson,
@@ -542,6 +863,16 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 5 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "СЧЁТЕСЛИ",
+      s2: "Критерий из ячейки",
+      s3: "СЧЁТЕСЛИМН",
+      s4: "СУММЕСЛИ",
+      s5: "«Или» без двойного счёта",
+      s6: "Частоты в строке",
+      s7: "Повторы и одиночные",
+    },
     load: () =>
       import("./excel-conditional-count.lesson").then(
         (module) => module.excelConditionalCountLesson,
@@ -556,6 +887,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 6 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Одинаковые на вид значения",
+      s2: "Части текста",
+      s3: "Склейка текста",
+      s4: "ДАТА и её части",
+      s5: "Период",
+    },
     load: () =>
       import("./excel-text-dates.lesson").then(
         (module) => module.excelTextDatesLesson,
@@ -571,6 +910,12 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 6 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Сортировка",
+      s2: "Фильтр",
+      s3: "Сумма видимых строк",
+    },
     load: () =>
       import("./excel-sort-filter.lesson").then(
         (module) => module.excelSortFilterLesson,
@@ -586,6 +931,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 5 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Справочник и ключ",
+      s2: "ВПР",
+      s3: "ИНДЕКС и ПОИСКПОЗ",
+      s4: "Ошибка #Н/Д",
+      s5: "Поиск и условная сумма",
+    },
     load: () =>
       import("./excel-lookup.lesson").then(
         (module) => module.excelLookupLesson,
@@ -601,6 +954,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 5 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Накопленная сумма",
+      s2: "Соседние пары",
+      s3: "Таблица из таблицы",
+      s4: "Порядок пересчёта",
+      s5: "Перебор вариантов",
+    },
     load: () =>
       import("./excel-neighbour-cells.lesson").then(
         (module) => module.excelNeighbourCellsLesson,
@@ -616,6 +977,15 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 5 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Один объект — одна строка",
+      s2: "Единица ответа",
+      s3: "Проверка на малом наборе",
+      s4: "Сообщения об ошибках",
+      s5: "Ошибки без сообщения",
+      s6: "Таблица покупок",
+    },
     load: () =>
       import("./excel-from-task-to-table.lesson").then(
         (module) => module.excelFromTaskToTableLesson,
@@ -631,6 +1001,14 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     accessTier: "paid",
     paid: { selfCheck: 5 },
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "Одна таблица — весь курс",
+      s2: "Карта навыков",
+      s3: "Новая задача",
+      s4: "Частые ошибки",
+      s5: "Куда дальше",
+    },
     load: () =>
       import("./excel-summary.lesson").then(
         (module) => module.excelSummaryLesson,
@@ -647,6 +1025,13 @@ export const courseLessonOutlines: readonly CourseTypes.LessonOutline[] = [
     paid: { selfCheck: 5 },
     level: "advanced",
     masteryThreshold: 0.8,
+    sectionLabels: {
+      intro: "Вступление",
+      s1: "«Таблица» Excel",
+      s2: "Условное форматирование",
+      s3: "Сводная таблица",
+      s4: "Диаграммы",
+    },
     load: () =>
       import("./excel-tables-pivots.lesson").then(
         (module) => module.excelTablesPivotsLesson,

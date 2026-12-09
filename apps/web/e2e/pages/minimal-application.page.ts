@@ -4,37 +4,19 @@ import {
   courseLessonPublications,
   coursePublications,
 } from "../../src/entities/course/content/course-publication.mjs";
+import { topicOutlines } from "../../src/entities/lesson/content/topic-outlines.gen";
 import { lessonPublications } from "../../src/shared/config/lesson-publication.mjs";
 import { expectNoHorizontalOverflow } from "./layout.assertions";
 
-/** First subtopic per published topic; mirrors `subtopicFacts` in `topic-catalog.ts`. */
-const firstTopicSubtopicByRouteSlug: Readonly<Record<string, string>> = {
-  "1-analiz-informacionnyh-modelej": "graf-i-tablica",
-  "2-tablicy-istinnosti": "logicheskie-operacii",
-  "3-svyazannye-tablicy": "tablicy-i-klyuchi",
-  "4-kodirovanie-i-uslovie-fano": "kod-i-uslovie-fano",
-  "5-preobrazovanie-zapisey-chisel": "chislo-i-zapis",
-  "6-prostejshie-algoritmy-dlya-ispolnitelej": "sostoyanie-i-komandy",
-  "7-izobrazheniya-zvuk-tekst": "bity-i-kody",
-  "8-perebor-slov": "slova-i-umnozhenie",
-  "9-obrabotka-tablicy-chisel": "stroka-i-uslovie",
-  "10-ip-adresa-i-maski": "adres-i-maska",
-  "11-paroli-i-zapisi": "parol-v-bajtah",
-  "12-ispolnenie-algoritma-dlya-ispolnitelya": "lenta-i-komanda",
-  "13-analiz-hoda-ispolneniya-algoritma": "komandy-i-derevo",
-  "14-sistemy-schisleniya": "zapis-i-znachenie",
-  "15-zakony-matematicheskoj-logiki": "formula-i-parametr",
-  "16-rekursiya": "funktsiya-cherez-sebya",
-  "17-chislovye-posledovatelnosti": "chisla-i-proverki",
-  "18-robot-sborshchik-monet": "luchshaya-summa-do-kletki",
-  "19-21-vyigryshnaya-strategiya": "igra-i-strategiya",
-  "22-mnogoprocessornye-sistemy": "processy-i-raspisanie",
-  "23-analiz-grafov": "graf-i-put",
-  "24-obrabotka-simvolnyh-strok": "stroka-i-cepochka",
-  "25-deliteli-i-maski": "perebor-i-proverki",
-  "26-sortirovka-i-otbor": "zapisi-i-rejting",
-  "27-analiz-dannyh-i-klasterizatsiya": "tochki-i-rasstoyaniya",
-};
+/** First subtopic per published topic; derived from generated `topicOutlines` (Change 245). */
+const firstTopicSubtopicByRouteSlug: Readonly<Record<string, string>> =
+  Object.fromEntries(
+    topicOutlines.flatMap((outline) =>
+      outline.subtopics[0]
+        ? [[outline.routeSlug, outline.subtopics[0].slug] as const]
+        : [],
+    ),
+  );
 
 /** A course lesson lives under the course whose module plan lists it. */
 function courseLessonRoute(lesson: { id: string; routeSlug: string }): string {

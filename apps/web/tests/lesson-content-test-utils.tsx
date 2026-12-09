@@ -1,5 +1,4 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect } from "vitest";
 import { findTopicOutline, topicOutlines } from "~/entities/lesson";
 import type { LessonContent } from "~/entities/lesson";
 import type { LessonMediaTypes } from "~/shared/components/learning-content";
@@ -16,21 +15,6 @@ export function renderAuthoredLessonContent(
     </div>,
   );
   return container;
-}
-
-export function codeFromBlock(container: HTMLElement, label: string) {
-  const block = [...container.querySelectorAll('[role="group"]')].find(
-    (element) => element.getAttribute("aria-label") === label,
-  );
-  expect(block, `Code block: ${label}`).toBeDefined();
-  const lines = [...block!.querySelectorAll("pre > code > span")];
-  expect(lines.length, `Code lines: ${label}`).toBeGreaterThan(0);
-  return lines
-    .map(
-      (line) =>
-        line.lastElementChild?.textContent?.replace(/\u00a0/gu, "") ?? "",
-    )
-    .join("\n");
 }
 
 type Manifest = { lessonMedia: Record<string, LessonMediaTypes.Generated> };
