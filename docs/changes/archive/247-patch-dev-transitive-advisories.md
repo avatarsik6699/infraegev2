@@ -9,7 +9,7 @@
 | Change | `247` |
 | Slug | `patch-dev-transitive-advisories` |
 | Title | Patch transitive dev-tooling advisories (`cross-spawn`, `ws`) for Release Gate |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/247-patch-dev-transitive-advisories` |
 
 ---
@@ -54,7 +54,7 @@ All overrides target dev-tooling-only packages (`eslint`, `@lhci/cli`); none shi
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Release Gate pre-push (`security-gate.sh pre-push` + `changed-dependencies`) runs immediately after shipping to `main`.
