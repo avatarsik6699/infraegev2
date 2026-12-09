@@ -9,7 +9,7 @@
 | Change | `248` |
 | Slug | `refresh-base-images-and-dnspython` |
 | Title | Refresh pinned production base images and upgrade `dnspython` for Trivy image gate |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/248-refresh-base-images-and-dnspython` |
 
 ---
@@ -58,7 +58,7 @@ Production Docker images keep exact `@sha256:` pinned base images, non-root runt
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Local `scripts/image-gate.sh` + `security-gate.sh pre-push` + `changed-dependencies` before pushing to `origin/main`.
