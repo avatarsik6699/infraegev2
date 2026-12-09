@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # apps/web keeps a Node runtime for TanStack Start/Nitro routing and future server boundaries.
-FROM node:22.23.3-slim@sha256:3ed98443660ff48413b5af19ecefce3b9d50845a901a43420d47cc63a9fddbe9 AS development
+FROM node:22.23.5-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS development
 RUN corepack enable
 WORKDIR /repo
 RUN chown node:node /repo
@@ -19,7 +19,7 @@ RUN pnpm install --frozen-lockfile --offline
 # wait out the full per-service timeout before force-killing the orphaned vite process.
 CMD ["pnpm", "--filter", "web", "exec", "vite", "dev", "--host", "0.0.0.0", "--port", "3000", "--strictPort"]
 
-FROM node:22.23.3-slim@sha256:3ed98443660ff48413b5af19ecefce3b9d50845a901a43420d47cc63a9fddbe9 AS builder
+FROM node:22.23.5-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS builder
 RUN corepack enable
 WORKDIR /repo
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
@@ -33,13 +33,26 @@ COPY content/legal content/legal
 RUN pnpm install --frozen-lockfile --offline
 RUN pnpm --filter web build
 
-FROM node:22.23.3-slim@sha256:3ed98443660ff48413b5af19ecefce3b9d50845a901a43420d47cc63a9fddbe9
+FROM node:22.23.5-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
 WORKDIR /repo
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade \
-        liblzma5=5.4.1-1+deb12u2 \
-        libpcre2-8-0=10.42-1+deb12u2 \
-        perl-base=5.36.0-7+deb12u4 \
+        bsdutils=1:2.38.1-5+deb12u4 \
+        libblkid1=2.38.1-5+deb12u4 \
+        libc-bin=2.36-9+deb12u15 \
+        libc6=2.36-9+deb12u15 \
+        libmount1=2.38.1-5+deb12u4 \
+        libpam-modules=1.5.2-6+deb12u3 \
+        libpam-modules-bin=1.5.2-6+deb12u3 \
+        libpam-runtime=1.5.2-6+deb12u3 \
+        libpam0g=1.5.2-6+deb12u3 \
+        libsmartcols1=2.38.1-5+deb12u4 \
+        libuuid1=2.38.1-5+deb12u4 \
+        libzstd1=1.5.4+dfsg2-5+deb12u1 \
+        mount=2.38.1-5+deb12u4 \
+        util-linux=2.38.1-5+deb12u4 \
+        util-linux-extra=2.38.1-5+deb12u4 \
+        zlib1g=1:1.2.13.dfsg-1+deb12u1 \
     && rm -rf /var/lib/apt/lists/*
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /root/.npm
 COPY --from=builder --chown=node:node /repo/apps/web/.output ./apps/web/.output

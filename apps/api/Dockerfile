@@ -1,26 +1,15 @@
 # syntax=docker/dockerfile:1
 
-FROM python:3.12-slim@sha256:7a8b475003c4fe15a2cd4e55e5cfc2f3560bdc9333d624f24cdd6d4340fd7a17
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade \
-        bsdutils=1:2.41.5-0+deb13u1 \
-        gzip=1.13-1+deb13u1 \
-        libblkid1=2.41.5-0+deb13u1 \
-        liblastlog2-2=2.41.5-0+deb13u1 \
-        liblzma5=5.8.1-1+deb13u2 \
-        libmount1=2.41.5-0+deb13u1 \
-        libpcre2-8-0=10.46-1~deb13u3 \
-        libsmartcols1=2.41.5-0+deb13u1 \
+        libc-bin=2.41-12+deb13u6 \
+        libc6=2.41-12+deb13u6 \
         libssl3t64=3.5.10-1~deb13u1 \
-        libsqlite3-0=3.46.1-7+deb13u2 \
-        libuuid1=2.41.5-0+deb13u1 \
-        login=1:4.16.0-2+really2.41.5-0+deb13u1 \
-        mount=2.41.5-0+deb13u1 \
+        libzstd1=1.5.7+dfsg-1+deb13u1 \
         openssl=3.5.10-1~deb13u1 \
         openssl-provider-legacy=3.5.10-1~deb13u1 \
-        perl-base=5.40.1-6+deb13u1 \
-        util-linux=2.41.5-0+deb13u1 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=ghcr.io/astral-sh/uv:0.12.3@sha256:2d890623d310b57771ce840f0da5eed5fc6d657da05ffaa45d82797b53fa3abc /uv /uvx /bin/
