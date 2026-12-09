@@ -50,8 +50,9 @@ export const FoundationPage: React.FC = () => (
           и решить самому
         </Typography.Title>
         <Typography.Text variant="lead" className={styles.heroLead}>
-          Разборы всех 27 заданий ЕГЭ-2027, мини-курсы по Python и Excel и банк
-          задач с мгновенной проверкой. Начать можно без регистрации.
+          Понятная теория по Python, Excel и всем 27 заданиям ЕГЭ-2027.
+          Разобранные примеры и задачи с мгновенной проверкой. Начать можно уже
+          сейчас — без регистрации и смс.
         </Typography.Text>
         <div className={styles.heroActions}>
           <ActionLink presentation="button" hierarchy="primary" to="/ege">
@@ -76,8 +77,8 @@ export const FoundationPage: React.FC = () => (
             Выберите путь
           </Typography.Title>
           <Typography.Text className={styles.sectionLead}>
-            Разберите теорию, освойте Python и Excel с нуля или сразу переходите
-            к задачам.
+            Читайте теорию по порядку, начните с Python и Excel или сразу
+            открывайте задачи.
           </Typography.Text>
           <ul className={styles.paths}>
             <li className={styles.path} data-tone="sage">
@@ -91,8 +92,8 @@ export const FoundationPage: React.FC = () => (
                 Все задания ЕГЭ-2027 по порядку
               </Typography.Text>
               <Typography.Text className={styles.pathDescription}>
-                Пошаговые схемы, разборы типовых ловушек и встроенная практика
-                по каждому номеру.
+                Схемы, примеры решений и задачи с проверкой по каждому номеру
+                экзамена.
               </Typography.Text>
               <div className={styles.pathFoot}>
                 <span className={styles.cardFacts}>
@@ -123,8 +124,8 @@ export const FoundationPage: React.FC = () => (
                   Курс с нуля, опыт не нужен
                 </Typography.Text>
                 <Typography.Text className={styles.pathDescription}>
-                  Пошаговый код, интерактивный разбор строк и задачи под формат
-                  ЕГЭ. Курс открыт бесплатно.
+                  Код с объяснением каждой строки, живые примеры и задачи под
+                  формат ЕГЭ. Весь курс бесплатный.
                 </Typography.Text>
                 <div className={styles.pathFoot}>
                   <span className={styles.cardFacts}>
@@ -285,9 +286,9 @@ export const FoundationPage: React.FC = () => (
               Попробуйте прямо сейчас
             </Typography.Title>
             <Typography.Text>
-              Так решается каждое задание в банке: введите ответ, нажмите
-              «Проверить» и сразу увидите результат. Проверить ответ можно без
-              входа, а бесплатный аккаунт сохраняет прогресс по темам.
+              Введите ответ, нажмите «Проверить» и сразу увидите результат.
+              Решать можно без входа, а с бесплатным аккаунтом сохранится
+              история решённых задач.
             </Typography.Text>
             <ActionLink hierarchy="text" to="/practice">
               Открыть банк задач

@@ -102,6 +102,7 @@ describe("conversion and site copy (Change 255)", () => {
     expect(facts.textContent).toContain("25 тем ЕГЭ-2027");
     expect(facts.textContent).toContain("Python и Excel");
     expect(facts.textContent).toContain("Банк задач с проверкой");
+    expect(screen.getByText(/без регистрации и смс/u)).toBeTruthy();
     expect(
       screen.getByRole("link", { name: "Открыть банк задач" }),
     ).toBeTruthy();

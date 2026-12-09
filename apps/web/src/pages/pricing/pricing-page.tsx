@@ -65,7 +65,7 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
               <span className={styles.highlight}>одним доступом</span>
             </>
           }
-          lead={`Курс Python, первые уроки Excel, банк задач и ${russianCount.of(scope.freeTopicCount, topicForms)} ЕГЭ открыты бесплатно. Полный доступ открывает сложные подтемы, итоговую практику по всем 25 темам и весь курс Excel.`}
+          lead={`Курс Python, первые уроки Excel, ${russianCount.of(scope.freeTopicCount, topicForms)} ЕГЭ и весь банк задач бесплатны. Полный доступ добавляет сложные подтемы, итоговую практику по всем 25 темам и остальную часть курса Excel.`}
           aside={<MascotScene scene="pricing" className={styles.scene} />}
         />
         <PageContainer component="div" className={styles.content}>
@@ -98,8 +98,8 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
                 </Typography.Text>
               </div>
               <Typography.Text className={styles.desc}>
-                Полноценный старт: базовая теория, курс Python и весь банк задач
-                без оплаты.
+                Базовая теория, курс Python и весь банк задач, чтобы спокойно
+                начать и посмотреть, как всё устроено.
               </Typography.Text>
               <div className={styles.amount}>
                 <span className={styles.now}>0&nbsp;₽</span>
@@ -174,8 +174,8 @@ export const PricingPage: React.FC<PricingPageTypes.Props> = (props) => {
                   </Typography.Text>
                 </div>
                 <Typography.Text className={styles.desc}>
-                  Весь учебный сезон до экзамена: почти вдвое дешевле помесячной
-                  оплаты.
+                  Хватит до самого экзамена, и выходит почти вдвое дешевле
+                  помесячной оплаты.
                 </Typography.Text>
                 <div className={styles.amount}>
                   <span className={styles.now}>

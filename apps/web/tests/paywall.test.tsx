@@ -125,7 +125,7 @@ describe("paywall (Change 192)", () => {
       name: "Откройте доступ к сложным задачам",
     });
     expect(gate.textContent).toContain(
-      "сложных прототипов и итоговую практику задания 25",
+      "сложных вариантов и итоговая практика задания 25",
     );
     expect(gate.textContent).toContain(
       `от ${billingFormat.rub(24575)} в месяцпри оплате за год`,

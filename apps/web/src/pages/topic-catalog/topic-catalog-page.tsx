@@ -28,7 +28,7 @@ export const TopicCatalogPage: React.FC = () => {
         <PageHead
           title="Темы ЕГЭ"
           titleId="exam-map-heading"
-          lead="Все 25 тем и 27 заданий по актуальной спецификации ФИПИ ЕГЭ-2027. Выберите целевой балл, чтобы сфокусироваться на нужных номерах."
+          lead="Все 25 тем и 27 заданий по КИМ ФИПИ ЕГЭ-2027. Выберите целевой балл, и карта подсветит нужные номера."
           meta={
             <>
               <div className={styles.summary} data-topic-summary>

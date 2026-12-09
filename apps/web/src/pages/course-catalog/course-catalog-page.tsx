@@ -30,7 +30,7 @@ export const CourseCatalogPage: React.FC<CourseCatalogPageTypes.Props> = (
         <PageHead
           title="Мини-курсы"
           titleId="course-catalog-heading"
-          lead="Практические курсы по Python и Excel с нуля: освоите инструменты, на которых строится больше половины заданий ЕГЭ."
+          lead="Курсы по Python и Excel с нуля. Освоите инструменты, без которых не решить больше половины заданий ЕГЭ."
           meta={
             <div className={styles.summary} data-course-summary>
               <span>

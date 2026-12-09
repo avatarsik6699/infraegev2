@@ -76,8 +76,8 @@ export const CheckoutPage: React.FC<CheckoutPageTypes.Props> = (props) => {
     body = (
       <div className={styles.guest} data-checkout-guest>
         <Typography.Text>
-          Доступ привязывается к аккаунту: войдите через почту, Яндекс ID или VK
-          ID — и мы сразу вернём вас к оплате.
+          Доступ привязывается к вашему аккаунту. Войдите по почте, через Яндекс
+          ID или VK ID, и мы сразу вернём вас сюда.
         </Typography.Text>
         <div className={styles.actions}>
           <ActionLink

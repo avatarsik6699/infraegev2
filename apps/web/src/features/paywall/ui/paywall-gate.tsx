@@ -100,9 +100,9 @@ export const PaywallGate: React.FC<Props> = (props) => {
               Создайте аккаунт, чтобы продолжить
             </Typography.Title>
             <Typography.Text className={styles.why}>
-              Вход бесплатный через почту, Яндекс ID или VK ID. В аккаунте
-              сохраняется прогресс по темам, а доступ к закрытым урокам можно
-              оформить в любой момент.
+              Регистрация бесплатная (почта, Яндекс ID или VK ID): сохранится
+              прогресс по темам, а полный доступ можно оформить потом, если
+              понадобится.
             </Typography.Text>
           </div>
           <MascotScene scene="paywall-guest" className={styles.scene} />
