@@ -100,13 +100,14 @@ for (const path of sourceFiles(WEB_SOURCE_DIR)) {
   }
 }
 
-// Change 192: the approved free/paid matrix (SPEC §2.2). Free topics: tasks 1–11, 14
-// and 16; elsewhere a prefix of about a third of the subtopics is free, advanced
-// subtopics and «Практика и итог» are paid. Python is free; Excel lessons 1–6 are free.
+// Change 192 / 250: the approved free/paid matrix (SPEC §2.2). Free topics: tasks 1–11, 13, 14
+// and 16 (networks stays free after moving 10 -> 13); elsewhere a prefix of about a third of
+// the subtopics is free, advanced subtopics and «Практика и итог» are paid. Python is free;
+// Excel lessons 1–6 are free.
 const registry = JSON.parse(
   readFileSync(join(REPO_ROOT, "apps/api/practice-registry.json"), "utf8"),
 );
-const FREE_TASKS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 16]);
+const FREE_TASKS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16]);
 const FREE_COURSE_LESSONS = { python: Infinity, excel: 6 };
 for (const material of registry.materials) {
   if (material.kind === "topic") {

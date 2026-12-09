@@ -43,15 +43,6 @@ export const numberSequencesLessonPublication: Readonly<{
   status: "published";
 }>;
 
-export const graphAnalysisLessonPublication: Readonly<{
-  id: "graph-analysis";
-  routeSlug: "23-analiz-grafov";
-  taskNumbers: readonly [23];
-  title: "Анализ графов";
-  summary: "Граф из файла, кратчайший путь в ациклическом графе рекурсией с запоминанием, обязательные и запрещённые вершины.";
-  status: "published";
-}>;
-
 export const stringProcessingLessonPublication: Readonly<{
   id: "string-processing";
   routeSlug: "24-obrabotka-simvolnyh-strok";
@@ -144,8 +135,8 @@ export const wordEnumerationLessonPublication: Readonly<{
 
 export const networksLessonPublication: Readonly<{
   id: "networks";
-  routeSlug: "10-ip-adresa-i-maski";
-  taskNumbers: readonly [10];
+  routeSlug: "13-ip-adresa-i-maski";
+  taskNumbers: readonly [13];
   title: "Маска подсети";
   summary: string;
   status: "published";
@@ -207,8 +198,8 @@ export const executorsLessonPublication: Readonly<{
 
 export const branchingAndEnumerationLessonPublication: Readonly<{
   id: "branching-and-enumeration";
-  routeSlug: "13-analiz-hoda-ispolneniya-algoritma";
-  taskNumbers: readonly [13];
+  routeSlug: "23-analiz-hoda-ispolneniya-algoritma";
+  taskNumbers: readonly [23];
   title: "Анализ хода исполнения алгоритма";
   summary: string;
   status: "published";

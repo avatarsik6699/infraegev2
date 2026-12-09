@@ -10,14 +10,14 @@ const levelOf = (task: number): Level => {
 };
 
 /**
- * Change 185 (F34): level, approximate minutes and points of each task after
- * the generalised plan in the FIPI project specification of the 2027 KIM —
- * the same dated source as the catalog (SPEC §3). Tasks 26 and 27 give two
- * points; the minutes add up to the exam's 235.
+ * Change 185 (F34) / Change 250: level, approximate minutes and points of each
+ * task after the generalised plan in the approved FIPI 2027 KIM specification
+ * (12.11.2026) — the same dated source as the catalog (SPEC §3). Tasks 26 and
+ * 27 give two points; the minutes add up to the exam's 235.
  */
 const minutes: readonly number[] = [
-  3, 3, 3, 2, 4, 4, 5, 4, 6, 3, 3, 6, 7, 3, 3, 5, 13, 8, 5, 7, 10, 7, 12, 18,
-  20, 35, 36,
+  3, 3, 3, 2, 4, 4, 5, 4, 6, 3, 3, 6, 3, 3, 3, 5, 14, 8, 6, 8, 11, 7, 8, 18, 20,
+  35, 40,
 ];
 const taskNumbers = Array.from({ length: 27 }, (_, index) => index + 1);
 const points = (task: number) => (task >= 26 ? 2 : 1);

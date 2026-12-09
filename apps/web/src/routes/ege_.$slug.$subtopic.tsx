@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { use } from "react";
 import {
   findSubtopic,
@@ -15,11 +15,22 @@ import {
   type AccessTypes,
 } from "~/entities/access";
 import { getOffer } from "~/entities/billing";
+import { legacyTopicRouteSlugs } from "~/shared/config/legacy-routes";
 import { lazyValue } from "~/shared/lib/lazy-value";
 import { paidContent } from "~/shared/lib/paid-content";
 import { pageHead } from "~/shared/lib/seo";
 
 export const Route = createFileRoute("/ege_/$slug/$subtopic")({
+  beforeLoad: ({ params, location }) => {
+    const renamed = legacyTopicRouteSlugs[params.slug];
+    if (renamed)
+      throw redirect({
+        to: "/ege/$slug/$subtopic",
+        params: { slug: renamed, subtopic: params.subtopic },
+        hash: location.hash || undefined,
+        statusCode: 301,
+      });
+  },
   loader: async ({
     params,
   }: {

@@ -52,6 +52,14 @@ describe("site discovery sitemaps (Change 249)", () => {
     );
     expect(body).toContain(`${siteConfig.origin}/pricing</loc>`);
     expect(body).toContain(`${siteConfig.origin}/oferta</loc>`);
+    expect(body).toContain(
+      `${siteConfig.origin}/ege/13-ip-adresa-i-maski/adres-i-maska</loc>`,
+    );
+    expect(body).toContain(
+      `${siteConfig.origin}/ege/23-analiz-hoda-ispolneniya-algoritma/komandy-i-derevo</loc>`,
+    );
+    expect(body).not.toContain("/ege/23-analiz-grafov");
+    expect(body).not.toContain("/ege/10-ip-adresa-i-maski");
   });
 
   it("redirects legacy numeric practice sitemap paths 301 to .xml and serves .xml partitions", async () => {

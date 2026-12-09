@@ -47,8 +47,6 @@ type AppFixtures = {
   noJavaScriptNumberSequencesLessonPage: TopicLessonPage;
   stringProcessingLessonPage: TopicLessonPage;
   noJavaScriptStringProcessingLessonPage: TopicLessonPage;
-  graphAnalysisLessonPage: TopicLessonPage;
-  noJavaScriptGraphAnalysisLessonPage: TopicLessonPage;
   divisorsAndMasksLessonPage: TopicLessonPage;
   noJavaScriptDivisorsAndMasksLessonPage: TopicLessonPage;
   arrayProcessingLessonPage: TopicLessonPage;
@@ -84,14 +82,6 @@ const stringProcessingLessonConfig = {
   masteryTaskCount: 54,
   diagramCount: 7,
   downloadCount: 5,
-};
-
-const graphAnalysisLessonConfig = {
-  route: "/ege/23-analiz-grafov/put-do-celi",
-  title: "Анализ графов",
-  taskNumber: 23,
-  taskCount: 5,
-  masteryTaskCount: 32,
 };
 
 const divisorsAndMasksLessonConfig = {
@@ -304,9 +294,6 @@ export const test = base.extend<AppFixtures>({
   stringProcessingLessonPage: async ({ page }, use) => {
     await use(new TopicLessonPage(page, stringProcessingLessonConfig));
   },
-  graphAnalysisLessonPage: async ({ page }, use) => {
-    await use(new TopicLessonPage(page, graphAnalysisLessonConfig));
-  },
   divisorsAndMasksLessonPage: async ({ page }, use) => {
     await use(new TopicLessonPage(page, divisorsAndMasksLessonConfig));
   },
@@ -341,14 +328,6 @@ export const test = base.extend<AppFixtures>({
       baseURL,
       use,
       stringProcessingLessonConfig,
-    );
-  },
-  noJavaScriptGraphAnalysisLessonPage: async ({ baseURL, browser }, use) => {
-    await useNoJavaScriptTopicLesson(
-      browser,
-      baseURL,
-      use,
-      graphAnalysisLessonConfig,
     );
   },
   noJavaScriptDivisorsAndMasksLessonPage: async ({ baseURL, browser }, use) => {

@@ -334,29 +334,66 @@ export const TOPICS = {
     line(g, rectPts(68, 66, 32, 20), r, 3, 0.3, ORANGE);
   },
 
-  // 10. Networks: a router and the computers of one subnet.
+  // 10. Text search: a document page with a highlighted match under a magnifier.
   10(g, r) {
-    const pcs = [
-      [34, 30],
-      [146, 30],
-      [90, 98],
-    ];
-    for (const [x, y] of pcs) {
-      line(g, between([90, 62], [x, y], 18), r, 2, 0.3);
-      line(g, rectPts(x - 16, y - 11, 32, 20), r, 2.4, 0.4);
+    // Folded document page on the left.
+    line(
+      g,
+      [
+        [24, 14],
+        [86, 14],
+        [102, 30],
+        [102, 106],
+        [24, 106],
+        [24, 14],
+      ],
+      r,
+      2.4,
+      0.5,
+    );
+    line(
+      g,
+      [
+        [86, 14],
+        [86, 30],
+        [102, 30],
+      ],
+      r,
+      1.8,
+      0.2,
+    );
+    for (const [y, w] of [
+      [42, 60],
+      [54, 54],
+      [78, 62],
+      [90, 44],
+    ])
       line(
         g,
         [
-          [x - 6, y + 13],
-          [x + 6, y + 13],
+          [34, y],
+          [34 + w, y],
         ],
         r,
-        2.2,
-        0.1,
+        1.8,
+        0.4,
       );
-    }
-    line(g, rectPts(74, 52, 32, 20), r, 2.6, 0.4, ORANGE);
-    for (const x of [82, 90, 98]) blob(g, x, 62, 1.6, 1.6, r);
+    // Highlighted match on the middle line.
+    line(g, rectPts(34, 60, 36, 12), r, 2.2, 0.3, ORANGE);
+    // Magnifying glass on the right inspecting the match.
+    ring(g, 126, 54, 24, 24, r, 2.6, ORANGE);
+    txt(g, 126, 61, "Аа", 18);
+    line(
+      g,
+      [
+        [143, 71],
+        [164, 96],
+      ],
+      r,
+      3.2,
+      0.2,
+      ORANGE,
+    );
   },
 
   // 11. Amount of information: a message and its size.
@@ -452,35 +489,29 @@ export const TOPICS = {
     );
   },
 
-  // 13. Counting programs: numbers joined by the commands +1 and ×2.
+  // 13. Networks: a router and the computers of one subnet.
   13(g, r) {
-    const x = { 2: 24, 3: 66, 4: 108, 8: 154 };
-    const y = 74;
-    const curve = (from, to, lift) =>
-      Array.from({ length: 9 }, (_, i) => {
-        const t = i / 8;
-        return [
-          from + (to - from) * t,
-          y + (lift < 0 ? -13 : 13) + 4 * lift * t * (1 - t),
-        ];
-      });
-    for (const [a, b] of [
-      [2, 3],
-      [3, 4],
-    ]) {
-      const pts = curve(x[a] + 6, x[b] - 6, 10);
-      line(g, pts, r, 2, 0.2);
-      arrowHead(g, pts.at(-1), 1, -1, r);
+    const pcs = [
+      [34, 30],
+      [146, 30],
+      [90, 98],
+    ];
+    for (const [x, y] of pcs) {
+      line(g, between([90, 62], [x, y], 18), r, 2, 0.3);
+      line(g, rectPts(x - 16, y - 11, 32, 20), r, 2.4, 0.4);
+      line(
+        g,
+        [
+          [x - 6, y + 13],
+          [x + 6, y + 13],
+        ],
+        r,
+        2.2,
+        0.1,
+      );
     }
-    const twice = curve(x[2] + 4, x[4] - 4, -38);
-    line(g, twice, r, 2, 0.2);
-    arrowHead(g, twice.at(-1), 0.6, 1, r);
-    const accent = curve(x[4] + 4, x[8] - 4, -30);
-    line(g, accent, r, 2.4, 0.2, ORANGE);
-    arrowHead(g, accent.at(-1), 0.6, 1, r, ORANGE);
-    for (const [n, cx] of Object.entries(x)) node(g, cx, y, n, r, 11);
-    txt(g, 66, 14, "×2", 15);
-    txt(g, 46, 112, "+1", 15);
+    line(g, rectPts(74, 52, 32, 20), r, 2.6, 0.4, ORANGE);
+    for (const x of [82, 90, 98]) blob(g, x, 62, 1.6, 1.6, r);
   },
 
   // 14. Numeral systems: digits and their place weights.
@@ -635,28 +666,35 @@ export const TOPICS = {
       );
   },
 
-  // 23. Graphs: a directed graph and one path through it.
+  // 23. Counting programs: numbers joined by the commands +1 and ×2.
   23(g, r) {
-    const p = {
-      А: [22, 60],
-      Б: [68, 26],
-      В: [68, 94],
-      Г: [114, 60],
-      Д: [158, 60],
-    };
-    const edges = [
-      ["А", "В"],
-      ["Б", "В"],
-      ["В", "Г"],
-    ];
-    for (const [a, b] of edges) arrow(g, between(p[a], p[b], 12), r);
+    const x = { 2: 24, 3: 66, 4: 108, 8: 154 };
+    const y = 74;
+    const curve = (from, to, lift) =>
+      Array.from({ length: 9 }, (_, i) => {
+        const t = i / 8;
+        return [
+          from + (to - from) * t,
+          y + (lift < 0 ? -13 : 13) + 4 * lift * t * (1 - t),
+        ];
+      });
     for (const [a, b] of [
-      ["А", "Б"],
-      ["Б", "Г"],
-      ["Г", "Д"],
-    ])
-      arrow(g, between(p[a], p[b], 12), r, ORANGE, 2.6);
-    for (const [k, [x, y]] of Object.entries(p)) node(g, x, y, k, r, 10);
+      [2, 3],
+      [3, 4],
+    ]) {
+      const pts = curve(x[a] + 6, x[b] - 6, 10);
+      line(g, pts, r, 2, 0.2);
+      arrowHead(g, pts.at(-1), 1, -1, r);
+    }
+    const twice = curve(x[2] + 4, x[4] - 4, -38);
+    line(g, twice, r, 2, 0.2);
+    arrowHead(g, twice.at(-1), 0.6, 1, r);
+    const accent = curve(x[4] + 4, x[8] - 4, -30);
+    line(g, accent, r, 2.4, 0.2, ORANGE);
+    arrowHead(g, accent.at(-1), 0.6, 1, r, ORANGE);
+    for (const [n, cx] of Object.entries(x)) node(g, cx, y, n, r, 11);
+    txt(g, 66, 14, "×2", 15);
+    txt(g, 46, 112, "+1", 15);
   },
 
   // 24. Strings: a substring found inside a line of characters.

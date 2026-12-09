@@ -28,11 +28,11 @@ const THEME_TASK = (
   </>
 );
 
-const R = "10-ip-adresa-i-maski";
+const R = "13-ip-adresa-i-maski";
 
 /** A subtopic of this topic, linked from the final page. */
 const Sub: React.FC<{ slug: string; children: React.ReactNode }> = (props) => (
-  <SubtopicLink routeSlug="10-ip-adresa-i-maski" subtopic={props.slug}>
+  <SubtopicLink routeSlug="13-ip-adresa-i-maski" subtopic={props.slug}>
     {props.children}
   </SubtopicLink>
 );
@@ -447,7 +447,7 @@ export const networksLesson = defineLesson({
       explanation: (
         <>
           <Typography.Text>
-            В задании 10 дан IP-адрес компьютера и маска сети. Нужно понять,
+            В задании 13 дан IP-адрес компьютера и маска сети. Нужно понять,
             какие адреса входят в эту сеть, — найти её края, посчитать адреса
             или, наоборот, восстановить маску. Вот задача, которую мы будем
             решать всю тему:
@@ -2202,7 +2202,7 @@ export const networksLesson = defineLesson({
         <>
           <Typography.Text>
             <strong>
-              Любое задание 10 решается одним порядком из пяти шагов.
+              Любое задание 13 решается одним порядком из пяти шагов.
             </strong>{" "}
             Каждому шагу ты уже учился — под ним номера подтем:
           </Typography.Text>

@@ -310,11 +310,6 @@ const gantt = (g, r) => {
   line(g, rectPts(-18, -9, 22, 7), r, 1.8, 0.3);
   line(g, rectPts(-2, 3, 22, 7), r, 1.8, 0.3);
 };
-const directed = (g, r) => {
-  arrow(g, between([-15, 6], [15, -6], 8), r, INK, 1.8);
-  node(g, -15, 6, "", r, 6);
-  node(g, 15, -6, "", r, 6);
-};
 const window = (g, r) => {
   cells(["X", "Y", "Z"], 13)(g, r);
   line(
@@ -401,12 +396,12 @@ const SIGNS = {
   ],
   9: [cells(["A1"], 26), check, write("="), cross, cells(["B2"], 26), check],
   10: [
-    write("255"),
-    write("192.168"),
-    write("/24"),
-    box,
-    write("1110"),
-    write("0"),
+    write("Ctrl+F"),
+    write("Аа"),
+    write("«и»"),
+    write("12"),
+    write("Aa"),
+    write("№"),
   ],
   11: [
     write("бит"),
@@ -417,7 +412,14 @@ const SIGNS = {
     write("N"),
   ],
   12: [tape, write("q1"), write("0"), tape, write("1"), write("q0")],
-  13: [jump("+1"), write("3"), jump("×2"), write("8"), jump("+1"), write("12")],
+  13: [
+    write("255"),
+    write("192.168"),
+    write("/24"),
+    box,
+    write("1110"),
+    write("0"),
+  ],
   14: [
     write("16"),
     write("A"),
@@ -439,7 +441,7 @@ const SIGNS = {
   18: [stairs, wall, write("7"), cells(["4", "9"]), stairs, write("3")],
   19: [write("+1"), stones, write("×2"), write("П1"), stones, write("В1")],
   22: [gantt, write("мс"), write("t"), gantt, write("5"), write("12")],
-  23: [directed, write("A"), write("Z"), directed, write("3"), write("7")],
+  23: [jump("+1"), write("3"), jump("×2"), write("8"), jump("+1"), write("12")],
   24: [window, write("XYZ"), write("ZZY"), window, write("X"), write("Y")],
   25: [
     cells(["1", "?", "4"]),

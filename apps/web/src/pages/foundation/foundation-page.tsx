@@ -28,6 +28,7 @@ const foundation = {
   ),
   featuredTopicCount: 4,
   moduleForms: ["модуль", "модуля", "модулей"],
+  topicForms: ["тема", "темы", "тем"],
 } as const;
 
 export const FoundationPage: React.FC = () => (
@@ -55,7 +56,7 @@ export const FoundationPage: React.FC = () => (
           </ActionLink>
         </div>
         <ul className={styles.facts} aria-label="Что есть на сайте">
-          <li>{foundation.publishedTopics.length} тем ЕГЭ</li>
+          <li>{`${russianCount.of(foundation.publishedTopics.length, foundation.topicForms)} ЕГЭ`}</li>
           {foundation.course?.status === "published" ? (
             <li>{`${russianCount.of(courseCatalog.coreLessonCount(foundation.course), russianForms.lesson)} Python`}</li>
           ) : null}
@@ -87,7 +88,7 @@ export const FoundationPage: React.FC = () => (
               </Typography.Text>
               <div className={styles.pathFoot}>
                 <span className={styles.cardFacts}>
-                  {`${String(foundation.publishedTopics.length)} тем из ${String(foundation.plannedTopicCount)}`}
+                  {`${russianCount.of(foundation.publishedTopics.length, foundation.topicForms)} из ${String(foundation.plannedTopicCount)}`}
                 </span>
                 <ActionLink
                   className={styles.stretchedLink}

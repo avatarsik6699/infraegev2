@@ -93,13 +93,13 @@ function compiles(code: string): boolean {
   return check.status === 0;
 }
 
-describe("task 13 program counting lesson (Change 190)", () => {
+describe("task 23 program counting lesson (Change 190 / 250)", () => {
   it("has five core subtopics, two advanced and their self-checks", () => {
     expect(lesson).toMatchObject({
       id: "branching-and-enumeration",
-      routeSlug: "13-analiz-hoda-ispolneniya-algoritma",
+      routeSlug: "23-analiz-hoda-ispolneniya-algoritma",
       title: "Анализ хода исполнения алгоритма",
-      taskNumbers: [13],
+      taskNumbers: [23],
       status: "published",
       masteryThreshold: 0.8,
     });
@@ -120,27 +120,27 @@ describe("task 13 program counting lesson (Change 190)", () => {
     expect(lesson.result).toBeDefined();
   });
 
-  it("is the lesson of the catalog topic of task 13", async () => {
+  it("is the lesson of the catalog topic of task 23", async () => {
     expect(
-      await findLessonByRouteSlug("13-analiz-hoda-ispolneniya-algoritma"),
+      await findLessonByRouteSlug("23-analiz-hoda-ispolneniya-algoritma"),
     ).toMatchObject({
       id: lesson.id,
     });
     expect(
-      lessonPublications.filter(({ taskNumbers }) => taskNumbers.includes(13)),
+      lessonPublications.filter(({ taskNumbers }) => taskNumbers.includes(23)),
     ).toEqual([expect.objectContaining({ id: "branching-and-enumeration" })]);
     expect(
-      topicCatalog.entries.find((entry) => entry.taskNumbers.includes(13)),
+      topicCatalog.entries.find((entry) => entry.taskNumbers.includes(23)),
     ).toMatchObject({
       id: "branching-and-enumeration",
-      routeSlug: "13-analiz-hoda-ispolneniya-algoritma",
+      routeSlug: "23-analiz-hoda-ispolneniya-algoritma",
       status: "published",
     });
     expect(publicPaths).toContain(
-      "/ege/13-analiz-hoda-ispolneniya-algoritma/komandy-i-derevo",
+      "/ege/23-analiz-hoda-ispolneniya-algoritma/komandy-i-derevo",
     );
     expect(publicPaths).toContain(
-      "/ege/13-analiz-hoda-ispolneniya-algoritma/praktika",
+      "/ege/23-analiz-hoda-ispolneniya-algoritma/praktika",
     );
   });
 

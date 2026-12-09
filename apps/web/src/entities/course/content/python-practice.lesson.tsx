@@ -560,7 +560,11 @@ export const pythonPracticeLesson = defineCourseLesson({
                       "19–21",
                       "выигрышная стратегия",
                     ],
-                    ["23-analiz-grafov", "23", "анализ графов"],
+                    [
+                      "23-analiz-hoda-ispolneniya-algoritma",
+                      "23",
+                      "ход исполнения алгоритма",
+                    ],
                     [
                       "26-sortirovka-i-otbor",
                       "26",
@@ -575,7 +579,7 @@ export const pythonPracticeLesson = defineCourseLesson({
                   key="tools"
                   items={[
                     ["8-perebor-slov", "8", "перебор слов"],
-                    ["10-ip-adresa-i-maski", "10", "маска подсети"],
+                    ["13-ip-adresa-i-maski", "13", "маска подсети"],
                     ["14-sistemy-schisleniya", "14", "системы счисления"],
                     ["25-deliteli-i-maski", "25", "целочисленная информация"],
                     [

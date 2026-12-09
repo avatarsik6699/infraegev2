@@ -7,6 +7,11 @@ export const legacyTopicRouteSlugs: Readonly<Record<string, string>> =
   Object.freeze({
     // Change 197: topic 25 follows the FIPI 2027 name.
     "25-obrabotka-celyh-chisel": "25-deliteli-i-maski",
+    // Change 250: approved FIPI 2027 KIM (12.11.2026) returned subnets to task 13
+    // and execution trajectories to task 23.
+    "10-ip-adresa-i-maski": "13-ip-adresa-i-maski",
+    "13-analiz-hoda-ispolneniya-algoritma":
+      "23-analiz-hoda-ispolneniya-algoritma",
   });
 
 /** Course lessons by course route slug; Change 197 rebuilt the Python course. */

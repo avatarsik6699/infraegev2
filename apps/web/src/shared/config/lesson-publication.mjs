@@ -38,16 +38,6 @@ export const numberSequencesLessonPublication = Object.freeze({
   status: "published",
 });
 
-export const graphAnalysisLessonPublication = Object.freeze({
-  id: "graph-analysis",
-  routeSlug: "23-analiz-grafov",
-  taskNumbers: Object.freeze([23]),
-  title: "Анализ графов",
-  summary:
-    "Граф из файла, кратчайший путь в ациклическом графе рекурсией с запоминанием, обязательные и запрещённые вершины.",
-  status: "published",
-});
-
 export const stringProcessingLessonPublication = Object.freeze({
   id: "string-processing",
   routeSlug: "24-obrabotka-simvolnyh-strok",
@@ -150,8 +140,8 @@ export const wordEnumerationLessonPublication = Object.freeze({
 
 export const networksLessonPublication = Object.freeze({
   id: "networks",
-  routeSlug: "10-ip-adresa-i-maski",
-  taskNumbers: Object.freeze([10]),
+  routeSlug: "13-ip-adresa-i-maski",
+  taskNumbers: Object.freeze([13]),
   title: "Маска подсети",
   summary:
     "Как по IP-адресу и маске найти адрес сети, её края и число адресов — и как найти маску, если её не дали.",
@@ -220,8 +210,8 @@ export const executorsLessonPublication = Object.freeze({
 
 export const branchingAndEnumerationLessonPublication = Object.freeze({
   id: "branching-and-enumeration",
-  routeSlug: "13-analiz-hoda-ispolneniya-algoritma",
-  taskNumbers: Object.freeze([13]),
+  routeSlug: "23-analiz-hoda-ispolneniya-algoritma",
+  taskNumbers: Object.freeze([23]),
   title: "Анализ хода исполнения алгоритма",
   summary:
     "Как посчитать программы исполнителя, не выписывая их: дерево, таблица и программа на Python — с обязательными и запрещёнными числами и разными командами.",
@@ -262,7 +252,6 @@ export const lessonPublications = Object.freeze([
   numberSequencesLessonPublication,
   spreadsheetOptimizationLessonPublication,
   winningStrategyLessonPublication,
-  graphAnalysisLessonPublication,
   stringProcessingLessonPublication,
   divisorsAndMasksLessonPublication,
   arrayProcessingLessonPublication,

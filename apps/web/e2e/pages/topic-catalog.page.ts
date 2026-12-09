@@ -51,10 +51,6 @@ const summary = {
       })),
     },
     {
-      id: "graph-analysis",
-      tasks: [{ id: "task-23-1-02", solution_revision: 1 }],
-    },
-    {
       id: "string-processing",
       tasks: Array.from({ length: 8 }, (_, index) => ({
         id: `task-24-${String(index + 1).padStart(2, "0")}`,
@@ -459,9 +455,9 @@ export class TopicCatalogPage {
       .locator("[data-exam-map]")
       .getByRole("link", { name: /^Задание 23\./ })
       .click();
-    await expect(this.page).toHaveURL(/\/ege#topic-graph-analysis$/);
+    await expect(this.page).toHaveURL(/\/ege#topic-branching-and-enumeration$/);
     await expect(
-      this.page.locator('[data-topic-id="graph-analysis"]'),
+      this.page.locator('[data-topic-id="branching-and-enumeration"]'),
     ).toBeInViewport();
   }
 

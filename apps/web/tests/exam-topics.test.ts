@@ -42,10 +42,10 @@ describe("canonical EGE 2027 taxonomy", () => {
   });
 
   it.each([
-    [10, "Маска подсети", "networks"],
+    [10, "Поиск в текстовом процессоре", "text-search"],
     [12, "Исполнение алгоритма для исполнителя", "executors"],
-    [13, "Анализ хода исполнения алгоритма", "branching-and-enumeration"],
-    [23, "Анализ графов", "graph-analysis"],
+    [13, "Маска подсети", "networks"],
+    [23, "Анализ хода исполнения алгоритма", "branching-and-enumeration"],
   ] as const)(
     "uses the 2027 meaning for number %s without changing its stable topic ID",
     (number, title, id) => {
@@ -74,7 +74,7 @@ describe("canonical EGE 2027 taxonomy", () => {
       topicCatalog.entries
         .filter((topic) => topic.status === "planned")
         .flatMap((topic) => topic.taskNumbers),
-    ).toEqual([]);
+    ).toEqual([10]);
   });
 
   it("preserves mini-course options and their published lesson membership", () => {

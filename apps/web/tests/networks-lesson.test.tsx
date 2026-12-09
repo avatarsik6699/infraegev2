@@ -88,13 +88,13 @@ function compiles(code: string): boolean {
   return check.status === 0;
 }
 
-describe("task 10 IP addresses lesson (Change 197)", () => {
+describe("task 13 IP addresses lesson (Change 197 / 250)", () => {
   it("has five core subtopics, one advanced and their self-checks", () => {
     expect(lesson).toMatchObject({
       id: "networks",
-      routeSlug: "10-ip-adresa-i-maski",
+      routeSlug: "13-ip-adresa-i-maski",
       title: "Маска подсети",
-      taskNumbers: [10],
+      taskNumbers: [13],
       status: "published",
       masteryThreshold: 0.8,
     });
@@ -114,20 +114,20 @@ describe("task 10 IP addresses lesson (Change 197)", () => {
     expect(lesson.result).toBeDefined();
   });
 
-  it("is the lesson of the catalog topic of task 10", async () => {
-    expect(await findLessonByRouteSlug("10-ip-adresa-i-maski")).toBe(lesson);
+  it("is the lesson of the catalog topic of task 13", async () => {
+    expect(await findLessonByRouteSlug("13-ip-adresa-i-maski")).toBe(lesson);
     expect(
-      lessonPublications.filter(({ taskNumbers }) => taskNumbers.includes(10)),
+      lessonPublications.filter(({ taskNumbers }) => taskNumbers.includes(13)),
     ).toEqual([expect.objectContaining({ id: "networks" })]);
     expect(
-      topicCatalog.entries.find((entry) => entry.taskNumbers.includes(10)),
+      topicCatalog.entries.find((entry) => entry.taskNumbers.includes(13)),
     ).toMatchObject({
       id: "networks",
-      routeSlug: "10-ip-adresa-i-maski",
+      routeSlug: "13-ip-adresa-i-maski",
       status: "published",
     });
-    expect(publicPaths).toContain("/ege/10-ip-adresa-i-maski/adres-i-maska");
-    expect(publicPaths).toContain("/ege/10-ip-adresa-i-maski/praktika");
+    expect(publicPaths).toContain("/ege/13-ip-adresa-i-maski/adres-i-maska");
+    expect(publicPaths).toContain("/ege/13-ip-adresa-i-maski/praktika");
   });
 
   it("runs every program that shows its output and gets that output", () => {

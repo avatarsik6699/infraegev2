@@ -16,7 +16,7 @@ import { lessonMedia } from "./branching-and-enumeration.media";
 import { PythonTerm } from "./python-term";
 import { SubtopicLink } from "./subtopic-link";
 
-const R = "13-analiz-hoda-ispolneniya-algoritma";
+const R = "23-analiz-hoda-ispolneniya-algoritma";
 
 const THEME_TASK = (
   <>
@@ -343,7 +343,7 @@ export const branchingAndEnumerationLesson = defineLesson({
       explanation: (
         <>
           <Typography.Text>
-            В задании 13 исполнитель меняет число своими командами, а
+            В задании 23 исполнитель меняет число своими командами, а
             спрашивают, сколько разных программ ведут от одного числа к другому.
             Вот задача, которую мы будем решать всю тему:
           </Typography.Text>

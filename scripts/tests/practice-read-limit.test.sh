@@ -75,6 +75,9 @@ code, location = response_info("/courses/?ref=nav")
 assert code == 301 and location and location.endswith("/courses?ref=nav"), (code, location)
 code, location = response_info("/ege/16-rekursiya/")
 assert code == 301 and location and location.endswith("/ege/16-rekursiya"), (code, location)
+# Change 250: retired topic 23 «Анализ графов» answers 410 Gone in one hop.
+for retired_path in ("/ege/23-analiz-grafov", "/ege/23-analiz-grafov/", "/ege/23-analiz-grafov/graf-i-put"):
+    assert status(retired_path) == 410, retired_path
 
 assert status("/practice?limit=100") == 204
 with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:

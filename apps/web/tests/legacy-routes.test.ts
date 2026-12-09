@@ -10,6 +10,13 @@ import {
 // must be a published page (a redirect must not lead to 404).
 describe("legacy addresses of the first production release", () => {
   it("send each renamed topic to a published topic", async () => {
+    expect(legacyTopicRouteSlugs["10-ip-adresa-i-maski"]).toBe(
+      "13-ip-adresa-i-maski",
+    );
+    expect(legacyTopicRouteSlugs["13-analiz-hoda-ispolneniya-algoritma"]).toBe(
+      "23-analiz-hoda-ispolneniya-algoritma",
+    );
+    expect(await findLessonByRouteSlug("23-analiz-grafov")).toBeUndefined();
     for (const [old, current] of Object.entries(legacyTopicRouteSlugs)) {
       expect(await findLessonByRouteSlug(old)).toBeUndefined();
       expect((await findLessonByRouteSlug(current))?.status).toBe("published");

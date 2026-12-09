@@ -115,10 +115,6 @@ const summary = {
       ],
     },
     {
-      id: "graph-analysis",
-      tasks: [{ id: "task-23-1-02", solution_revision: 1 }],
-    },
-    {
       id: "string-processing",
       tasks: Array.from({ length: 8 }, (_, index) => ({
         id: `task-24-${String(index + 1).padStart(2, "0")}`,
@@ -513,8 +509,13 @@ describe("exam plan (Change 185, F34–F35)", () => {
 
   it("labels a row's level, time and points", () => {
     expect(topicCatalogModel.levelLabel([4])).toBe("Базовый · ≈ 2 мин");
+    expect(topicCatalogModel.levelLabel([13])).toBe("Повышенный · ≈ 3 мин");
+    expect(topicCatalogModel.levelLabel([23])).toBe("Повышенный · ≈ 8 мин");
     expect(topicCatalogModel.levelLabel([26])).toBe(
       "Высокий · ≈ 35 мин · 2 балла",
+    );
+    expect(topicCatalogModel.levelLabel([27])).toBe(
+      "Высокий · ≈ 40 мин · 2 балла",
     );
     expect(topicCatalogModel.levelLabel([19, 20, 21])).toBe(
       "базовый, повышенный, высокий",
@@ -531,7 +532,10 @@ it("dims topics outside the chosen goal and keeps the goal on this device", asyn
   fireEvent.click(screen.getByRole("radio", { name: /База/ }));
   expect(container.querySelectorAll("[data-topic-card]")).toHaveLength(25);
   expect(row("string-processing")?.getAttribute("data-in-goal")).toBe("false");
-  expect(row("networks")?.getAttribute("data-in-goal")).toBe("true");
+  expect(row("networks")?.getAttribute("data-in-goal")).toBe("false");
+  expect(row("text-search")?.getAttribute("data-in-goal")).toBe("true");
+  expect(row("text-search")?.getAttribute("data-topic-status")).toBe("planned");
+  expect(row("spreadsheets")?.getAttribute("data-in-goal")).toBe("true");
   expect(
     (screen.getByRole("radio", { name: /База/ }) as HTMLInputElement).checked,
   ).toBe(true);

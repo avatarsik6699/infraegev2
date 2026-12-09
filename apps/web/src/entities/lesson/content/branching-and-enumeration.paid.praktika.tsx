@@ -17,7 +17,7 @@ import { SubtopicLink } from "./subtopic-link";
 /** A subtopic of this topic, linked from the final page. */
 const Sub: React.FC<{ slug: string; children: React.ReactNode }> = (props) => (
   <SubtopicLink
-    routeSlug="13-analiz-hoda-ispolneniya-algoritma"
+    routeSlug="23-analiz-hoda-ispolneniya-algoritma"
     subtopic={props.slug}
   >
     {props.children}
@@ -210,7 +210,7 @@ const content: LessonContent.PaidPracticeContent = {
         <>
           <Typography.Text>
             <strong>
-              Любое задание 13 решается одним порядком из пяти шагов.
+              Любое задание 23 решается одним порядком из пяти шагов.
             </strong>{" "}
             Каждому шагу ты уже учился — под ним номера подтем:
           </Typography.Text>
