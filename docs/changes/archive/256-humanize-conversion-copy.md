@@ -7,7 +7,7 @@
 | Change | `256` |
 | Slug | `humanize-conversion-copy` |
 | Title | Humanize Conversion Copy and Leads |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/256-humanize-conversion-copy` |
 
 ---
@@ -66,7 +66,7 @@ See `docs/SPEC.md` §5 and §9 (step 7.6), `docs/FRONTEND.md`, `DESIGN.md`, and 
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 None
@@ -75,7 +75,7 @@ None
 
 | HEAD | Groups / focused checks | Result | Seconds |
 |------|-------------------------|--------|---------|
-| working tree (2026-12-10) | `format`, `web-lint`, `web-typecheck`, `docs-links`; focused Vitest (5 files, 45 tests); Playwriter desktop/mobile check (`/`) | PASS | 116s |
+| 1a6091de | `format`, `web-lint`, `web-typecheck`, `docs-links`; focused Vitest (5 files, 45 tests); Playwriter desktop/mobile check (`/`) | PASS | 116s |
 
 ---
 
