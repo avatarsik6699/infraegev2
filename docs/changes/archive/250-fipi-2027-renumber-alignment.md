@@ -9,7 +9,7 @@
 | Change | `250` |
 | Slug | `fipi-2027-renumber-alignment` |
 | Title | Выравнивание каталога и банка задач с утверждённой спецификацией ФИПИ ЕГЭ-2027 |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/250-fipi-2027-renumber-alignment` |
 
 ---
@@ -18,7 +18,7 @@
 
 Привести нумерацию тем ЕГЭ, банк задач, обобщённый план экзамена, ссылки, редиректы и иллюстрации в
 соответствие с утверждённой спецификацией и демоверсией ФИПИ ЕГЭ-2027 от 12.11.2026
-(`inf_11_2027.zip`, см. [SPEC §3](../SPEC.md#3-data-model) и [SPEC §9 шаг 7.2a](../SPEC.md#9-roadmap)).
+(`inf_11_2027.zip`, см. [SPEC §3](../../SPEC.md#3-data-model) и [SPEC §9 шаг 7.2a](../../SPEC.md#9-roadmap)).
 В финальной версии ФИПИ-2027 задания 10, 13 и 23 вернулись к классическим темам (10 — поиск в
 текстовом процессоре, 13 — маска подсети, 23 — анализ хода исполнения алгоритма), тема «Анализ
 графов» исключена из КИМ, а задания 12 (машина Тьюринга) и 27 (1 файл, 1 строка из 2 чисел) уже
@@ -114,7 +114,7 @@ See `docs/SPEC.md` §1.3, §3, §5, §9 (step 7.2a) and the Files list above.
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Дополнительно к `python3 scripts/gate.py affected`:
@@ -134,7 +134,7 @@ See `docs/SPEC.md` §1.3, §3, §5, §9 (step 7.2a) and the Files list above.
 
 ## Implementation Notes
 
-- Тема `networks` сохранила статус бесплатной после переноса с №10 на №13 (`FREE_TASKS` в `scripts/validate-content-links.mjs` и [SPEC §2.2](../SPEC.md#22-key-entities) обновлены: `1–11, 13, 14 и 16`), чтобы не закрывать ранее открытый материал и не резать модуль на платные чанки.
+- Тема `networks` сохранила статус бесплатной после переноса с №10 на №13 (`FREE_TASKS` в `scripts/validate-content-links.mjs` и [SPEC §2.2](../../SPEC.md#22-key-entities) обновлены: `1–11, 13, 14 и 16`), чтобы не закрывать ранее открытый материал и не резать модуль на платные чанки.
 - Стабильные `material_id` (`networks`, `branching-and-enumeration`) и `task.id` (`task-10-*`, `task-13-*`) сохранены неизменными, поэтому сохранённый прогресс учеников в БД не теряется.
 - Компонент `PathBuilder` сохранён в `shared/components/learning-content`, его тест `path-builder.test.tsx` переведён на встроенную фикстуру графа без зависимости от удалённого `graph-analysis.media.ts`.
 
