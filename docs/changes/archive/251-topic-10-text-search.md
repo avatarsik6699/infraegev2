@@ -9,7 +9,7 @@
 | Change | `251` |
 | Slug | `topic-10-text-search` |
 | Title | Тема №10 «Поиск в текстовом процессоре» |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/251-topic-10-text-search` |
 
 ---
@@ -19,9 +19,9 @@
 Опубликовать на сайте полноценную бесплатную тему ЕГЭ №10 «Поиск в текстовом процессоре»
 (`/ege/10-poisk-v-tekstovom-processore`, `id: "text-search"`) по утверждённой спецификации и
 демоверсии ФИПИ ЕГЭ-2027 (12.11.2026) и обязательному пайплайну
-[lesson-pipeline.md](../runbooks/lesson-pipeline.md) / [lesson-patterns.md](../runbooks/lesson-patterns.md)
-(см. [SPEC §1.3, §2.2, §9 шаг 7.2b](../SPEC.md#9-roadmap)). Исходный материал
-[10_text_search.md](../artifacts/lessons/10_text_search.md) подтверждён архитектором. После Change 251
+[lesson-pipeline.md](../../runbooks/lesson-pipeline.md) / [lesson-patterns.md](../../runbooks/lesson-patterns.md)
+(см. [SPEC §1.3, §2.2, §9 шаг 7.2b](../../SPEC.md#9-roadmap)). Исходный материал
+[10_text_search.md](../../artifacts/lessons/10_text_search.md) подтверждён архитектором. После Change 251
 все 25 тем ЕГЭ (задания 1–27) на сайте опубликованы и соответствуют финальному КИМ-2027.
 
 ---
@@ -50,7 +50,7 @@
 - [x] `M1` Добавить построители SVG-схем темы №10 в `scripts/lesson_design/figures.py` (зоны документа с главой и сноской `doc_zones`, границы слова и дефис `word_bounds`, подсчёт «вхождений» vs «слов» `occ_vs_words`) и запись `FINALS["text-search"]` в `scripts/lesson_design/final_figures.py`; сгенерировать `apps/web/src/entities/lesson/content/text-search.media.ts` через `python3 -I scripts/lesson_design/site_media.py` — _Depends on:_ —
 
 ### Frontend
-- [x] `F1` Написать модуль урока `apps/web/src/entities/lesson/content/text-search.lesson.tsx` по [10_text_search.md](../artifacts/lessons/10_text_search.md), шаблону 4.2 и паттернам П1–П18 (5 подтем + `praktika`, `accessTier: "free"`, самопроверки `checkpoint` в каждой подтеме и на итоге, `LessonDiagram`, `LessonStepper`, `LessonTable`, `CodeBlock`, `CodeRunner`, `VariantPicker`, `TopicCheatSheet`, `FinalMistake`, `LessonSummary`, `PythonTerm`) — _Depends on:_ M1
+- [x] `F1` Написать модуль урока `apps/web/src/entities/lesson/content/text-search.lesson.tsx` по [10_text_search.md](../../artifacts/lessons/10_text_search.md), шаблону 4.2 и паттернам П1–П18 (5 подтем + `praktika`, `accessTier: "free"`, самопроверки `checkpoint` в каждой подтеме и на итоге, `LessonDiagram`, `LessonStepper`, `LessonTable`, `CodeBlock`, `CodeRunner`, `VariantPicker`, `TopicCheatSheet`, `FinalMistake`, `LessonSummary`, `PythonTerm`) — _Depends on:_ M1
 - [x] `F2` Проверить и обновить ссылки/счётчики (`python-practice.lesson.tsx` при необходимости, `exam-topics.test.ts`, `public-release.test.ts`, `topic-catalog.test.tsx`, `site-discovery.test.ts`) и добавить полноценный тест урока `apps/web/tests/text-search-lesson.test.tsx` (проверяет структуру подтем, все программы с выводом, компиляцию фрагментов, валидность медиа и маршрутов) — _Depends on:_ D3, F1
 
 ### Backend
@@ -106,7 +106,7 @@ See `docs/SPEC.md` §1.4, §2.2, §2.3, §3, §5, `docs/runbooks/lesson-pipeline
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Дополнительно к `python3 scripts/gate.py affected`:
