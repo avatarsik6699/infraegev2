@@ -9,14 +9,14 @@
 | Change | `252` |
 | Slug | `seo-metadata-jsonld-llms` |
 | Title | Семантические заголовки, метаданные, JSON-LD и /llms.txt |
-| Status | `active` |
+| Status | `archived` |
 | Branch | `feature/252-seo-metadata-jsonld-llms` |
 
 ---
 
 ## Goal
 
-Реализовать шаг 7.3 дорожной карты [SPEC §9](../SPEC.md#9-roadmap): пересобрать `<title>` и
+Реализовать шаг 7.3 дорожной карты [SPEC §9](../../SPEC.md#9-roadmap): пересобрать `<title>` и
 `<meta description>` на всех публичных страницах (главная, `/ege`, 25 тем ЕГЭ — подтемы и `/praktika`,
 `/courses`, страницы курсов и их уроков, `/practice`, `/practice/$taskId`, `/pricing`) под реальный
 поисковый спрос с номерами заданий ЕГЭ; добавить полную разметку JSON-LD (`WebSite` + `SearchAction`,
@@ -86,7 +86,7 @@ See `docs/SPEC.md` §5, §6.1, §9 (step 7.3), `docs/FRONTEND.md`, `DESIGN.md` a
 ## Gate Checks
 
 > Critical Gate runs once per `/work` target set; default `/ship` reruns only invalidated checks;
-> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../STACK.md); selection:
+> Full Gate only with explicit `--full`. Commands: [docs/STACK.md](../../STACK.md); selection:
 > `python3 scripts/gate.py affected`. Record change-specific overrides here, or `None`.
 
 Дополнительно к `python3 scripts/gate.py affected`:
