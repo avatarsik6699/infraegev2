@@ -43,23 +43,41 @@ function courseLessonHead(
 ) {
   if (!loaderData) return {};
   const { course, lesson } = loaderData;
-  const meta = {
-    title: `${lesson.title} — ${course.title} — Кодумка`,
-    description: lesson.summary,
-    path: `/courses/${course.routeSlug}/${lesson.routeSlug}`,
-  };
+  const title = course.title.includes("ЕГЭ")
+    ? `${lesson.title} — ${course.title} — Кодумка`
+    : `${lesson.title} — ${course.title} для ЕГЭ — Кодумка`;
+  const description = `Урок курса «${course.title}»: ${lesson.title}. ${lesson.summary}`;
+  const path = `/courses/${course.routeSlug}/${lesson.routeSlug}`;
   const head = pageHead.create({
-    ...meta,
+    title,
+    description,
+    path,
     type: "article",
     noIndex: [course.status, lesson.status].some(
       (status) => status !== "published",
     ),
   });
-  // Change 192 / 249: emit paid-article JSON-LD only when the paywall gate is rendered
-  return findCourseLessonOutline(course.routeSlug, lesson.routeSlug)?.paid &&
-    accessState.locks(loaderData.access)
-    ? pageHead.withPaidArticle(head, meta)
-    : head;
+  // Change 192 / 249 / 252: emit paywall JSON-LD only when the paywall gate is rendered.
+  const hasPaywall = Boolean(
+    findCourseLessonOutline(course.routeSlug, lesson.routeSlug)?.paid &&
+    accessState.locks(loaderData.access),
+  );
+  return pageHead.withStructuredData(head, [
+    pageHead.createBreadcrumbStructuredData([
+      { name: "Главная", path: "/" },
+      { name: "Мини-курсы", path: "/courses" },
+      { name: course.title, path: `/courses/${course.routeSlug}` },
+      { name: lesson.title, path },
+    ]),
+    pageHead.createLearningResourceStructuredData({
+      title,
+      description,
+      path,
+      learningResourceType: "Урок",
+      teaches: [course.title, lesson.title],
+      hasPaywall,
+    }),
+  ]);
 }
 
 /** The rail's mastered checks are optional: a failed summary marks nothing. */

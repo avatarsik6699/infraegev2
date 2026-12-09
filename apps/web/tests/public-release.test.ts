@@ -388,7 +388,7 @@ describe("public release metadata", () => {
     });
   });
 
-  it("describes the site without inventing an organization", () => {
+  it("describes the site with SearchAction without inventing an organization", () => {
     expect(pageHead.createWebsiteStructuredData()).toEqual({
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -397,6 +397,14 @@ describe("public release metadata", () => {
       url: "https://kodumka.ru/",
       description: siteConfig.description,
       inLanguage: "ru",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: "https://kodumka.ru/practice?q={search_term_string}",
+        },
+        "query-input": "required name=search_term_string",
+      },
     });
   });
 

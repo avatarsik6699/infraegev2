@@ -16,7 +16,7 @@ vi.mock("~/entities/practice-task", () => ({
   loadTaskSitemapPage: discoveryMocks.loadTaskSitemapPage,
 }));
 
-import { sitemaps } from "~/pages/site-discovery/api/sitemaps.server";
+import { llmsTxt, sitemaps } from "~/pages/site-discovery";
 
 describe("site discovery sitemaps (Change 249)", () => {
   it("emits cacheable sitemapindex with .xml practice partitions and lastmod", async () => {
@@ -83,5 +83,31 @@ describe("site discovery sitemaps (Change 249)", () => {
     expect(await xmlResponse.text()).toContain(
       `<loc>${siteConfig.origin}/practice/task-1</loc><lastmod>2026-12-08T10:00:00Z</lastmod>`,
     );
+  });
+
+  it("emits cacheable /llms.txt listing all 25 EGE 2027 topics and published courses", async () => {
+    discoveryMocks.getOffer.mockResolvedValueOnce({ billing: true });
+
+    const response = await llmsTxt.document();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe(
+      "text/plain; charset=utf-8",
+    );
+    expect(response.headers.get("cache-control")).toBe("public, max-age=3600");
+    const body = await response.text();
+    expect(body).toContain("# Кодумка");
+    expect(body).toContain(
+      `${siteConfig.origin}/ege/10-poisk-v-tekstovom-processore/oblast-i-snoski`,
+    );
+    expect(body).toContain(
+      `${siteConfig.origin}/ege/13-ip-adresa-i-maski/adres-i-maska`,
+    );
+    expect(body).toContain(
+      `${siteConfig.origin}/ege/23-analiz-hoda-ispolneniya-algoritma/komandy-i-derevo`,
+    );
+    expect(body).toContain(`${siteConfig.origin}/courses/python`);
+    expect(body).toContain(`${siteConfig.origin}/courses/excel`);
+    expect(body).toContain(`${siteConfig.origin}/pricing`);
+    expect(body).toContain(`${siteConfig.origin}/sitemap.xml`);
   });
 });

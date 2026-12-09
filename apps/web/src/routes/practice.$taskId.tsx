@@ -3,6 +3,7 @@ import {
   practiceTaskStatement,
 } from "~/entities/practice-task";
 import { createFileRoute } from "@tanstack/react-router";
+import { topicCatalog } from "~/entities/topic-catalog";
 import { PracticeTaskPage, getPracticeTask } from "~/pages/practice-task";
 import { pageHead } from "~/shared/lib/seo";
 export const Route = createFileRoute("/practice/$taskId")({
@@ -23,18 +24,44 @@ export const Route = createFileRoute("/practice/$taskId")({
       "noindex,follow";
     if (!detail?.catalogVisible) robots = "noindex,nofollow";
     else if (hasStudyHelp) robots = "index,follow";
-    return pageHead.create({
-      title: task
-        ? `${lead ? `${task.title}: ${lead}` : task.title} — Кодумка`
-        : "Задача недоступна — Кодумка",
-      description:
-        (task && practiceTaskStatement.excerpt(task.statement, 160)) ||
-        detail?.answerInstruction ||
-        "Самостоятельная практика по информатике.",
-      path: `/practice/${params.taskId}`,
+    const [firstExamNumber, ...restExamNumbers] = detail?.examNumbers ?? [];
+    const examLabel =
+      firstExamNumber !== undefined
+        ? topicCatalog.formatTaskNumbers([firstExamNumber, ...restExamNumbers])
+        : "";
+    const title = task
+      ? `${examLabel ? `${examLabel} ЕГЭ — ` : ""}${lead ? `${task.title}: ${lead}` : task.title} — Кодумка`
+      : "Задача недоступна — Кодумка";
+    const baseDescription =
+      (task && practiceTaskStatement.excerpt(task.statement, 160)) ||
+      detail?.answerInstruction ||
+      "Самостоятельная практика по информатике.";
+    const description = examLabel
+      ? `${examLabel} ЕГЭ по информатике. ${baseDescription}`
+      : baseDescription;
+    const path = `/practice/${params.taskId}`;
+    const head = pageHead.create({
+      title,
+      description,
+      path,
       type: "article",
       robots,
     });
+    if (!task || !detail?.catalogVisible) return head;
+    return pageHead.withStructuredData(head, [
+      pageHead.createBreadcrumbStructuredData([
+        { name: "Главная", path: "/" },
+        { name: "Практика", path: "/practice" },
+        { name: examLabel ? `${examLabel}: ${task.title}` : task.title, path },
+      ]),
+      pageHead.createLearningResourceStructuredData({
+        title,
+        description,
+        path,
+        learningResourceType: "Задача ЕГЭ",
+        teaches: [examLabel ? `${examLabel}. ${task.title}` : task.title],
+      }),
+    ]);
   },
   component: PracticeTaskRoute,
 });

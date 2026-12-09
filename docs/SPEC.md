@@ -798,17 +798,18 @@ and receipts for the rest).
      `/$subtopic`, `/praktika`), снятие и архивация `graph-analysis` (`/ege/23-analiz-grafov` →
      `410 Gone`, задачи `archived`), добавление №10 `text-search` в статусе `planned` («Скоро»),
      выравнивание минут в `exam-plan.ts`, `bank.json`, реестров, ссылок курса Python и SVG-иллюстраций.
-   - **7.2b (Change 251 — Тема №10 «Поиск в текстовом процессоре»):**
+   - **7.2b (Change 251 — shipped locally 2026-12-09 — Тема №10 «Поиск в текстовом процессоре»):**
      опубликована бесплатная тема №10 (`/ege/10-poisk-v-tekstovom-processore`, `id: "text-search"`)
      по обязательному [пайплайну](runbooks/lesson-pipeline.md): подтверждённый исходник
      [10_text_search.md](artifacts/lessons/10_text_search.md), 4 основные подтемы + 1 дополнительная
      + `praktika`, 5 оригинальных файлов `.txt`/`.docx`/`.odt` со сносками, 36 задач урока и 8
      публичных задач каталога `/practice`, SVG-схемы и независимые тесты. Все 25 тем ЕГЭ (1–27) открыты.
    - **7.3 (Change 252 — Семантические заголовки, метаданные, JSON-LD и AI-поиск):** пересборка
-     `<title>` и `<meta description>` всех 25 тем ЕГЭ (подтемы + `/praktika`), `/courses`,
-     `/practice` и `/practice/$taskId` с номерами заданий ЕГЭ и поисковым спросом; JSON-LD
-     (`BreadcrumbList`, `Course`, `LearningResource`/`Article` с полными полями, `SearchAction`,
-     `Offer`); `/llms.txt`; мета-анонс состава на закрытых `/praktika`.
+     `<title>` и `<meta description>` всех 25 тем ЕГЭ (подтемы + `/praktika`), `/`, `/ege`,
+     `/courses`, страниц курсов и уроков, `/practice`, `/practice/$taskId` и `/pricing` с номерами
+     заданий ЕГЭ и поисковым спросом; JSON-LD (`WebSite` + `SearchAction`, `BreadcrumbList`,
+     `CollectionPage`, `Course`, `LearningResource`/`Article` с полными полями и корректным
+     paywall-сигналом, `Product`/`Offer`); `/llms.txt`; публичный мета-анонс состава на закрытых `/praktika`.
    - **7.4 (Change 253 — Хабы практики по номерам ЕГЭ, перелинковка и быстрый TTFB):** 25 чистых
      индексируемых посадочных `/practice/ege-$number` (порог `≥ 5` публичных задач для
      `index,follow`, иначе `noindex,follow`), блок «Похожие задачи» на `/practice/$taskId` и

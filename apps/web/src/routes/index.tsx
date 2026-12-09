@@ -1,24 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FoundationPage } from "~/pages/foundation";
-import { siteConfig } from "~/shared/config/site";
 import { pageHead } from "~/shared/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => {
     const head = pageHead.create({
-      title: "Кодумка — подготовка к ЕГЭ по информатике",
-      description: siteConfig.description,
+      title: "ЕГЭ по информатике 2027: теория, разборы и практика — Кодумка",
+      description:
+        "Бесплатная подготовка к ЕГЭ по информатике 2027: все 25 тем заданий 1–27 с разборами, курсы Python и Excel и банк задач с автоматической проверкой.",
       path: "/",
     });
-    return {
-      ...head,
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify(pageHead.createWebsiteStructuredData()),
-        },
-      ],
-    };
+    return pageHead.withStructuredData(head, [
+      pageHead.createWebsiteStructuredData(),
+    ]);
   },
   component: FoundationRoute,
 });

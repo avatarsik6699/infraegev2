@@ -15,6 +15,7 @@ import {
   type AccessTypes,
 } from "~/entities/access";
 import { getOffer } from "~/entities/billing";
+import { topicCatalog } from "~/entities/topic-catalog";
 import { legacyTopicRouteSlugs } from "~/shared/config/legacy-routes";
 import { lazyValue } from "~/shared/lib/lazy-value";
 import { paidContent } from "~/shared/lib/paid-content";
@@ -77,24 +78,46 @@ export const Route = createFileRoute("/ege_/$slug/$subtopic")({
     const index = subtopics.findIndex((item) => item.slug === params.subtopic);
     const subtopic = subtopics[index];
     if (!publication || !subtopic) return {};
-    const meta = {
-      title:
-        index === 0
-          ? `${publication.title} — Кодумка`
-          : `${subtopic.title} — ${publication.title} — Кодумка`,
-      // Change 194: each subtopic page is described by its own lead.
-      description: subtopic.lead ?? publication.summary,
-      path: `/ege/${publication.routeSlug}/${subtopic.slug}`,
-    };
+    const taskLabel = topicCatalog.formatTaskNumbers(publication.taskNumbers);
+    const firstSlug = subtopics[0]?.slug ?? subtopic.slug;
+    const title =
+      index === 0
+        ? `${taskLabel} ЕГЭ по информатике: ${publication.title} — Кодумка`
+        : `${subtopic.title} — ${taskLabel} ЕГЭ по информатике — Кодумка`;
+    // Change 194 / 252: each subtopic page carries the EGE task number and its own lead.
+    const description = `${taskLabel} ЕГЭ по информатике (${publication.title}). ${subtopic.lead ?? publication.summary}`;
+    const path = `/ege/${publication.routeSlug}/${subtopic.slug}`;
     const head = pageHead.create({
-      ...meta,
+      title,
+      description,
+      path,
       type: "article",
       noIndex: publication.status !== "published",
     });
-    // Change 192 / 249: emit paid-article JSON-LD only when the paywall gate is rendered
-    return subtopic.paid && accessState.locks(loaderData?.access)
-      ? pageHead.withPaidArticle(head, meta)
-      : head;
+    // Change 192 / 249 / 252: emit paywall JSON-LD only when the paywall gate is rendered.
+    const hasPaywall = Boolean(
+      subtopic.paid && accessState.locks(loaderData?.access),
+    );
+    const breadcrumbs = [
+      { name: "Главная", path: "/" },
+      { name: "Темы ЕГЭ", path: "/ege" },
+      {
+        name: `${taskLabel}. ${publication.title}`,
+        path: `/ege/${publication.routeSlug}/${firstSlug}`,
+      },
+      ...(index > 0 ? [{ name: subtopic.title, path }] : []),
+    ];
+    return pageHead.withStructuredData(head, [
+      pageHead.createBreadcrumbStructuredData(breadcrumbs),
+      pageHead.createLearningResourceStructuredData({
+        title,
+        description,
+        path,
+        learningResourceType: "Урок",
+        teaches: [publication.title, subtopic.title],
+        hasPaywall,
+      }),
+    ]);
   },
   component: TopicSubtopicRoute,
 });

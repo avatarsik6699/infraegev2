@@ -7,13 +7,25 @@ import { pageHead } from "~/shared/lib/seo";
 
 export const Route = createFileRoute("/courses/")({
   loader: () => getCatalogPracticeSummaries(),
-  head: () =>
-    pageHead.create({
-      title: "Мини-курсы — Кодумка",
-      description:
-        "Самостоятельные мини-курсы по информатике: курсы Python и Excel и будущие программы по алгоритмам и задачам повышенной сложности.",
-      path: "/courses",
-    }),
+  head: () => {
+    const title = "Курсы Python и Excel для ЕГЭ по информатике — Кодумка";
+    const description =
+      "Мини-курсы по Python (30 уроков) и Excel (16 уроков) для подготовки к ЕГЭ по информатике: теория с примерами и задачи с проверкой ответа.";
+    return pageHead.withStructuredData(
+      pageHead.create({ title, description, path: "/courses" }),
+      [
+        pageHead.createBreadcrumbStructuredData([
+          { name: "Главная", path: "/" },
+          { name: "Мини-курсы", path: "/courses" },
+        ]),
+        pageHead.createCollectionPageStructuredData({
+          name: title,
+          description,
+          path: "/courses",
+        }),
+      ],
+    );
+  },
   component: CourseCatalogRoute,
 });
 

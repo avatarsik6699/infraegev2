@@ -11,6 +11,7 @@ import {
   type AccessTypes,
 } from "~/entities/access";
 import { getOffer } from "~/entities/billing";
+import { topicCatalog } from "~/entities/topic-catalog";
 import { legacyTopicRouteSlugs } from "~/shared/config/legacy-routes";
 import { lazyValue } from "~/shared/lib/lazy-value";
 import { paidContent } from "~/shared/lib/paid-content";
@@ -58,22 +59,43 @@ export const Route = createFileRoute("/ege_/$slug/praktika")({
     const publication = lessonPublications.find(
       (item) => item.routeSlug === params.slug,
     );
+    const outline = findTopicOutline(params.slug);
     if (!publication) return {};
-    const meta = {
-      title: `Практика и итог — ${publication.title} — Кодумка`,
-      description: `Задачи в формате ЕГЭ и итог темы «${publication.title}». ${publication.summary}`,
-      path: `/ege/${publication.routeSlug}/praktika`,
-    };
+    const taskLabel = topicCatalog.formatTaskNumbers(publication.taskNumbers);
+    const firstSlug = outline?.subtopics[0]?.slug ?? "praktika";
+    const title = `${taskLabel} ЕГЭ по информатике: практика и итог — ${publication.title} — Кодумка`;
+    const description = `Итоговая практика, разбор ошибок и задачи в формате ЕГЭ по теме «${publication.title}» (${taskLabel}). ${publication.summary}`;
+    const path = `/ege/${publication.routeSlug}/praktika`;
     const head = pageHead.create({
-      ...meta,
+      title,
+      description,
+      path,
       type: "article",
       noIndex: publication.status !== "published",
     });
-    // Change 192 / 249: emit paid-article JSON-LD only when the paywall gate is rendered
-    return findTopicOutline(params.slug)?.paidPractice &&
-      accessState.locks(loaderData?.access)
-      ? pageHead.withPaidArticle(head, meta)
-      : head;
+    // Change 192 / 249 / 252: emit paywall JSON-LD only when the paywall gate is rendered.
+    const hasPaywall = Boolean(
+      outline?.paidPractice && accessState.locks(loaderData?.access),
+    );
+    return pageHead.withStructuredData(head, [
+      pageHead.createBreadcrumbStructuredData([
+        { name: "Главная", path: "/" },
+        { name: "Темы ЕГЭ", path: "/ege" },
+        {
+          name: `${taskLabel}. ${publication.title}`,
+          path: `/ege/${publication.routeSlug}/${firstSlug}`,
+        },
+        { name: "Практика и итог", path },
+      ]),
+      pageHead.createLearningResourceStructuredData({
+        title,
+        description,
+        path,
+        learningResourceType: "Практика",
+        teaches: [publication.title],
+        hasPaywall,
+      }),
+    ]);
   },
   component: TopicPracticeRoute,
 });

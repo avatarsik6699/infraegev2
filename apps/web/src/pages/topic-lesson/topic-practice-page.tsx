@@ -17,6 +17,7 @@ import {
 import { Typography } from "~/shared/components/typography";
 import { LessonPracticeFlow } from "~/widgets/lesson-practice-flow";
 import { PracticeBody } from "./components/practice-body";
+import { PracticePreview } from "./components/practice-preview";
 import { TopicLessonPager } from "./components/topic-lesson-pager";
 import { withSubtopicTheoryLinks } from "./lib/subtopic-task-links";
 import { TopicLessonFrame } from "./topic-lesson-frame";
@@ -87,14 +88,22 @@ export const TopicPracticePage: React.FC<TopicLessonPageTypes.PracticeProps> = (
         <PracticeBody lesson={props.lesson} locked={locked} />
       </Suspense>
       {locked ? (
-        <PaywallGate
-          access={props.access}
-          offer={props.offer}
-          unlocks={paywallUnlocks.topic(props.lesson, lockedTasks.length)}
-          {...paywallCopy.topic(props.lesson.taskNumbers)}
-          headingOrder={2}
-          from={`/ege/${props.lesson.routeSlug}/praktika`}
-        />
+        <>
+          <PracticePreview
+            sections={props.lesson.paidPractice?.sections ?? []}
+            checkpointCount={props.lesson.paidPractice?.checkpoint ?? 0}
+            mixedTaskCount={tasks.length + shownLockedTasks.length}
+            learningOutcomes={props.lesson.learningOutcomes}
+          />
+          <PaywallGate
+            access={props.access}
+            offer={props.offer}
+            unlocks={paywallUnlocks.topic(props.lesson, lockedTasks.length)}
+            {...paywallCopy.topic(props.lesson.taskNumbers)}
+            headingOrder={2}
+            from={`/ege/${props.lesson.routeSlug}/praktika`}
+          />
+        </>
       ) : null}
 
       <section

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as ConsentRouteImport } from './routes/consent'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as OfertaRouteImport } from './routes/oferta'
 import { Route as PasswordResetRouteImport } from './routes/password-reset'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -51,6 +52,11 @@ const AccountRoute = AccountRouteImport.update({
 const ConsentRoute = ConsentRouteImport.update({
   id: '/consent',
   path: '/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OfertaRoute = OfertaRouteImport.update({
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/consent': typeof ConsentRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/oferta': typeof OfertaRoute
   '/password-reset': typeof PasswordResetRoute
   '/pricing': typeof PricingRoute
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/consent': typeof ConsentRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/oferta': typeof OfertaRoute
   '/password-reset': typeof PasswordResetRoute
   '/pricing': typeof PricingRoute
@@ -245,6 +253,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/consent': typeof ConsentRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/oferta': typeof OfertaRoute
   '/password-reset': typeof PasswordResetRoute
   '/pricing': typeof PricingRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/consent'
+    | '/llms.txt'
     | '/oferta'
     | '/password-reset'
     | '/pricing'
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/consent'
+    | '/llms.txt'
     | '/oferta'
     | '/password-reset'
     | '/pricing'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/consent'
+    | '/llms.txt'
     | '/oferta'
     | '/password-reset'
     | '/pricing'
@@ -368,6 +380,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
   ConsentRoute: typeof ConsentRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   OfertaRoute: typeof OfertaRoute
   PasswordResetRoute: typeof PasswordResetRoute
   PricingRoute: typeof PricingRoute
@@ -416,6 +429,13 @@ declare module '@tanstack/react-router' {
       path: '/consent'
       fullPath: '/consent'
       preLoaderRoute: typeof ConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oferta': {
@@ -600,6 +620,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
   ConsentRoute: ConsentRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   OfertaRoute: OfertaRoute,
   PasswordResetRoute: PasswordResetRoute,
   PricingRoute: PricingRoute,

@@ -5,8 +5,9 @@ import { safeReturnTo } from "~/features/account";
 import { PricingPage } from "~/pages/pricing";
 import { pageHead } from "~/shared/lib/seo";
 
+const title = "Полный доступ к урокам ЕГЭ по информатике — Кодумка";
 const description =
-  "Месяц или год полного доступа к урокам ЕГЭ по информатике: разовый платёж, без автопродления.";
+  "Месяц или год полного доступа ко всем сложным темам ЕГЭ по информатике (задания 17–27) и курсам: разовый платёж, без автопродления.";
 
 export const Route = createFileRoute("/pricing")({
   validateSearch: (search: Record<string, unknown>): { from?: string } =>
@@ -17,12 +18,33 @@ export const Route = createFileRoute("/pricing")({
     if (!offer?.billing) throw notFound();
     return { offer, access };
   },
-  head: () =>
-    pageHead.create({
-      title: "Доступ к урокам — Кодумка",
+  head: ({ loaderData }) => {
+    const head = pageHead.create({
+      title,
       description,
       path: "/pricing",
-    }),
+    });
+    const plans = loaderData?.offer?.plans ?? [];
+    return pageHead.withStructuredData(head, [
+      pageHead.createBreadcrumbStructuredData([
+        { name: "Главная", path: "/" },
+        { name: "Доступ к урокам", path: "/pricing" },
+      ]),
+      ...(plans.length > 0
+        ? [
+            pageHead.createPricingStructuredData({
+              name: "Полный доступ к Кодумке",
+              description,
+              path: "/pricing",
+              offers: plans.map((plan) => ({
+                name: `${plan.title} (${plan.days} дн.)`,
+                priceRub: Math.round(plan.priceKopecks / 100),
+              })),
+            }),
+          ]
+        : []),
+    ]);
+  },
   component: PricingRoute,
 });
 

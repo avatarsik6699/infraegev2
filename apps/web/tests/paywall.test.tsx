@@ -13,6 +13,7 @@ import {
   legalBlocks,
   offerVersions,
 } from "~/pages/legal/model/legal-documents";
+import { PracticePreview } from "~/pages/topic-lesson/components/practice-preview";
 import { freeScope, taskRanges } from "~/pages/pricing/model/free-scope";
 
 vi.mock("~/shared/components/action-link", () => ({
@@ -199,6 +200,28 @@ describe("paywall (Change 192)", () => {
         .getByRole("link", { name: "Открыть доступ" })
         .getAttribute("rel"),
     ).toBe("nofollow");
+  });
+
+  it("renders a public structural preview on locked /praktika pages without leaking paid text", () => {
+    render(
+      <PracticePreview
+        sections={divisorsAndMasksLesson.paidPractice?.sections ?? []}
+        checkpointCount={divisorsAndMasksLesson.paidPractice?.checkpoint ?? 0}
+        mixedTaskCount={6}
+        learningOutcomes={divisorsAndMasksLesson.learningOutcomes}
+      />,
+    );
+    const preview = screen.getByRole("region", {
+      name: "Что входит в итоговую практику",
+    });
+    expect(preview.textContent).toContain("Итог темы и ключевые правила");
+    expect(preview.textContent).toContain("6 смешанных задач в формате ЕГЭ");
+    for (const section of divisorsAndMasksLesson.paidPractice?.sections ?? []) {
+      expect(preview.textContent).toContain(section.navLabel);
+    }
+    expect(preview.textContent).toContain(
+      divisorsAndMasksLesson.learningOutcomes[0],
+    );
   });
 });
 
